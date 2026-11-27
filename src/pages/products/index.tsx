@@ -13,6 +13,7 @@ import {
 } from '@/lib/products';
 import { categories, formatCategoryLabel, getProductAllCategories } from '@/data/categoryHelpers';
 import { getCanonicalUrl } from '@/data/seoConfig';
+import SocialMeta from '@/components/common/SocialMeta';
 import { getCollectionPageSchema } from '@/data/schemaConfig';
 
 interface ProductsPageProps {
@@ -47,13 +48,6 @@ export default function ProductsPage({ products, categoryCounts }: ProductsPageP
       <Head>
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
-        <meta property="og:title" content={seo.title} />
-        <meta property="og:description" content={seo.description} />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={seo.title} />
-        <meta name="twitter:description" content={seo.description} />
         <link rel="canonical" href={canonicalUrl} key="canonical" />
         <script
           type="application/ld+json"
@@ -70,6 +64,11 @@ export default function ProductsPage({ products, categoryCounts }: ProductsPageP
           }}
         />
       </Head>
+      <SocialMeta
+        title={seo.title}
+        description={seo.description}
+        url={canonicalUrl}
+      />
 
       <Header />
 
@@ -83,7 +82,6 @@ export default function ProductsPage({ products, categoryCounts }: ProductsPageP
       <main style={{ backgroundColor: '#f8fafc' }}>
         <section className="section-pad">
           <div className="container-wide">
-            <h1 className="visually-hidden">{seo.title}</h1>
             <ProductCatalog
               products={products}
               activeCategory="All"

@@ -7,6 +7,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/home/Hero';
 import { getCanonicalUrl } from '@/data/seoConfig';
+import SocialMeta from '@/components/common/SocialMeta';
 import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, getHomepageFaqSchema } from '@/data/schemaConfig';
 
 // Below-the-fold components dynamically code-split while preserving SSR for SEO & content integrity
@@ -57,6 +58,11 @@ export default function Home() {
           }}
         />
       </Head>
+      <SocialMeta
+        title={"Best Herbal Animal Feed Additives Exporter In Worldwide | vedvet"}
+        description={"VEDVET offers herbal veterinary solutions and animal feed additives that support gut health, immunity and nutrition in poultry and livestock worldwide."}
+        url={getCanonicalUrl('/')}
+      />
 
       <Header />
 

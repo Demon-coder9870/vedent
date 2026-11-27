@@ -191,42 +191,9 @@ const nextConfig = {
         destination: '/products',
         permanent: true,
       },
-      {
-        source: '/donation-failed',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/donation-failed/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/cgi-sys/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      // 2. Old WordPress legacy paths (wp-admin, wp-content, wp-includes, etc.)
-      {
-        source: '/wp-admin/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/wp-content/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/wp-includes/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/wp-json/:path*',
-        destination: '/',
-        permanent: true,
-      },
+      // Old WordPress/hosting URLs (/wp-admin, /wp-content, /wp-includes, /wp-json,
+      // /cgi-sys, /donation-failed) are intentionally NOT redirected: they return 404
+      // so Google drops them instead of flagging a redirect to the homepage as Soft 404.
     ];
 
     // Build product lookup map

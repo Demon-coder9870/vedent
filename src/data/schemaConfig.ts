@@ -166,10 +166,10 @@ export function getHomepageFaqSchema() {
       },
       {
         '@type': 'Question',
-        name: 'How do I choose the right veterinary feed additive or supplement?',
+        name: 'How do I choose the right product?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Start from the specific animal health problem or nutritional requirement, then consult the product datasheet. For example, VEDTOX is an advanced toxin binder for feed-toxin concerns. For personalized technical support, contact our veterinarian team at info@vedvet.com.',
+          text: 'Start from the problem, then check that product’s datasheet. For example, VEDTOX is a toxin binder for feed-toxin concerns. For queries contact us at info@vedvet.com.',
         },
       },
       {
@@ -177,15 +177,15 @@ export function getHomepageFaqSchema() {
         name: 'Which animal health segments and species does VEDVET serve?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'VEDVET serves poultry, swine, livestock (cattle, sheep, goats), aquaculture (fish, shrimp), and companion animals (pets), offering scientifically developed natural herbal formulations tailored to each species.',
+          text: 'We serve the poultry, swine, livestock, aquaculture, and pet (companion animal) segments, offering a portfolio tailored to the specific health needs of each category.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Can we request commercial samples or discuss export distribution?',
+        name: 'Can we request samples before placing a commercial order?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, we regularly participate in international trade exhibitions and welcome commercial buyers, importers, and distributors to request samples and discuss country distribution agreements by reaching out to info@vedvet.com.',
+          text: 'We regularly participate in international trade exhibitions, where prospective buyers are welcome to view our products firsthand and discuss requirements directly with our team in person.',
         },
       },
     ],

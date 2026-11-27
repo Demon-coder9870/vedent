@@ -2,11 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /cgi-sys/
-Disallow: /wp-admin/
-Disallow: /wp-content/
-Disallow: /wp-includes/
-Disallow: /wp-json/
 Disallow: /*.php$
 
 # Host & Sitemap

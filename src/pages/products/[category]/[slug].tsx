@@ -9,18 +9,21 @@ import {
   getRelatedProducts,
   legacySlugMap,
 } from '@/lib/products';
-import { getProductAllCategories } from '@/data/categoryHelpers';
+import { getProductAllCategories, getProductPrimaryCategory } from '@/data/categoryHelpers';
+import { applyCategoryContent } from '@/lib/categoryContent';
 
 interface ProductDetailProps {
   product: Product;
   relatedProducts: Product[];
   category: string;
+  canonicalCategory: string;
 }
 
 export default function CategoryProductDetailPage({
   product,
   relatedProducts,
   category,
+  canonicalCategory,
 }: ProductDetailProps) {
   const router = useRouter();
 
@@ -45,6 +48,7 @@ export default function CategoryProductDetailPage({
       product={product}
       relatedProducts={relatedProducts}
       currentCategory={category}
+      canonicalCategory={canonicalCategory}
     />
   );
 }
@@ -94,11 +98,16 @@ export const getStaticProps: GetStaticProps<ProductDetailProps> = async ({ param
 
   const relatedProducts = getRelatedProducts(product.slug, product.category, 4);
 
+  // Poultry / Swine / Livestock pages show the content written for that category.
+  // A page with its own content is its own canonical; otherwise it points to the primary category page.
+  const { product: categoryProduct, hasCategoryContent } = applyCategoryContent(product, categoryParam);
+
   return {
     props: {
-      product,
+      product: categoryProduct,
       relatedProducts,
       category: categoryParam,
+      canonicalCategory: hasCategoryContent ? categoryParam : getProductPrimaryCategory(product.category),
     },
   };
 };

@@ -15,6 +15,7 @@ const navItems = [
   { label: 'Products', href: '/products' },
   { label: 'Highlights', href: '/highlights' },
   { label: 'Accreditations', href: '/accreditations' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 export default function Header() {
@@ -82,6 +83,9 @@ export default function Header() {
     }
     if (item.href === '/products') {
       return router.pathname.startsWith('/products');
+    }
+    if (item.href === '/blog') {
+      return router.pathname.startsWith('/blog');
     }
     if (item.dropdown) {
       return item.dropdown.some(

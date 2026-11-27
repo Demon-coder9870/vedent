@@ -44,6 +44,12 @@ const AnimatedNumber = ({ target, suffix }: { target: number, suffix: string }) 
       { threshold: 0.1 }
     );
     
+    // Server HTML contains the real number (for SEO/crawlers);
+    // reset to 0 on the client so the count-up animation looks the same.
+    if (spanRef.current) {
+      spanRef.current.textContent = `0${suffix}`;
+    }
+
     if (containerRef.current) {
       observer.observe(containerRef.current);
     }
@@ -53,7 +59,7 @@ const AnimatedNumber = ({ target, suffix }: { target: number, suffix: string }) 
 
   return (
     <div className="counter-value" ref={containerRef}>
-      <span ref={spanRef}>0{suffix}</span>
+      <span ref={spanRef}>{`${target}${suffix}`}</span>
     </div>
   );
 };

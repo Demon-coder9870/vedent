@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer';
 import PageHeader from '@/components/layout/PageHeader';
 import CtaSection from '@/components/home/CtaSection';
 import { getCanonicalUrl } from '@/data/seoConfig';
+import SocialMeta from '@/components/common/SocialMeta';
 import { getAboutPageSchema } from '@/data/schemaConfig';
 
 const principles = [
@@ -50,6 +51,11 @@ export default function WhatWeDo() {
           }}
         />
       </Head>
+      <SocialMeta
+        title={"What We Do | Veterinary Formulations & Operations | VEDVET"}
+        description={"VEDVET develops and manufactures premium veterinary feed additives, premixes, and herbal solutions across 18+ countries with GMP-certified excellence."}
+        url={getCanonicalUrl('/about/what-we-do')}
+      />
 
       <Header />
 

@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer';
 import PageHeader from '@/components/layout/PageHeader';
 import CtaSection from '@/components/home/CtaSection';
 import { getCanonicalUrl } from '@/data/seoConfig';
+import SocialMeta from '@/components/common/SocialMeta';
 import { getAboutPageSchema } from '@/data/schemaConfig';
 
 const milestones = [
@@ -58,6 +59,11 @@ export default function WhoWeAre() {
           }}
         />
       </Head>
+      <SocialMeta
+        title={"About VEDVET | Who We Are & Leadership"}
+        description={"Discover VEDVET's 12+ year journey, our commitment to uncompromised animal wellbeing, and executive leadership in veterinary science."}
+        url={getCanonicalUrl('/about/who-we-are')}
+      />
 
       <Header />
 

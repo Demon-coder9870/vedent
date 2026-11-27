@@ -3,6 +3,7 @@ const path = require('path');
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://www.vedvet.com';
 const productsPath = path.join(__dirname, '..', 'src', 'data', 'products.json');
+const categoryContentPath = path.join(__dirname, '..', 'src', 'data', 'categoryContent.json');
 const sitemapPath = path.join(__dirname, '..', 'public', 'sitemap.xml');
 
 // Static routes in the project
@@ -61,15 +62,38 @@ function generateSitemap() {
   </url>`;
   });
 
+  // Extra category pages (Poultry / Swine / Livestock) that have their own written content.
+  // These are self-canonical, so they belong in the sitemap alongside the primary product URL.
+  let categoryContent = {};
+  try {
+    categoryContent = JSON.parse(fs.readFileSync(categoryContentPath, 'utf8'));
+  } catch (err) {
+    console.error('Error reading categoryContent.json:', err.message);
+  }
+  const categoryEntries = [];
+  products.forEach((p) => {
+    const primaryCat = getProductPrimaryCategory(p.category);
+    Object.keys(categoryContent[p.slug] || {}).forEach((cat) => {
+      if (cat === primaryCat) return;
+      categoryEntries.push(`  <url>
+    <loc>${SITE_URL}/products/${cat}/${p.slug}</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`);
+    });
+  });
+
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${staticEntries.join('\n')}
 ${productEntries.join('\n')}
+${categoryEntries.join('\n')}
 </urlset>
 `;
 
   fs.writeFileSync(sitemapPath, sitemapXml.trim() + '\n', 'utf8');
-  console.log(`Successfully generated sitemap at ${sitemapPath} with ${staticRoutes.length + products.length} URLs.`);
+  console.log(`Successfully generated sitemap at ${sitemapPath} with ${staticRoutes.length + products.length + categoryEntries.length} URLs.`);
 }
 
 generateSitemap();

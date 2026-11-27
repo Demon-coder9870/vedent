@@ -40,3 +40,6 @@ _originals_backup/
 vedent previous/
 lighthouse-*.json
 *.xlsx
+
+# blog admin storage (posts & uploaded images)
+/storage/

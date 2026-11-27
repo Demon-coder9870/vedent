@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import PageHeader from '@/components/layout/PageHeader';
 import { getCanonicalUrl } from '@/data/seoConfig';
+import SocialMeta from '@/components/common/SocialMeta';
 
 // Array of images for the gallery - converted to high-performance WebP
 const highlightsImages = [
@@ -52,6 +53,11 @@ export default function HighlightsPage() {
         <meta name="description" content="Explore the VedVet gallery featuring our state-of-the-art facilities, product range, and commitment to animal healthcare." />
         <link rel="canonical" href={getCanonicalUrl('/highlights')} key="canonical" />
       </Head>
+      <SocialMeta
+        title={"Event Highlights | VEDVET"}
+        description={"Explore the VedVet gallery featuring our state-of-the-art facilities, product range, and commitment to animal healthcare."}
+        url={getCanonicalUrl('/highlights')}
+      />
 
       <Header />
 

@@ -26,12 +26,22 @@ export default function Certifications() {
         
         <div className="marquee-container" data-aos="fade-up" data-aos-delay="100">
           <div className="marquee-content">
-            {duplicatedCerts.map((cert, index) => (
-              <Link href="/accreditations" key={index} className="cert-logo-link">
+            {duplicatedCerts.map((cert, index) => {
+              // Only the first set is real content; the copies exist only for the
+              // seamless loop, so hide them from search engines & screen readers.
+              const isClone = index >= certs.length;
+              return (
+              <Link
+                href="/accreditations"
+                key={index}
+                className="cert-logo-link"
+                aria-hidden={isClone ? true : undefined}
+                tabIndex={isClone ? -1 : undefined}
+              >
                 <div className="cert-logo-circle" style={{ background: 'transparent', boxShadow: 'none' }}>
                   <img
                     src={cert.image}
-                    alt={cert.name}
+                    alt={isClone ? '' : cert.name}
                     width={60}
                     height={60}
                     loading="lazy"
@@ -41,7 +51,8 @@ export default function Certifications() {
                 </div>
                 <span className="cert-logo-name">{cert.name}</span>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

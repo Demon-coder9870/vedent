@@ -8,15 +8,17 @@ import type { Product } from '@/types/product';
 import FeaturedBadge from './FeaturedBadge';
 import { getProductPrimaryCategory, formatCategoryLabel } from '@/data/categoryHelpers';
 import { getCanonicalUrl } from '@/data/seoConfig';
+import SocialMeta from '@/components/common/SocialMeta';
 import { getEnhancedProductSchema } from '@/data/schemaConfig';
 
 interface ProductPageProps {
   product: Product;
   relatedProducts: Product[];
   currentCategory?: string;
+  canonicalCategory?: string;
 }
 
-export default function ProductDetail({ product, relatedProducts, currentCategory }: ProductPageProps) {
+export default function ProductDetail({ product, relatedProducts, currentCategory, canonicalCategory }: ProductPageProps) {
   const [activeImg, setActiveImg] = React.useState((product.gallery && product.gallery.length > 0) ? product.gallery[0] : product.image);
   const [fullscreenOpen, setFullscreenOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState('pd3-desc');
@@ -125,7 +127,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
   };
 
   const primaryCat = getProductPrimaryCategory(product.category);
-  const canonicalProductUrl = getCanonicalUrl(`/products/${primaryCat}/${product.slug}`);
+  const canonicalProductUrl = getCanonicalUrl(`/products/${canonicalCategory || primaryCat}/${product.slug}`);
 
   const pageTitle = (product as any).metaTitle || (product as any).seoTitle || `${product.name} | ${product.category} Veterinary Healthcare | VEDVET`;
   const pageDescription = (product as any).metaDescription || (product as any).seoDescription || `${product.name}: ${product.shortDescription} Veterinary formulation with ${product.presentation || 'standard presentation'} for ${product.category}.`;
@@ -135,13 +137,6 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content={canonicalProductUrl} />
-        <meta property="og:type" content="product" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={pageDescription} />
         <link rel="canonical" href={canonicalProductUrl} key="canonical" />
         <script
           type="application/ld+json"
@@ -152,6 +147,14 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
           }}
         />
       </Head>
+      <SocialMeta
+        title={pageTitle}
+        description={pageDescription}
+        url={canonicalProductUrl}
+        image={product.image}
+        imageAlt={product.name}
+        type="product"
+      />
       <Header />
 
       {(() => {

@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import PageHeader from '@/components/layout/PageHeader';
 import { getCanonicalUrl } from '@/data/seoConfig';
+import SocialMeta from '@/components/common/SocialMeta';
 import { getAboutPageSchema } from '@/data/schemaConfig';
 
 export default function Accreditations() {
@@ -90,6 +91,11 @@ export default function Accreditations() {
           }}
         />
       </Head>
+      <SocialMeta
+        title={"Accreditations | VEDVET Quality Standards"}
+        description={"Explore our industry-leading accreditations, certifications, and our commitment to premium veterinary healthcare standards."}
+        url={getCanonicalUrl('/accreditations')}
+      />
 
       <Header />
 

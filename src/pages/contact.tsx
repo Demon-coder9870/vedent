@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import PageHeader from '@/components/layout/PageHeader';
 import { getCanonicalUrl } from '@/data/seoConfig';
+import SocialMeta from '@/components/common/SocialMeta';
 import { getContactPageSchema } from '@/data/schemaConfig';
 import type { ContactFormPayload, ContactFormStatus } from '@/types/contact';
 
@@ -81,6 +82,11 @@ export default function ContactPage() {
           }}
         />
       </Head>
+      <SocialMeta
+        title={"Contact VEDVET | Veterinary Healthcare Inquiries & Support"}
+        description={"Get in touch with VEDVET for premium veterinary pharmaceuticals, feed supplements, and partnership inquiries worldwide."}
+        url={getCanonicalUrl('/contact')}
+      />
 
       <Header />
 
