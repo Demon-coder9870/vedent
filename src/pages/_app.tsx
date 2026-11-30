@@ -56,6 +56,14 @@ function MyApp({ Component, pageProps }: AppProps) {
 
   return (
     <div className={`${jost.variable} ${playfair.variable}`}>
+      {/* globals.css builds --font-text / --font-heading on :root from these variables,
+          so they must also be defined on :root (not only on this wrapper) for the fonts to apply. */}
+      <style jsx global>{`
+        :root {
+          --font-jost: ${jost.style.fontFamily};
+          --font-playfair: ${playfair.style.fontFamily};
+        }
+      `}</style>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </Head>

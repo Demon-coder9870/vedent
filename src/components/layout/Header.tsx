@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import EventWidget from './EventWidget';
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -203,9 +202,6 @@ export default function Header() {
         </div>
 
       </header>
-
-      {/* ── FLOATING EVENT WIDGET ──────────────────────── */}
-      <EventWidget />
 
       {/* ── MOBILE DRAWER ──────────────────────────────── */}
       <div
