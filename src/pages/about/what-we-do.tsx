@@ -8,12 +8,13 @@ import CtaSection from '@/components/home/CtaSection';
 import { getCanonicalUrl } from '@/data/seoConfig';
 import SocialMeta from '@/components/common/SocialMeta';
 import { getAboutPageSchema } from '@/data/schemaConfig';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 const principles = [
   { title: 'Partnership', icon: 'bi-handshake', desc: 'Our customers, suppliers, and employees are our partners. We build long-term, trustful, and therefore productive relationships with all of them.', img: '/images/what-we-do/Partnership.webp' },
   { title: 'Quality', icon: 'bi-award', desc: "Maintaining the high quality of our products and services is every employee's responsibility.", img: '/images/what-we-do/Quality.webp' },
   { title: 'Innovation', icon: 'bi-lightbulb', desc: 'Continuous improvement and innovation are central to our goals, driving the economic success of both our customers and our company.', img: '/images/what-we-do/Innovation.webp' },
-  { title: 'Respect & Teamwork', icon: 'bi-people', desc: 'We champion international, process-oriented teamwork and respect cultural differences across our worldwide operations. We treat every human being with dignity and respect.', img: '/images/what-we-do/Teamwork.webp' },
+  { title: 'Respect and Teamwork', icon: 'bi-people', desc: 'We champion international, process-oriented teamwork and respect cultural differences across our worldwide operations. We treat every human being with dignity and respect.', img: '/images/what-we-do/Teamwork.webp' },
   { title: 'Compliance', icon: 'bi-shield-check', desc: 'We adhere to all relevant legal rules, regulations, and requirements, ensuring the highest safety standards for our products and services.', img: '/images/what-we-do/Compliance.webp' },
   { title: 'Ethics', icon: 'bi-heart', desc: 'We hold ourselves to strong ethical principles in every dealing, acting with appropriate and good conduct in all situations.', img: '/images/what-we-do/Ethics.webp' },
   { title: 'Confidentiality', icon: 'bi-lock', desc: 'We protect our know-how, business practices, and trade secrets.', img: '/images/what-we-do/Confidentiality.webp' },
@@ -163,6 +164,6 @@ export default function WhatWeDo() {
 
 export const getStaticProps: GetStaticProps = async () => {
   return {
-    props: {},
+    props: { ...seoOverrideProps('/about/what-we-do') },
   };
 };

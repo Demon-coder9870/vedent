@@ -7,3 +7,4 @@ Disallow: /*.php$
 # Host & Sitemap
 Host: https://www.vedvet.com
 Sitemap: https://www.vedvet.com/sitemap.xml
+Sitemap: https://www.vedvet.com/sitemap-blog.xml

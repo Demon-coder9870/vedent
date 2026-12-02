@@ -46,7 +46,7 @@ export default function ProductCard({ product, categoryContext = 'All', index = 
           />
         </div>
 
-        <div className={styles.categoryTag}>{product.category}</div>
+        <div className={styles.categoryTag}>{product.category.replace(/ & /g, ' and ')}</div>
         <h3 className={styles.title}>{product.name}</h3>
 
         {product.presentation && (

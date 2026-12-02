@@ -85,14 +85,25 @@ export function getSessionEmail(req: IncomingMessage): string | null {
 }
 
 // Reject cross-site requests on state-changing endpoints.
+// The live site runs behind a reverse proxy (nginx), which can pass the app an internal Host
+// (e.g. 127.0.0.1:3000), so the site's own public hosts are always accepted as well.
+const SITE_HOSTS = ['www.vedvet.com', 'vedvet.com'];
+
 export function isSameOrigin(req: IncomingMessage): boolean {
   const origin = req.headers.origin;
   if (!origin) return true; // same-origin fetches from older browsers may omit it; SameSite=Strict still applies
+  let originHost: string;
   try {
-    return new URL(origin).host === req.headers.host;
+    originHost = new URL(origin).host.toLowerCase();
   } catch {
     return false;
   }
+  const fwd = req.headers['x-forwarded-host'];
+  const forwardedHost = (Array.isArray(fwd) ? fwd[0] : fwd)?.split(',')[0].trim();
+  const allowed = [req.headers.host, forwardedHost, ...SITE_HOSTS]
+    .filter((h): h is string => Boolean(h))
+    .map((h) => h.toLowerCase());
+  return allowed.includes(originHost);
 }
 
 // Simple in-memory brute-force protection for the login endpoint.

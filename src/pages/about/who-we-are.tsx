@@ -9,6 +9,7 @@ import CtaSection from '@/components/home/CtaSection';
 import { getCanonicalUrl } from '@/data/seoConfig';
 import SocialMeta from '@/components/common/SocialMeta';
 import { getAboutPageSchema } from '@/data/schemaConfig';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 const milestones = [
   {
@@ -218,7 +219,7 @@ export default function WhoWeAre() {
                       boxShadow: '0 10px 24px rgba(0,0,0,0.18)',
                       zIndex: 3,
                     }}
-                    title="Founder &amp; CEO at Desk"
+                    title="Founder and CEO at Desk"
                   >
                     <img
                       src="/images/ceo-second.webp"
@@ -232,7 +233,7 @@ export default function WhoWeAre() {
                   </div>
                 </div>
                 <div className="ceo-name-tag">
-                  <strong>Founder &amp; CEO</strong>
+                  <strong>Founder and CEO</strong>
                   <span>VEDVET Animal Health Pvt. Ltd.</span>
                 </div>
               </div>
@@ -262,6 +263,6 @@ export default function WhoWeAre() {
 
 export const getStaticProps: GetStaticProps = async () => {
   return {
-    props: {},
+    props: { ...seoOverrideProps('/about/who-we-are') },
   };
 };

@@ -7,6 +7,7 @@ import PageHeader from '@/components/layout/PageHeader';
 import { getCanonicalUrl } from '@/data/seoConfig';
 import SocialMeta from '@/components/common/SocialMeta';
 import { getAboutPageSchema } from '@/data/schemaConfig';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 export default function Accreditations() {
   const certifications = [
@@ -171,6 +172,6 @@ export default function Accreditations() {
 
 export const getStaticProps: GetStaticProps = async () => {
   return {
-    props: {},
+    props: { ...seoOverrideProps('/accreditations') },
   };
 };

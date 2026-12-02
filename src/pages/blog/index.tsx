@@ -10,6 +10,7 @@ import { getCanonicalUrl } from '@/data/seoConfig';
 import { listPosts } from '@/lib/blog/store';
 import { readingTimeMinutes } from '@/lib/blog/markdown';
 import styles from '@/styles/Blog.module.css';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 interface PostCard {
   title: string;
@@ -112,5 +113,5 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     publishedAt: p.publishedAt || p.updatedAt,
     readMinutes: readingTimeMinutes(p.content),
   }));
-  return { props: { posts } };
+  return { props: { posts, ...seoOverrideProps('/blog') } };
 };

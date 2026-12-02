@@ -74,6 +74,13 @@ export default function AdminLayout({ title, email, crumbs = [], postCount, chil
               </Link>
             </div>
 
+            <div className={styles.sideGroup}>
+              <div className={styles.sideGroupLabel}>SEO</div>
+              <Link href="/admin/seo" className={cx(styles.sideLink, path === '/admin/seo' && styles.sideLinkActive)}>
+                <i className="bi bi-search" /> Meta Tags
+              </Link>
+            </div>
+
           </nav>
 
           <div className={styles.sideFoot}>

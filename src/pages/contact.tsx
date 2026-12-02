@@ -8,6 +8,7 @@ import { getCanonicalUrl } from '@/data/seoConfig';
 import SocialMeta from '@/components/common/SocialMeta';
 import { getContactPageSchema } from '@/data/schemaConfig';
 import type { ContactFormPayload, ContactFormStatus } from '@/types/contact';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 const processSteps = [
   {
@@ -198,7 +199,7 @@ export default function ContactPage() {
                   <div className="contact-info-item" style={{ display: 'flex', gap: '20px', marginBottom: '40px', alignItems: 'flex-start' }}>
                     <div className="contact-info-icon" style={{ fontSize: '1.5rem', color: 'var(--white)', background: 'var(--lime)', width: '50px', height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '12px', flexShrink: 0 }}><i className="bi bi-telephone-fill" /></div>
                     <div>
-                      <h4 style={{ margin: '0 0 5px 0', fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>Phone &amp; Working Hours</h4>
+                      <h4 style={{ margin: '0 0 5px 0', fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>Phone and Working Hours</h4>
                       <p style={{ margin: 0, color: '#555', lineHeight: '1.6' }}>
                         +91 999 77 148 00<br />
                         <span style={{ fontSize: '0.9rem', color: '#666' }}>Monday to Friday: 10:00 AM to 5:00 PM</span>
@@ -273,6 +274,6 @@ export default function ContactPage() {
 
 export const getStaticProps: GetStaticProps = async () => {
   return {
-    props: {},
+    props: { ...seoOverrideProps('/contact') },
   };
 };

@@ -25,19 +25,19 @@ export const CATEGORY_SEO_CONFIG: Record<string, CategorySEOInfo> = {
   Livestock: {
     title: 'Natural Livestock Feed Supplements & Herbal Additives | VEDVET',
     description: 'Boost ruminant and cattle health with natural livestock feed supplements and organic additives. Clinically tested for growth, digestion, and immunity.',
-    pageTitle: 'Livestock Feed Supplements & Healthcare',
+    pageTitle: 'Livestock Feed Supplements and Healthcare',
     tagline: 'Premium herbal formulations and feed additives designed to optimize livestock nutrition, rumen health, and productivity.',
   },
   Aqua: {
     title: 'Herbal Aquaculture & Fish Feed Supplements | VEDVET',
     description: 'Enhance aquatic species growth and water health with VEDVET natural aquaculture feed additives and herbal supplements for fish and shrimp.',
-    pageTitle: 'Aquaculture Healthcare & Feed Additives',
+    pageTitle: 'Aquaculture Healthcare and Feed Additives',
     tagline: 'Specialized herbal formulations for fish and shrimp farming that improve survival rates and feed conversion.',
   },
   Pets: {
     title: 'Natural Pet Healthcare & Nutrition Supplements | VEDVET',
     description: 'Support companion animal vitality and wellbeing with VEDVET natural herbal supplements formulated specifically for dogs, cats, and pets.',
-    pageTitle: 'Pet Healthcare & Nutrition Supplements',
+    pageTitle: 'Pet Healthcare and Nutrition Supplements',
     tagline: 'Gentle, effective herbal supplements that promote vitality, immunity, and longevity in companion animals.',
   },
 };

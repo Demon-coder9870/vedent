@@ -19,7 +19,7 @@ const capabilities = [
     delay: 200,
   },
   {
-    title: 'Research & Innovation',
+    title: 'Research and Innovation',
     desc: 'Continuous scientific research pioneering cutting-edge formulations that integrate herbal extracts with modern animal nutrition.',
     img: '/images/Innovation.webp',
     badge: 'R&D Driven',
@@ -27,7 +27,7 @@ const capabilities = [
     delay: 300,
   },
   {
-    title: 'Customer & Partner Trust',
+    title: 'Customer and Partner Trust',
     desc: 'Dedicated to supporting veterinarians, farmers, and healthcare partners with personalized guidance and reliable animal healthcare solutions.',
     img: '/images/It-Customers.webp',
     mob: '/images/It-Customers-mobile.webp',

@@ -11,6 +11,7 @@ import {
 } from '@/lib/products';
 import { getProductAllCategories, getProductPrimaryCategory } from '@/data/categoryHelpers';
 import { applyCategoryContent } from '@/lib/categoryContent';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 interface ProductDetailProps {
   product: Product;
@@ -96,7 +97,17 @@ export const getStaticProps: GetStaticProps<ProductDetailProps> = async ({ param
     };
   }
 
-  const relatedProducts = getRelatedProducts(product.slug, product.category, 4);
+  // Related product cards only display these fields, so only these are sent to the page
+  // (keeps the HTML small; the cards look and work exactly the same).
+  const RELATED_CARD_FIELDS = ['name', 'slug', 'category', 'image', 'featured', 'presentation', 'shortDescription'] as const;
+  const relatedProducts = getRelatedProducts(product.slug, product.category, 4).map((p) => {
+    const card: Record<string, unknown> = {};
+    RELATED_CARD_FIELDS.forEach((key) => {
+      const value = (p as unknown as Record<string, unknown>)[key];
+      if (value !== undefined) card[key] = value;
+    });
+    return card as unknown as Product;
+  });
 
   // Poultry / Swine / Livestock pages show the content written for that category.
   // A page with its own content is its own canonical; otherwise it points to the primary category page.
@@ -108,6 +119,7 @@ export const getStaticProps: GetStaticProps<ProductDetailProps> = async ({ param
       relatedProducts,
       category: categoryParam,
       canonicalCategory: hasCategoryContent ? categoryParam : getProductPrimaryCategory(product.category),
+      ...seoOverrideProps(`/products/${categoryParam}/${product.slug}`),
     },
   };
 };

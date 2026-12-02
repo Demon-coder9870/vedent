@@ -9,6 +9,7 @@ import Hero from '@/components/home/Hero';
 import { getCanonicalUrl } from '@/data/seoConfig';
 import SocialMeta from '@/components/common/SocialMeta';
 import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, getHomepageFaqSchema } from '@/data/schemaConfig';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 // Below-the-fold components dynamically code-split while preserving SSR for SEO & content integrity
 const Counter = dynamic(() => import('@/components/home/Counter'));
@@ -153,6 +154,6 @@ export default function Home() {
 
 export const getStaticProps: GetStaticProps = async () => {
   return {
-    props: {},
+    props: { ...seoOverrideProps('/') },
   };
 };

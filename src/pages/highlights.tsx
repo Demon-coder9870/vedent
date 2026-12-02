@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer';
 import PageHeader from '@/components/layout/PageHeader';
 import { getCanonicalUrl } from '@/data/seoConfig';
 import SocialMeta from '@/components/common/SocialMeta';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 // Array of images for the gallery - converted to high-performance WebP
 const highlightsImages = [
@@ -72,7 +73,7 @@ export default function HighlightsPage() {
       <main className="highlights-page-section">
         <div className="container-wide">
           <div className="highlights-header" data-aos="fade-up">
-            <span className="section-label">Moments &amp; Milestones</span>
+            <span className="section-label">Moments and Milestones</span>
             <h2 className="section-title">A Visual Journey Through Our Work</h2>
             <div className="title-underline" style={{ margin: '0 auto' }}></div>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>
@@ -118,6 +119,6 @@ export default function HighlightsPage() {
 
 export const getStaticProps: GetStaticProps = async () => {
   return {
-    props: {},
+    props: { ...seoOverrideProps('/highlights') },
   };
 };

@@ -464,7 +464,7 @@
                 "amount": "50–60 ml"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "5–8 ml"
               }
             ]
@@ -620,7 +620,7 @@
                 "amount": "15–25 ml per animal"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "5–8 ml per animal"
               }
             ]
@@ -1077,7 +1077,7 @@
                 "amount": "50–60 ml, Twice daily, 3–5 days"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "5–8 ml, Twice daily, 3–5 days"
               }
             ]
@@ -1261,7 +1261,7 @@
                 "amount": "40–60 ml, orally, once daily, 10 days or more"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "5–8 ml, orally, once daily, 10 days or more"
               }
             ]
@@ -1591,7 +1591,7 @@
                 "amount": "50–60 ml"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "5–8 ml"
               }
             ]
@@ -2671,7 +2671,7 @@
             "name": "Powder",
             "dosages": [
               {
-                "target": "Lamb, Sheep, Goat, Camel, Horse, Cow & Calves",
+                "target": "Lamb, Sheep, Goat, Camel, Horse, Cow and Calves",
                 "amount": "1 kg per ton of feed"
               }
             ]
@@ -3202,7 +3202,7 @@
                 "amount": "10–20 ml per animal"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "2–5 ml per animal"
               }
             ]
@@ -3795,11 +3795,11 @@
             "name": "Daily, orally, or as directed by a veterinarian",
             "dosages": [
               {
-                "target": "Camel, Horse, Cow & Calves",
+                "target": "Camel, Horse, Cow and Calves",
                 "amount": "10–20 ml per animal"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "8–10 ml per animal"
               },
               {
@@ -3948,7 +3948,7 @@
                 "amount": "10 ml per animal"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "2 ml per animal"
               }
             ]
@@ -4210,7 +4210,7 @@
                 "amount": "100–120 mL"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "30–40 mL"
               }
             ]
@@ -4360,7 +4360,7 @@
                 "amount": "50 ml"
               },
               {
-                "target": "Sheep & Goat",
+                "target": "Sheep and Goat",
                 "amount": "25 ml"
               }
             ]

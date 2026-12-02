@@ -17,6 +17,7 @@ import { categories, formatCategoryLabel, getProductAllCategories } from '@/data
 import { getCanonicalUrl } from '@/data/seoConfig';
 import SocialMeta from '@/components/common/SocialMeta';
 import { getCollectionPageSchema } from '@/data/schemaConfig';
+import { seoOverrideProps } from '@/lib/meta-tags/store';
 
 interface CategoryPageProps {
   categorySlug: string;
@@ -158,6 +159,7 @@ export const getStaticProps: GetStaticProps<CategoryPageProps> = async ({ params
       products,
       categoryCounts,
       seo,
+      ...seoOverrideProps(`/products/${lowerParam}`),
     },
   };
 };

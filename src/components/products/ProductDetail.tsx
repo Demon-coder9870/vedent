@@ -163,7 +163,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
         return (
           <PageHeader
             title={product.name}
-            eyebrow={product.category}
+            eyebrow={product.category.replace(/ & /g, ' and ')}
             tagline={product.tagline}
             breadcrumbs={[
               { label: 'Home', href: '/' },
@@ -252,7 +252,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
           <div className="pd3-right-panel">
             <div className="pd3-right-inner" data-aos="fade-up" data-aos-delay="200">
               <div className="pd3-header-meta">
-                <span className="pd3-eyebrow">{product.category}</span>
+                <span className="pd3-eyebrow">{product.category.replace(/ & /g, ' and ')}</span>
                 {product.featured && (
                   <FeaturedBadge featured={product.featured} size="lg" />
                 )}
@@ -447,7 +447,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
                 {hasDosage && (
                   <div id="pd3-dosage" className="pd3-detail-section" data-aos="fade-up">
                     <div className="pd3-section-num">{product.composition && product.composition.length > 0 ? '05' : '04'}</div>
-                    <h2 className="pd3-detail-h">Dosage & Administration</h2>
+                    <h2 className="pd3-detail-h">Dosage and Administration</h2>
                     <div>
                       {product.dosage.methods.map((method: any, i: number) => (
                         <div key={i} style={{ marginBottom: '25px', background: '#fcfdfd', border: '1px solid #eef2f6', borderRadius: '12px', overflow: 'hidden' }}>
@@ -525,7 +525,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
                       />
                     </div>
                     <div className="pd3-related-body">
-                      <span className="pd3-related-cat">{relProduct.category}</span>
+                      <span className="pd3-related-cat">{relProduct.category?.replace(/ & /g, ' and ')}</span>
                       <h3 className="pd3-related-name">{relProduct.name}</h3>
                       {relProduct.presentation && (
                         <div className="pd3-related-presentation">

@@ -20,6 +20,7 @@ const staticRoutes = [
   { url: '/highlights', priority: '0.8', changefreq: 'monthly' },
   { url: '/accreditations', priority: '0.8', changefreq: 'monthly' },
   { url: '/contact', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog', priority: '0.8', changefreq: 'weekly' },
 ];
 
 function getProductPrimaryCategory(category) {
@@ -62,18 +63,22 @@ function generateSitemap() {
   </url>`;
   });
 
-  // Extra category pages (Poultry / Swine / Livestock) that have their own written content.
-  // These are self-canonical, so they belong in the sitemap alongside the primary product URL.
+  // Extra category pages: every other category a product is listed in
+  // (plus any category that has its own written content in categoryContent.json).
   let categoryContent = {};
   try {
     categoryContent = JSON.parse(fs.readFileSync(categoryContentPath, 'utf8'));
   } catch (err) {
     console.error('Error reading categoryContent.json:', err.message);
   }
+  const ALL_CATEGORIES = ['poultry', 'swine', 'livestock', 'aqua', 'pets'];
   const categoryEntries = [];
   products.forEach((p) => {
     const primaryCat = getProductPrimaryCategory(p.category);
-    Object.keys(categoryContent[p.slug] || {}).forEach((cat) => {
+    const lower = (p.category || '').toLowerCase();
+    const listedIn = ALL_CATEGORIES.filter((c) => lower.includes(c === 'pets' ? 'pet' : c));
+    const cats = [...new Set([...Object.keys(categoryContent[p.slug] || {}), ...listedIn])];
+    cats.forEach((cat) => {
       if (cat === primaryCat) return;
       categoryEntries.push(`  <url>
     <loc>${SITE_URL}/products/${cat}/${p.slug}</loc>
