@@ -45,12 +45,27 @@ function ensureDirs() {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
 
+/** Blog text shows the word "and" wherever "&" was written on its own. */
+const useAnd = (text = '') => text.replace(/(^|\s)&(?=\s)/g, '$1and');
+
+function withAnd<T extends Pick<BlogPost, 'title' | 'excerpt' | 'content' | 'seoTitle' | 'seoDescription' | 'faqs'>>(p: T): T {
+  return {
+    ...p,
+    title: useAnd(p.title),
+    excerpt: useAnd(p.excerpt),
+    content: useAnd(p.content),
+    seoTitle: useAnd(p.seoTitle),
+    seoDescription: useAnd(p.seoDescription),
+    faqs: (p.faqs || []).map((f) => ({ question: useAnd(f.question), answer: useAnd(f.answer) })),
+  };
+}
+
 function readAll(): BlogPost[] {
   try {
     const raw = fs.readFileSync(POSTS_FILE, 'utf8');
     const data = JSON.parse(raw);
     // Older posts may not have newer fields yet — fill safe defaults.
-    return Array.isArray(data) ? data.map((p) => ({ focusKeyword: '', faqs: [], ...p })) : [];
+    return Array.isArray(data) ? data.map((p) => withAnd({ focusKeyword: '', faqs: [], ...p })) : [];
   } catch {
     return [];
   }
@@ -87,7 +102,7 @@ function cleanFaqs(v: unknown): BlogFaq[] {
 function sanitizeInput(input: BlogPostInput) {
   const status: PostStatus = input.status === 'published' ? 'published' : 'draft';
   const cover = clean(input.coverImage, 300);
-  return {
+  return withAnd({
     title: clean(input.title, 200),
     slug: slugify(clean(input.slug, 120) || clean(input.title, 200)),
     excerpt: clean(input.excerpt, 400),
@@ -100,7 +115,7 @@ function sanitizeInput(input: BlogPostInput) {
     seoDescription: clean(input.seoDescription, 320),
     focusKeyword: clean(input.focusKeyword, 100).replace(/\s+/g, ' '),
     faqs: cleanFaqs(input.faqs),
-  };
+  });
 }
 
 function uniqueSlug(base: string, posts: BlogPost[], ignoreId?: string): string {

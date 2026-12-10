@@ -36,7 +36,7 @@ export const EMPTY_POST: EditablePost = {
   faqs: [],
 };
 
-const CATEGORIES = ['Poultry', 'Swine', 'Livestock', 'Aqua', 'Pets', 'General'];
+const CATEGORIES = ['General', 'VEDVET'];
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
 
 type Tool = { icon: string; label: string; text?: string; run: () => void } | 'gap';
