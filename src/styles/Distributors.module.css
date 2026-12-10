@@ -61,31 +61,50 @@
 }
 
 /* ---------- Intro + stats ---------- */
-.introGrid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 70px;
+.introSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 80px 0 55px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+}
+
+.introTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #0b1a3a;
+  margin: 0 0 22px;
 }
 
 .introText {
+  max-width: 700px;
   font-size: 1.08rem;
-  color: #4b5563;
-  line-height: 1.8;
+  color: #3b4763;
+  line-height: 1.75;
   margin: 0 0 30px;
 }
 
 .introActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  justify-content: center;
+  gap: 20px;
 }
 
 .btnOutline {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 24px;
+  padding: 10px 28px;
   border-radius: var(--radius-full);
   border: 1.5px solid var(--lime-dark);
   color: var(--lime-dark);
@@ -93,7 +112,7 @@
   font-size: 0.85rem;
   font-family: var(--font-text);
   letter-spacing: 0.02em;
-  background: transparent;
+  background: #fff;
   transition: all 0.3s;
 }
 
@@ -103,100 +122,87 @@
   transform: translateY(-3px);
 }
 
-/* Key numbers: four rectangular cards, two per row; both cards in a row share the taller one's height.
-   On scroll into view the numbers count up.
-*/
-.statsPanel {
+/* Key numbers: one white pill split into four by thin dividers */
+.statsBar {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px 26px;
-  align-items: stretch;
-}
-
-.statCell {
-  --shift: 0px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 18px 26px 18px 30px;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1080px;
+  margin: 48px auto 0;
+  padding: 26px 24px;
+  border-radius: 999px;
   background: #fff;
-  border: 1px solid rgba(42, 83, 134, 0.14);
-  border-radius: 14px;
-  box-shadow: 0 16px 36px -16px rgba(11, 26, 51, 0.28);
-  transform: translateY(calc(var(--shift)));
+  box-shadow: 0 18px 45px rgba(20, 70, 160, 0.1);
 }
 
-/* Blue accent edge */
-.statCell::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--grad-lime);
-}
-
-.statHead {
+.statItem {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
+  justify-content: center;
+  gap: 18px;
+  padding: 4px 12px;
+}
+
+.statItem + .statItem {
+  border-left: 1px solid #dbe4f3;
 }
 
 .statIcon {
   display: inline-flex;
-  color: var(--lime-dark);
+  flex-shrink: 0;
+  color: #0a63e0;
 }
 
 .statIcon svg {
-  width: 26px;
-  height: 26px;
-}
-
-.statIndex {
-  font-family: var(--font-text);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(42, 83, 134, 0.35);
+  width: 34px;
+  height: 34px;
 }
 
 .statValue {
   font-family: var(--font-text);
-  font-size: clamp(1.8rem, 2.3vw, 2.2rem);
-  font-weight: 600;
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  font-weight: 700;
   font-variant-numeric: tabular-nums lining-nums;
-  color: var(--charcoal);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  color: #0b1a3a;
+  line-height: 1.2;
   white-space: nowrap;
-}
-
-.statUnit {
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--lime-dark);
-  margin-left: 8px;
-}
-
-/* Accent line that draws in under each number */
-.statLine {
-  display: block;
-  width: 34px;
-  height: 2px;
-  margin: 10px 0 8px;
-  border-radius: 2px;
-  background: var(--grad-lime);
-  transform-origin: left;
 }
 
 .statLabel {
   font-family: var(--font-text);
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+  font-size: 0.92rem;
+  color: #5b6785;
+  line-height: 1.4;
 }
 
+@media (max-width: 860px) {
+  .statsBar {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 22px;
+    border-radius: 28px;
+    padding: 24px 12px;
+  }
+  .statItem {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .statItem:nth-child(odd) {
+    border-left: 0;
+  }
+  .statIcon svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .introSection {
+    padding: 56px 0;
+  }
+  .introTitle br {
+    display: none;
+  }
+}
 
 /* ---------- Cards (why partner) ---------- */
 .cardGrid {
@@ -252,100 +258,306 @@
   font-weight: 600;
 }
 
-/* ---------- Looking for / partners receive ---------- */
-/* White card on the left overlapping a light blue panel on the right, joined by a round arrow */
-.fit {
+/* ---------- Looking for / partners receive (bento grid) ---------- */
+.bentoSection {
   position: relative;
+  padding: 70px 0;
+  background: linear-gradient(180deg, #f8faff 0%, #f1f6ff 100%);
+  overflow: hidden;
+}
+
+.bento {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 3fr 4fr;
+  gap: 14px;
   align-items: stretch;
 }
 
-.fitLeft {
-  position: relative;
-  z-index: 1;
-  background: #fff;
-  border: 1px solid var(--border-light);
-  /* Right edge curves outward to a rounded point in the middle, where the arrow sits */
-  border-radius: 26px 90px 90px 26px / 26px 50% 50% 26px;
-  padding: 44px 84px 44px 44px;
-  box-shadow: 0 18px 50px rgba(42, 83, 134, 0.12);
-  margin-right: -28px;
-}
-
-.fitRight {
-  background: linear-gradient(135deg, #eaf2ff 0%, #f5f9ff 100%);
-  border: 1px solid rgba(96, 165, 250, 0.18);
-  border-radius: 0 26px 26px 0;
-  /* Starts behind the white card so the blue fills the space around its curved edge */
-  margin-left: -80px;
-  padding: 44px 44px 44px 176px;
-}
-
-.fitTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 2.2vw, 2rem);
-  font-weight: 800;
-  margin: 0 0 26px;
-  color: var(--charcoal);
-  line-height: 1.2;
-}
-
-.fitArrow {
-  position: absolute;
-  z-index: 2;
-  left: calc(50% + 28px);
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--grad-lime);
-  color: #fff;
-  border: 6px solid #fff;
-  box-shadow: var(--shadow-lime);
+.bentoProfile,
+.bentoSide {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
+  flex-direction: column;
+  min-width: 0;
 }
 
-.receiveList {
+.bentoSide {
+  gap: 14px;
+}
+
+.bentoCard,
+.bentoBenefit,
+.bentoHeader {
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.bentoCard:hover,
+.bentoBenefit:hover,
+.bentoHeader:hover {
+  transform: translateY(-4px);
+}
+
+.bentoCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  padding: 40px 40px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(20, 70, 160, 0.08);
+}
+
+.bentoCard:hover {
+  box-shadow: 0 20px 44px rgba(20, 70, 160, 0.14);
+}
+
+.bentoLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0a63e0;
+  margin-bottom: 14px;
+}
+
+.bentoLabel::before {
+  content: '';
+  width: 46px;
+  height: 3px;
+  border-radius: 3px;
+  background: #0a63e0;
+}
+
+.bentoTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.3vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #0b1a3a;
+  margin: 0 0 18px;
+}
+
+.bentoIntro {
+  font-family: var(--font-text);
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: #3b4763;
+  margin: 0 0 24px;
+}
+
+.bentoList {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: grid;
+  gap: 15px;
 }
 
-.receiveList li {
+.bentoList li {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 13px 0;
-  border-bottom: 1px solid rgba(42, 83, 134, 0.1);
-  color: #374151;
-  line-height: 1.5;
+  line-height: 1.45;
+  color: #25304b;
+  font-size: 0.98rem;
 }
 
-.receiveList li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.receiveList li:first-child {
-  padding-top: 0;
-}
-
-.receiveIcon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #dbe8ff;
-  color: var(--lime-dark);
+.bentoCheck {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #0a6cf0;
+  color: #fff;
   font-size: 1rem;
+}
+
+.bentoHeader {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 175px;
+  padding: 30px 42px;
+  border-radius: 28px;
+  background: linear-gradient(165deg, #0760c9 0%, #0047a8 55%, #003689 100%);
+  box-shadow: 0 16px 38px rgba(0, 58, 148, 0.24);
+}
+
+.bentoHeader:hover {
+  box-shadow: 0 24px 48px rgba(0, 58, 148, 0.34);
+}
+
+/* Large faded "V" mark on the right of the blue card */
+.bentoHeader::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -30px;
+  top: -10px;
+  width: 200px;
+  height: 200px;
+  background: url('/favicon.svg') center / contain no-repeat;
+  filter: brightness(0) invert(1);
+  opacity: 0.09;
+}
+
+.bentoHeader h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.15vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  margin: 0;
+}
+
+.bentoHeader h2::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 3px;
+  margin: 12px 0;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.bentoHeader p {
+  font-family: var(--font-text);
+  max-width: 420px;
+  margin: 0;
+  line-height: 1.55;
+  color: #cfe0ff;
+}
+
+.bentoBenefits {
+  flex: 1;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 14px;
+}
+
+.bentoItem {
+  display: flex;
+}
+
+.bentoBenefit {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 21px 24px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(20, 70, 160, 0.08);
+  font-family: var(--font-text);
+  line-height: 1.5;
+  font-size: 1rem;
+  color: #25304b;
+}
+
+.bentoBenefit:hover {
+  box-shadow: 0 18px 38px rgba(20, 70, 160, 0.15);
+}
+
+.bentoIcon {
   flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e3eeff;
+  color: #0a5cd6;
+  font-size: 1.65rem;
+}
+
+/* Entrance animations. Elements are hidden only once JS is ready to animate them.
+   Wrappers are animated, so the hover lift on the cards inside keeps working. */
+.bentoArmed:not(.bentoVisible) .bentoProfile,
+.bentoArmed:not(.bentoVisible) .bentoHeader,
+.bentoArmed:not(.bentoVisible) .bentoItem,
+.bentoArmed:not(.bentoVisible) .bentoCheck {
+  opacity: 0;
+}
+
+/* Put the moving elements on their own layers so the browser doesn't repaint shadows every frame */
+.bentoArmed .bentoProfile,
+.bentoArmed .bentoHeader,
+.bentoArmed .bentoItem,
+.bentoArmed .bentoCheck {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* 1. Left card slides in from the left */
+.bentoVisible .bentoProfile {
+  animation: bentoFromLeft 1.05s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+}
+
+/* 2. Blue header slides down from the top */
+.bentoVisible .bentoHeader {
+  animation: bentoFromTop 1s cubic-bezier(0.33, 1, 0.68, 1) 0.2s backwards;
+}
+
+/* 3. Benefit cards fade up one after another, 100ms apart */
+.bentoVisible .bentoItem {
+  animation: bentoFadeUp 0.8s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+  animation-delay: calc(0.5s + var(--i) * 0.16s);
+}
+
+/* 4. Checkmarks scale in */
+.bentoVisible .bentoCheck {
+  animation: bentoPop 0.65s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+  animation-delay: calc(0.65s + var(--i) * 0.14s);
+}
+
+@keyframes bentoFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-48px, 0, 0);
+  }
+}
+
+@keyframes bentoFromTop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0);
+  }
+}
+
+@keyframes bentoFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+
+@keyframes bentoPop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bentoCard,
+  .bentoBenefit,
+  .bentoHeader {
+    transition: none;
+  }
 }
 
 .list {
@@ -492,49 +704,114 @@
 }
 
 /* ---------- Apply form ---------- */
+.applySection {
+  padding: 80px 0;
+  background: linear-gradient(180deg, #fbfcff 0%, #f6f9ff 100%);
+}
+
 .applyGrid {
   display: grid;
-  grid-template-columns: 0.8fr 1.4fr;
-  gap: 50px;
-  align-items: start;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 40px;
+  align-items: center;
 }
 
 .applyIntro {
-  position: sticky;
-  top: 120px;
+  min-width: 0;
+}
+
+.applyLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0a63e0;
+  margin-bottom: 26px;
+}
+
+.applyLabel::before {
+  content: '';
+  width: 54px;
+  height: 3px;
+  border-radius: 3px;
+  background: #0a63e0;
+}
+
+.applyTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #0b1a45;
+  margin: 0 0 28px;
+}
+
+.applyText {
+  font-family: var(--font-text);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: #4a5578;
+  max-width: 600px;
+  margin: 0 0 36px;
 }
 
 .contactCard {
-  background: #fff;
-  border: 1px solid var(--border-light);
-  border-radius: 20px;
-  padding: 30px 28px;
-  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px 30px;
+  padding: 28px 30px;
+  background: #f8fbff;
+  border: 1px solid #dce7f8;
+  border-radius: 24px;
 }
 
-.contactCard h3 {
+.contactAbout {
+  flex: 1 1 230px;
+}
+
+.contactAbout h3 {
   font-family: var(--font-heading);
-  font-size: 1.3rem;
-  margin: 0 0 18px;
+  font-size: 1.25rem;
+  color: #0b1a45;
+  margin: 0 0 12px;
+}
+
+.contactAbout p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #3b4763;
+}
+
+.contactList {
+  display: grid;
+  gap: 12px;
+  padding-left: 30px;
+  border-left: 1px solid #d5e0f2;
 }
 
 .contactRow {
   display: flex;
-  gap: 14px;
+  gap: 18px;
   align-items: center;
-  margin-bottom: 14px;
-  color: #444;
+  color: #0b1a45;
 }
 
 .contactRow a {
   color: inherit;
+  white-space: nowrap;
 }
 
 .contactRow i {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--lime);
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: #0a6cff;
   color: #fff;
   display: flex;
   align-items: center;
@@ -542,34 +819,76 @@
   flex-shrink: 0;
 }
 
-.whatsappBtn {
-  margin-top: 8px;
+.applyActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 20px;
+  gap: 20px 30px;
+  margin-top: 46px;
+}
+
+.whatsappBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 30px;
   border-radius: var(--radius-full);
-  background: #1f8a4c;
+  background: #25d366;
   color: #fff;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1rem;
+  box-shadow: 0 12px 26px rgba(37, 211, 102, 0.3);
   transition: filter 0.2s, transform 0.2s;
+}
+
+.whatsappBtn i:first-child {
+  font-size: 1.6rem;
 }
 
 .whatsappBtn:hover {
   color: #fff;
-  filter: brightness(1.08);
+  filter: brightness(0.95);
   transform: translateY(-2px);
+}
+
+.portfolioLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 8px 30px;
+  border-left: 1px solid #c9d7ee;
+  color: #0a63e0;
+  font-weight: 600;
+}
+
+.portfolioLink span {
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 3px;
+}
+
+.portfolioLink:hover {
+  color: #0b1a45;
 }
 
 .form {
   background: #fff;
-  border: 1px solid var(--border-light);
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: var(--shadow-md);
+  border: 1px solid #e3ebfa;
+  border-radius: 32px;
+  padding: 48px;
+  box-shadow: 0 18px 60px rgba(40, 90, 200, 0.1);
+}
+
+.formTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+  font-weight: 700;
+  color: #0b1a45;
+  margin: 0 0 10px;
+}
+
+.formSubtitle {
+  color: #4a5578;
+  margin: 0 0 30px;
 }
 
 .formGrid {
@@ -586,18 +905,19 @@
 .fieldLabel {
   display: block;
   margin-bottom: 8px;
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: var(--charcoal);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0b1a45;
 }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  padding: 12px 15px;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid #d3ddf0;
   font-family: var(--font-text);
   font-size: 0.95rem;
   background: #fff;
@@ -620,12 +940,12 @@
 /* Lighter placeholder text (dropdowns too, while nothing is chosen) */
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #b3b9c4;
+  color: #9aa8c7;
   opacity: 1;
 }
 
 .field select[data-empty] {
-  color: #b3b9c4;
+  color: #9aa8c7;
 }
 
 .field select option {
@@ -642,9 +962,9 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 15px;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid #d3ddf0;
   font-family: var(--font-text);
   font-size: 0.95rem;
   background: #fff;
@@ -654,7 +974,7 @@
 }
 
 .multiButton[data-empty] {
-  color: #b3b9c4;
+  color: #9aa8c7;
 }
 
 .multiButton:focus-visible,
@@ -752,8 +1072,9 @@
 .submit {
   width: 100%;
   justify-content: center;
-  padding: 14px 24px !important;
-  font-size: 0.95rem !important;
+  padding: 17px 24px !important;
+  font-size: 1.05rem !important;
+  background: #0a6cff !important;
 }
 
 .success,
@@ -776,26 +1097,55 @@
 }
 
 /* ---------- FAQ ---------- */
+/* Heading on the left (stays in view while scrolling), questions on the right */
+.faqLayout {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.faqIntro {
+  position: sticky;
+  top: 120px;
+}
+
+.faqText {
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 380px;
+  margin: 0 0 28px;
+}
+
 .faqList {
-  max-width: 880px;
-  margin: 0 auto;
   display: grid;
   gap: 14px;
+  min-width: 0;
 }
 
 .faq {
   background: #fff;
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid #e5ebf5;
+  border-radius: 18px;
   overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.faq:hover {
+  border-color: #bcd3fb;
+}
+
+.faq[open] {
+  background: #f5f9ff;
+  border-color: #bcd3fb;
+  box-shadow: 0 14px 34px rgba(20, 70, 160, 0.09);
 }
 
 .faq summary {
   list-style: none;
   cursor: pointer;
-  padding: 22px 26px;
-  font-weight: 700;
+  padding: 20px 24px;
+  font-weight: 600;
   font-size: 1.05rem;
   color: var(--charcoal);
   display: flex;
@@ -809,30 +1159,45 @@
 }
 
 .faq summary i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf2ff;
   color: var(--lime-dark);
-  transition: transform 0.3s;
+  transition: transform 0.3s, background-color 0.3s, color 0.3s;
   flex-shrink: 0;
 }
 
 .faq[open] summary i {
   transform: rotate(45deg);
+  background: #0a63e0;
+  color: #fff;
 }
 
 .faq p {
   margin: 0;
-  padding: 0 26px 22px;
-  color: #555;
+  padding: 0 76px 22px 24px;
+  color: #4b5563;
   line-height: 1.75;
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1320px) {
-  .introGrid {
+@media (max-width: 900px) {
+  .faqLayout {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 34px;
+  }
+  .faqIntro {
+    position: static;
+  }
+  .faq p {
+    padding-right: 24px;
   }
 }
 
+/* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
   .rangeGrid {
     grid-template-columns: repeat(3, 1fr);
@@ -840,42 +1205,42 @@
 }
 
 @media (max-width: 1024px) {
-  .introGrid,
   .applyGrid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .applyIntro {
-    position: static;
-  }
   .cardGrid {
     grid-template-columns: repeat(2, 1fr);
   }
-  /* Stack the two halves; the arrow points down between them */
-  .fit {
+  .bento {
     grid-template-columns: 1fr;
-  }
-  .fitLeft {
-    margin-right: 0;
-    border-radius: 26px 26px 26px 26px / 26px 26px 26px 26px;
-    padding: 36px 28px 44px;
-  }
-  .fitRight {
-    border-radius: 0 0 26px 26px;
-    margin-left: 0;
-    margin-top: -26px;
-    padding: 56px 28px 36px;
-  }
-  .fitArrow {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: rotate(90deg);
-    margin: -32px auto;
   }
 }
 
 @media (max-width: 768px) {
+  .bentoSection {
+    padding: 70px 0;
+  }
+  .bentoCard {
+    padding: 34px 24px;
+  }
+  .bentoHeader {
+    padding: 32px 26px;
+    min-height: 0;
+  }
+  .bentoBenefits {
+    grid-template-columns: 1fr;
+  }
+  .bentoBenefit {
+    gap: 18px;
+    padding: 18px;
+  }
+  .bentoIcon {
+    width: 58px;
+    height: 58px;
+    border-radius: 20px;
+    font-size: 1.5rem;
+  }
   .section,
   .sectionAlt {
     padding: 70px 0;
@@ -890,8 +1255,26 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
   }
+  .applySection {
+    padding: 60px 0;
+  }
   .form {
-    padding: 26px 20px;
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+  .contactCard {
+    padding: 22px 20px;
+  }
+  .contactList {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .applyActions {
+    margin-top: 30px;
+  }
+  .portfolioLink {
+    padding-left: 0;
+    border-left: 0;
   }
   .formGrid {
     grid-template-columns: 1fr;
@@ -899,19 +1282,369 @@
 }
 
 @media (max-width: 480px) {
-  .statsPanel {
-    grid-template-columns: 1fr;
-  }
-  .statsPanel {
-    gap: 16px;
-  }
-  .statCell {
-    padding: 16px 20px 16px 26px;
-  }
   .rangeGrid {
     grid-template-columns: 1fr;
   }
   .rangeCard {
     aspect-ratio: 4 / 5;
   }
+}
+
+/* ---------- Subtle motion (movement only, no design changes) ----------
+   Skipped entirely for visitors who have turned animations off. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Stat bar icons float gently, one after another */
+  .statIcon {
+    animation: gentleFloat 3.2s ease-in-out infinite;
+  }
+  .statItem:nth-child(2) .statIcon {
+    animation-delay: 0.4s;
+  }
+  .statItem:nth-child(3) .statIcon {
+    animation-delay: 0.8s;
+  }
+  .statItem:nth-child(4) .statIcon {
+    animation-delay: 1.2s;
+  }
+
+  /* Button arrows nudge forward on hover */
+  .introActions i,
+  .faqIntro :global(.btn-primary) i,
+  .submit i,
+  .whatsappBtn i:last-child,
+  .portfolioLink i,
+  .rangeLink i {
+    display: inline-block;
+    transition: transform 0.3s var(--ease);
+  }
+  .introActions > *:hover i,
+  .faqIntro :global(.btn-primary):hover i,
+  .submit:hover i,
+  .whatsappBtn:hover i:last-child,
+  .rangeCard:hover .rangeLink i {
+    transform: translateX(5px);
+  }
+  .portfolioLink:hover i {
+    transform: translate(3px, -3px);
+  }
+
+  /* Icons give a small "pop" when their card is hovered */
+  .cardIcon,
+  .bentoIcon,
+  .contactRow i {
+    transition: transform 0.35s var(--ease);
+  }
+  .card:hover .cardIcon,
+  .bentoBenefit:hover .bentoIcon {
+    transform: scale(1.1) rotate(-6deg);
+  }
+  .contactRow:hover i {
+    transform: scale(1.12);
+  }
+
+  /* Soft pulse that draws the eye to WhatsApp */
+  .whatsappBtn {
+    animation: whatsappPulse 2.6s ease-out infinite;
+  }
+
+  /* Form fields transition smoothly on hover and focus */
+  .field input,
+  .field select,
+  .multiButton {
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .field input:hover:not(:focus),
+  .field select:hover:not(:focus),
+  .multiButton:hover {
+    border-color: #9dbcf5;
+  }
+
+  /* FAQ answer and sector list ease in when opened */
+  .faq[open] p,
+  .multiMenu {
+    animation: easeDown 0.35s var(--ease);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes whatsappPulse {
+  0% {
+    box-shadow: 0 12px 26px rgba(37, 211, 102, 0.3), 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 12px 26px rgba(37, 211, 102, 0.3), 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+}
+
+@keyframes easeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- Form validation: red field + message underneath ---------- */
+.invalid > label:not(.consent),
+.invalid > .fieldLabel {
+  color: #d93025;
+}
+
+.invalid input,
+.invalid select,
+.invalid .multiButton,
+.invalid input:hover:not(:focus),
+.invalid select:hover:not(:focus),
+.invalid .multiButton:hover {
+  border-color: #ef4444;
+}
+
+.invalid input::placeholder,
+.invalid select[data-empty],
+.invalid .multiButton[data-empty] {
+  color: #e5675f;
+}
+
+.invalid input:focus,
+.invalid select:focus,
+.invalid .multiButton:focus-visible {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+
+.invalid .multiOption input {
+  border: 0;
+}
+
+.fieldError {
+  margin: 6px 0 0 4px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #d93025;
+}
+
+/* ---------- Rolling numbers in the stat bar ---------- */
+.roll {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  vertical-align: bottom;
+  text-align: right;
+}
+
+.rollTrack {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition: transform 2.2s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.rollTrack span {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Smoother motion across the page ---------- */
+/* Portfolio cards fade in on scroll as well as slide (their hover transition was hiding the fade) */
+.rangeCard[data-aos] {
+  transition: opacity 0.9s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.rangeImg {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rangeMore {
+  transition: grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rangeMoreInner {
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep floating icons on their own layer so they don't shimmer */
+@media (prefers-reduced-motion: no-preference) {
+  .statIcon {
+    will-change: transform;
+  }
+}
+
+/* ---------- Process steps: 4 across on laptops, 2 x 2 on tablets, 1 on phones ---------- */
+.processSection {
+  background-color: #f8fafc;
+  padding: 100px 0;
+}
+
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+}
+
+@media (max-width: 1100px) {
+  .processGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .processGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ---------- Tablet and phone layout ---------- */
+/* Portfolio: wrap and centre, so a shorter last row never leaves a gap on one side */
+@media (max-width: 1200px) {
+  .rangeGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .rangeCard {
+    width: calc((100% - 40px) / 3);
+    aspect-ratio: 4 / 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .rangeCard {
+    width: calc((100% - 14px) / 2);
+  }
+  .processSection {
+    padding: 70px 0;
+  }
+}
+
+/* Tablets: there is room for two columns */
+@media (min-width: 601px) and (max-width: 768px) {
+  .cardGrid,
+  .bentoBenefits,
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card {
+    padding: 28px 22px;
+  }
+}
+
+/* Phones: tighter spacing and shorter cards, so there is less scrolling */
+@media (max-width: 600px) {
+  .section,
+  .sectionAlt,
+  .bentoSection,
+  .applySection,
+  .processSection {
+    padding: 52px 0;
+  }
+  .center {
+    margin-bottom: 30px;
+  }
+  .cardGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  /* Icon sits beside the heading */
+  .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    gap: 12px 14px;
+    padding: 22px 20px;
+  }
+  .cardIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .cardTitle {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .cardText {
+    grid-column: 1 / -1;
+  }
+  .introActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+  }
+  .introActions > * {
+    justify-content: center;
+  }
+  .applyActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .whatsappBtn,
+  .portfolioLink {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .rangeCard {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 400px) {
+  .statsBar {
+    padding: 22px 6px;
+  }
+  .statItem {
+    gap: 8px;
+    padding: 4px 8px;
+  }
+  .statIcon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .contactRow {
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Space between the checkbox and its text (.field label would otherwise override the flex gap) */
+.field label.multiOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* "Why partner" items: no card background, border or shadow */
+.card,
+.card:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }

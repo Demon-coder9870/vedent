@@ -8,6 +8,8 @@ const navItems = [
   { label: 'Products', href: '/products' },
   { label: 'Accreditations', href: '/accreditations' },
   { label: 'Highlights', href: '/highlights' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Distributors', href: '/distributors' },
   { label: 'Contact Us', href: '/contact' },
 ];
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -26,11 +26,16 @@ const TITLE = 'Animal Health Blog | Poultry, Livestock & Aqua Insights | VEDVET'
 const DESCRIPTION =
   'Expert articles from VEDVET on poultry, swine, livestock, aqua and pet health: common problems, prevention tips and natural herbal solutions.';
 
-const fmtDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const CATEGORIES = ['Poultry', 'Swine', 'Livestock', 'Aqua', 'Pets', 'General'];
+const ALL = 'All Articles';
+
+const shortDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function BlogIndex({ posts }: { posts: PostCard[] }) {
   const url = getCanonicalUrl('/blog');
+  const [category, setCategory] = useState(ALL);
+  const shown = category === ALL ? posts : posts.filter((p) => p.category === category);
   return (
     <>
       <Head>
@@ -72,27 +77,54 @@ export default function BlogIndex({ posts }: { posts: PostCard[] }) {
           {posts.length === 0 ? (
             <div className={styles.empty}>New articles are coming soon. Please check back later.</div>
           ) : (
-            <div className={styles.grid}>
-              {posts.map((p) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} className={styles.card}>
-                  {p.coverImage ? (
-                    <img src={p.coverImage} alt={p.title} title={p.title} className={styles.cardImage} loading="lazy" decoding="async" width={1200} height={675} />
-                  ) : (
-                    <div className={styles.cardImage} aria-hidden="true" />
-                  )}
-                  <div className={styles.cardBody}>
-                    <div className={styles.meta}>
-                      {p.category && <span className={styles.tag}>{p.category}</span>}
-                      <span>{fmtDate(p.publishedAt)}</span>
-                      <span>· {p.readMinutes} min read</span>
-                    </div>
-                    <h2 className={styles.cardTitle}>{p.title}</h2>
-                    {p.excerpt && <p className={styles.cardExcerpt}>{p.excerpt}</p>}
-                    <span className={styles.readMore}>Read article →</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <>
+              <div className={styles.filters} role="group" aria-label="Filter articles by category">
+                {[ALL, ...CATEGORIES].map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    className={c === category ? `${styles.filter} ${styles.filterActive}` : styles.filter}
+                    aria-pressed={c === category}
+                    onClick={() => setCategory(c)}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+
+              {shown.length === 0 ? (
+                <div className={styles.empty}>No articles in {category} yet. Please check back later.</div>
+              ) : (
+                <div className={styles.grid}>
+                  {shown.map((p) => (
+                    <Link key={p.slug} href={`/blog/${p.slug}`} className={styles.postCard}>
+                      <div className={styles.postCardMedia}>
+                        {p.coverImage && (
+                          <img src={p.coverImage} alt={p.title} title={p.title} loading="lazy" decoding="async" width={1200} height={675} />
+                        )}
+                        {p.category && <span className={styles.postCardTag}>{p.category}</span>}
+                        <span className={styles.postCardDate}>
+                          <i className="bi bi-calendar3" aria-hidden="true" /> {shortDate(p.publishedAt)}
+                        </span>
+                        <svg className={styles.postCardWave} viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+                          <path d="M0 8 C 6 22, 24 19, 50 15 C 76 11, 94 11, 100 22 L 100 30 L 0 30 Z" />
+                        </svg>
+                      </div>
+                      <div className={styles.postCardBody}>
+                        <h2 className={styles.postCardTitle}>{p.title}</h2>
+                        {p.excerpt && <p className={styles.postCardExcerpt}>{p.excerpt}</p>}
+                        <span className={styles.postCardMore}>
+                          Read article
+                          <span className={styles.postCardArrow}>
+                            <i className="bi bi-arrow-right" aria-hidden="true" />
+                          </span>
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>
