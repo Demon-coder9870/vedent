@@ -163,7 +163,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
         return (
           <PageHeader
             title={product.name}
-            eyebrow={product.category.replace(/ & /g, ' and ')}
+            eyebrow={catLabel}
             tagline={product.tagline}
             breadcrumbs={[
               { label: 'Home', href: '/' },
@@ -187,7 +187,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
             <div className="pd3-img-wrapper" data-aos="zoom-in" data-aos-duration="1000" style={{ position: 'relative' }}>
               <img
                 src={activeImg}
-                alt={product.name}
+                alt={product.name} title={product.name}
                 className="pd3-main-img"
                 width={500}
                 height={500}
@@ -240,7 +240,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
                     onClick={() => setActiveImg(img)}
                     className={`pd3-thumbnail ${activeImg === img ? 'active' : ''}`}
                   >
-                    <img src={img} alt={`Thumbnail ${idx}`} width={80} height={80} loading="lazy" decoding="async" />
+                    <img src={img} alt={`Thumbnail ${idx}`} title={`Thumbnail ${idx}`} width={80} height={80} loading="lazy" decoding="async" />
                   </div>
                 ))}
               </div>
@@ -252,7 +252,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
           <div className="pd3-right-panel">
             <div className="pd3-right-inner" data-aos="fade-up" data-aos-delay="200">
               <div className="pd3-header-meta">
-                <span className="pd3-eyebrow">{product.category.replace(/ & /g, ' and ')}</span>
+                <span className="pd3-eyebrow">{formatCategoryLabel(currentCategory || primaryCat)}</span>
                 {product.featured && (
                   <FeaturedBadge featured={product.featured} size="lg" />
                 )}
@@ -302,7 +302,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
                       <img 
                         key={idx}
                         src={imgSrc} 
-                        alt="Suitable for animals" 
+                        alt="Suitable for animals" title="Suitable for animals" 
                         style={{ height: '38px', width: 'auto', objectFit: 'contain', borderRadius: '4px' }} 
                       />
                     ))}
@@ -520,12 +520,12 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
                       )}
                       <img 
                         src={relProduct.image} 
-                        alt={relProduct.name} 
+                        alt={relProduct.name} title={relProduct.name} 
                         className="pd3-related-img" 
                       />
                     </div>
                     <div className="pd3-related-body">
-                      <span className="pd3-related-cat">{relProduct.category?.replace(/ & /g, ' and ')}</span>
+                      <span className="pd3-related-cat">{formatCategoryLabel(getProductPrimaryCategory(relProduct.category))}</span>
                       <h3 className="pd3-related-name">{relProduct.name}</h3>
                       {relProduct.presentation && (
                         <div className="pd3-related-presentation">
@@ -564,7 +564,7 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
           </button>
           <img 
             src={activeImg} 
-            alt={product.name} 
+            alt={product.name} title={product.name} 
             style={{ maxWidth: '90vw', maxHeight: '90vh', objectFit: 'contain', background: '#fff', padding: '20px', borderRadius: '30px' }}
             onClick={(e) => e.stopPropagation()} 
           />

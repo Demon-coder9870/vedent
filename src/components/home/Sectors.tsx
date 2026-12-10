@@ -55,7 +55,7 @@ export default function Sectors() {
                       <source media="(max-width: 768px)" srcSet={mob} />
                       <img
                         src={bg}
-                        alt={title}
+                        alt={title} title={title}
                         loading="lazy"
                         decoding="async"
                         style={{

@@ -59,29 +59,45 @@ function MyApp({ Component, pageProps, router }: AppProps) {
   // Admin panel visits are not tracked, so they don't count as website visitors.
   const trackAnalytics = !router.pathname.startsWith('/admin');
 
+  // Scroll animations. Every [data-aos] element starts hidden (opacity: 0) until AOS marks it,
+  // so AOS must start right away, rescan after client-side navigation, and — if it can't load —
+  // a fallback class reveals everything so sections never stay invisible.
   useEffect(() => {
-    const initAos = async () => {
-      try {
-        const AOS = (await import('aos')).default;
+    let cancelled = false;
+    let aos: { refreshHard: () => void } | null = null;
+    const reveal = () => document.documentElement.classList.add('aos-fallback');
+
+    // Safety net: if AOS isn't running within 2.5s (slow network, failed chunk), show all content.
+    const fallbackTimer = window.setTimeout(() => {
+      if (!aos) reveal();
+    }, 2500);
+
+    import('aos')
+      .then(({ default: AOS }) => {
+        if (cancelled) return;
         AOS.init({
           duration: 800,
           once: true,
           easing: 'ease-out-cubic',
           offset: 50,
         });
-      } catch (e) {
-        // Fallback gracefully if AOS fails to load
-      }
-    };
+        aos = AOS;
+        window.clearTimeout(fallbackTimer);
+      })
+      .catch(reveal);
 
-    if (typeof window !== 'undefined') {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(initAos, { timeout: 1500 });
-      } else {
-        setTimeout(initAos, 300);
-      }
-    }
-  }, []);
+    // New page via link: pick up its [data-aos] elements (they were not in the DOM at init).
+    const onRouteDone = () => {
+      if (aos) window.requestAnimationFrame(() => aos?.refreshHard());
+    };
+    router.events.on('routeChangeComplete', onRouteDone);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallbackTimer);
+      router.events.off('routeChangeComplete', onRouteDone);
+    };
+  }, [router.events]);
 
   return (
     <div className={`${jost.variable} ${playfair.variable}`}>
@@ -91,6 +107,11 @@ function MyApp({ Component, pageProps, router }: AppProps) {
         :root {
           --font-jost: ${jost.style.fontFamily};
           --font-playfair: ${playfair.style.fontFamily};
+        }
+        /* AOS could not start: show every animated element instead of leaving it hidden */
+        html.aos-fallback [data-aos] {
+          opacity: 1 !important;
+          transform: none !important;
         }
       `}</style>
       <Head>

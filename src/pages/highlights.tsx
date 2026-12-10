@@ -86,7 +86,7 @@ export default function HighlightsPage() {
             <div className="highlights-marquee-row marquee-left-to-right">
               {[...row1, ...row1].map((img, index) => (
                 <div key={`r1-${index}`} className="marquee-item">
-                  <img src={img.src} alt={img.alt} width={240} height={180} loading="lazy" decoding="async" />
+                  <img src={img.src} alt={img.alt} title={img.alt} width={240} height={180} loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
@@ -95,7 +95,7 @@ export default function HighlightsPage() {
             <div className="highlights-marquee-row marquee-right-to-left">
               {[...row2, ...row2].map((img, index) => (
                 <div key={`r2-${index}`} className="marquee-item">
-                  <img src={img.src} alt={img.alt} width={240} height={180} loading="lazy" decoding="async" />
+                  <img src={img.src} alt={img.alt} title={img.alt} width={240} height={180} loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
@@ -104,7 +104,7 @@ export default function HighlightsPage() {
             <div className="highlights-marquee-row marquee-left-to-right">
               {[...row3, ...row3].map((img, index) => (
                 <div key={`r3-${index}`} className="marquee-item">
-                  <img src={img.src} alt={img.alt} width={240} height={180} loading="lazy" decoding="async" />
+                  <img src={img.src} alt={img.alt} title={img.alt} width={240} height={180} loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>

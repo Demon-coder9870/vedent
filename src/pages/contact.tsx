@@ -231,10 +231,19 @@ export default function ContactPage() {
               <h2 className="section-title">How we build together</h2>
             </div>
 
+            {/* Outline filter: traces only the outer edge of the digit, so glyphs with
+                overlapping contours (Playfair's "4") don't show doubled inner lines */}
+            <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+              <filter id="process-num-outline">
+                <feMorphology in="SourceGraphic" operator="dilate" radius="1" result="outer" />
+                <feMorphology in="SourceGraphic" operator="erode" radius="1" result="inner" />
+                <feComposite in="outer" in2="inner" operator="out" />
+              </filter>
+            </svg>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px' }}>
               {processSteps.map((step, index) => (
                 <div key={index} className="process-card" data-aos="fade-up" data-aos-delay={index * 100}>
-                  <div className="process-card-num">
+                  <div className="process-card-num process-card-num--clean">
                     {step.num}
                   </div>
                   <h3 className="process-card-title">

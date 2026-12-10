@@ -41,7 +41,7 @@ export default function Certifications() {
                 <div className="cert-logo-circle" style={{ background: 'transparent', boxShadow: 'none' }}>
                   <img
                     src={cert.image}
-                    alt={isClone ? '' : cert.name}
+                    alt={isClone ? '' : cert.name} title={isClone ? '' : cert.name}
                     width={60}
                     height={60}
                     loading="lazy"

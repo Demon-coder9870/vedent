@@ -133,7 +133,7 @@ export default function Accreditations() {
                     <div className="acc-icon-box" style={{ background: 'transparent', boxShadow: 'none' }}>
                       <img
                         src={cert.image}
-                        alt={cert.title}
+                        alt={cert.title} title={cert.title}
                         width={120}
                         height={120}
                         loading="lazy"

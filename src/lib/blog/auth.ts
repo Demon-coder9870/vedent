@@ -1,6 +1,6 @@
 // Server-only admin authentication: credentials come from environment variables,
 // sessions are HMAC-signed HttpOnly cookies. No database required.
-//   ADMIN_EMAIL            e.g. admin@vedvet.com
+//   ADMIN_EMAIL            e.g. name@example.com
 //   ADMIN_PASSWORD_HASH    "scrypt:<saltHex>:<hashHex>"  (generate: node scripts/hash-password.js "<password>")
 //   ADMIN_SESSION_SECRET   long random string
 import crypto from 'crypto';

@@ -21,6 +21,7 @@ const staticRoutes = [
   { url: '/accreditations', priority: '0.8', changefreq: 'monthly' },
   { url: '/contact', priority: '0.8', changefreq: 'monthly' },
   { url: '/blog', priority: '0.8', changefreq: 'weekly' },
+  { url: '/distributors', priority: '0.8', changefreq: 'monthly' },
 ];
 
 function getProductPrimaryCategory(category) {

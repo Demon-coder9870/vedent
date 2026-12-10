@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import FeaturedBadge from './FeaturedBadge';
 import { ProductSummary } from '@/lib/products';
-import { getProductPrimaryCategory } from '@/data/categoryHelpers';
+import { getProductPrimaryCategory, formatCategoryLabel } from '@/data/categoryHelpers';
 import styles from '@/styles/ProductCatalog.module.css';
 
 interface ProductCardProps {
@@ -37,7 +37,7 @@ export default function ProductCard({ product, categoryContext = 'All', index = 
         <div className={styles.imageWrapper}>
           <img
             src={product.image}
-            alt={product.name}
+            alt={product.name} title={product.name}
             className={styles.image}
             width={300}
             height={300}
@@ -46,7 +46,7 @@ export default function ProductCard({ product, categoryContext = 'All', index = 
           />
         </div>
 
-        <div className={styles.categoryTag}>{product.category.replace(/ & /g, ' and ')}</div>
+        <div className={styles.categoryTag}>{formatCategoryLabel(cardCategory)}</div>
         <h3 className={styles.title}>{product.name}</h3>
 
         {product.presentation && (

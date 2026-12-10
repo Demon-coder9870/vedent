@@ -94,7 +94,7 @@ export default function BlogPostPage({ post }: Props) {
         <div className={styles.container}>
           <article className={styles.article}>
             {post.coverImage && (
-              <img src={post.coverImage} alt={post.title} className={styles.articleCover} width={1200} height={675} decoding="async" />
+              <img src={post.coverImage} alt={post.title} title={post.title} className={styles.articleCover} width={1200} height={675} decoding="async" />
             )}
             <div className={styles.articleInner}>
               <div className={styles.articleMeta}>

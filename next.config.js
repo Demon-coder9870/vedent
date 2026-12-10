@@ -160,6 +160,17 @@ const nextConfig = {
         destination: '/products',
         permanent: true,
       },
+      // 0.2 Product removed from a category: send its old category page to the poultry page
+      {
+        source: '/products/swine/vedblotnil',
+        destination: '/products/poultry/vedblotnil',
+        permanent: true,
+      },
+      {
+        source: '/products/livestock/vedph',
+        destination: '/products/poultry/vedph',
+        permanent: true,
+      },
       // 1. Static legacy page redirects
       {
         source: '/company-accreditions',

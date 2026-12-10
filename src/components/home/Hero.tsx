@@ -68,7 +68,7 @@ export default function Hero() {
                     <source media="(max-width: 768px)" srcSet={slide.mob} />
                     <img
                       src={slide.bg}
-                      alt="VEDVET Animal Healthcare"
+                      alt="VEDVET Animal Healthcare" title="VEDVET Animal Healthcare"
                       width={1920}
                       height={1080}
                       loading={i === 0 ? 'eager' : 'lazy'}

@@ -43,7 +43,7 @@ export default function About() {
                 src="/images/vedent-approch-mobile.webp"
                 srcSet="/images/vedent-approch-mobile.webp 520w, /images/vedent-approch.webp 1040w"
                 sizes="(max-width: 768px) 100vw, 520px"
-                alt="Veterinary Science at VEDVET"
+                alt="Veterinary Science at VEDVET" title="Veterinary Science at VEDVET"
                 width={1040}
                 height={693}
                 loading="lazy"

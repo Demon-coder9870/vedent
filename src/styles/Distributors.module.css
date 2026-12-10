@@ -1,0 +1,917 @@
+/* Distributors page (/distributors). Uses the site's theme variables from globals.css. */
+
+.section {
+  padding: 100px 0;
+}
+
+/* Dark background matching the home page sectors section (same gradient + soft blue glow) */
+.sectionNavy {
+  background: var(--grad-sectors);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionNavy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(96, 165, 250, 0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.sectionNavy > :global(.container-wide) {
+  position: relative;
+  z-index: 1;
+}
+
+.sectionNavy :global(.section-label) {
+  color: var(--lime-mid);
+}
+
+.sectionNavy :global(.section-label)::before {
+  background: var(--grad-lime);
+}
+
+.sectionNavy :global(.section-title) {
+  color: var(--white);
+}
+
+.sectionNavy :global(.section-subtitle) {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sectionAlt {
+  padding: 100px 0;
+  background-color: #f8fafc;
+}
+
+.center {
+  text-align: center;
+  margin: 0 auto 60px;
+  max-width: 760px;
+}
+
+.center :global(.section-label) {
+  justify-content: center;
+}
+
+.center :global(.section-subtitle) {
+  margin: 0 auto;
+  max-width: 680px;
+}
+
+/* ---------- Intro + stats ---------- */
+.introGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.introText {
+  font-size: 1.08rem;
+  color: #4b5563;
+  line-height: 1.8;
+  margin: 0 0 30px;
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--lime-dark);
+  color: var(--lime-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  font-family: var(--font-text);
+  letter-spacing: 0.02em;
+  background: transparent;
+  transition: all 0.3s;
+}
+
+.btnOutline:hover {
+  background: var(--lime-dark);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Key numbers: four rectangular cards, two per row; both cards in a row share the taller one's height.
+   On scroll into view the numbers count up.
+*/
+.statsPanel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 26px;
+  align-items: stretch;
+}
+
+.statCell {
+  --shift: 0px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 18px 26px 18px 30px;
+  background: #fff;
+  border: 1px solid rgba(42, 83, 134, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 16px 36px -16px rgba(11, 26, 51, 0.28);
+  transform: translateY(calc(var(--shift)));
+}
+
+/* Blue accent edge */
+.statCell::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--grad-lime);
+}
+
+.statHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.statIcon {
+  display: inline-flex;
+  color: var(--lime-dark);
+}
+
+.statIcon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.statIndex {
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(42, 83, 134, 0.35);
+}
+
+.statValue {
+  font-family: var(--font-text);
+  font-size: clamp(1.8rem, 2.3vw, 2.2rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--charcoal);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.statUnit {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--lime-dark);
+  margin-left: 8px;
+}
+
+/* Accent line that draws in under each number */
+.statLine {
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin: 10px 0 8px;
+  border-radius: 2px;
+  background: var(--grad-lime);
+  transform-origin: left;
+}
+
+.statLabel {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+
+/* ---------- Cards (why partner) ---------- */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 34px 30px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.cardIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  color: #fff;
+  background: var(--grad-green);
+  margin-bottom: 22px;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin: 0 0 10px;
+}
+
+.cardText {
+  color: #555;
+  line-height: 1.7;
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.cardText a {
+  color: var(--lime-dark);
+  font-weight: 600;
+}
+
+/* ---------- Looking for / partners receive ---------- */
+/* White card on the left overlapping a light blue panel on the right, joined by a round arrow */
+.fit {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.fitLeft {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  /* Right edge curves outward to a rounded point in the middle, where the arrow sits */
+  border-radius: 26px 90px 90px 26px / 26px 50% 50% 26px;
+  padding: 44px 84px 44px 44px;
+  box-shadow: 0 18px 50px rgba(42, 83, 134, 0.12);
+  margin-right: -28px;
+}
+
+.fitRight {
+  background: linear-gradient(135deg, #eaf2ff 0%, #f5f9ff 100%);
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  border-radius: 0 26px 26px 0;
+  /* Starts behind the white card so the blue fills the space around its curved edge */
+  margin-left: -80px;
+  padding: 44px 44px 44px 176px;
+}
+
+.fitTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  font-weight: 800;
+  margin: 0 0 26px;
+  color: var(--charcoal);
+  line-height: 1.2;
+}
+
+.fitArrow {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + 28px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--grad-lime);
+  color: #fff;
+  border: 6px solid #fff;
+  box-shadow: var(--shadow-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.receiveList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.receiveList li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(42, 83, 134, 0.1);
+  color: #374151;
+  line-height: 1.5;
+}
+
+.receiveList li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.receiveList li:first-child {
+  padding-top: 0;
+}
+
+.receiveIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #dbe8ff;
+  color: var(--lime-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.listCardDark .list li {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.list li i {
+  color: var(--green);
+  font-size: 1.15rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ---------- Product range ---------- */
+.rangeGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* Image fills the whole card; text sits on a frosted-glass panel over the bottom of it */
+.rangeCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.rangeCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+
+.rangeImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: -1;
+  transition: transform 0.6s var(--ease);
+}
+
+.rangeCard:hover .rangeImg {
+  transform: scale(1.05);
+}
+
+/* Frosted-glass strip: full card width, only as tall as the text, no border */
+.rangeBody {
+  width: 100%;
+  padding: 20px 22px 22px;
+  background: rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(3px) saturate(120%);
+  -webkit-backdrop-filter: blur(3px) saturate(120%);
+}
+
+.rangeTitle {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: #fff;
+}
+
+/* Description + link: collapsed (only the heading shows) until the card is hovered,
+   then they slide up from the bottom and the glass strip grows to fit them. */
+.rangeMore {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease);
+}
+
+.rangeMoreInner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.5s var(--ease);
+}
+
+.rangeCard:hover .rangeMore,
+.rangeCard:focus-visible .rangeMore {
+  grid-template-rows: 1fr;
+}
+
+.rangeCard:hover .rangeMoreInner,
+.rangeCard:focus-visible .rangeMoreInner {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+
+/* Touch screens can't hover: always show the full text there */
+@media (hover: none) {
+  .rangeMore {
+    grid-template-rows: 1fr;
+  }
+  .rangeMoreInner {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rangeText {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  margin: 8px 0 12px;
+}
+
+.rangeLink {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Apply form ---------- */
+.applyGrid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.applyIntro {
+  position: sticky;
+  top: 120px;
+}
+
+.contactCard {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 30px 28px;
+  margin-top: 30px;
+}
+
+.contactCard h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin: 0 0 18px;
+}
+
+.contactRow {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+  color: #444;
+}
+
+.contactRow a {
+  color: inherit;
+}
+
+.contactRow i {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--lime);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.whatsappBtn {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  background: #1f8a4c;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.whatsappBtn:hover {
+  color: #fff;
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.form {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.fieldLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--charcoal);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--charcoal);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px var(--lime-glow);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Lighter placeholder text (dropdowns too, while nothing is chosen) */
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #b3b9c4;
+  opacity: 1;
+}
+
+.field select[data-empty] {
+  color: #b3b9c4;
+}
+
+.field select option {
+  color: var(--charcoal);
+}
+
+/* Multi-select dropdown (sectors): styled like the form's other selects */
+.multi {
+  position: relative;
+}
+
+.multiButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--charcoal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.multiButton[data-empty] {
+  color: #b3b9c4;
+}
+
+.multiButton:focus-visible,
+.multiButton[aria-expanded='true'] {
+  outline: none;
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px var(--lime-glow);
+}
+
+.multiValue {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multiChevron {
+  font-size: 0.8rem;
+  color: var(--charcoal);
+  transition: transform 0.2s ease;
+}
+
+.multiButton[aria-expanded='true'] .multiChevron {
+  transform: rotate(180deg);
+}
+
+.multiMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(11, 26, 51, 0.12);
+}
+
+.multiOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+
+.multiOption:hover {
+  background: var(--lime-light);
+}
+
+.multiOption input {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  accent-color: var(--lime-dark);
+}
+
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  color: #4b5563;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.consent input {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: var(--lime-dark);
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submit {
+  width: 100%;
+  justify-content: center;
+  padding: 14px 24px !important;
+  font-size: 0.95rem !important;
+}
+
+.success,
+.error {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.success {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+/* ---------- FAQ ---------- */
+.faqList {
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.faq {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 26px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--charcoal);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary i {
+  color: var(--lime-dark);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.faq[open] summary i {
+  transform: rotate(45deg);
+}
+
+.faq p {
+  margin: 0;
+  padding: 0 26px 22px;
+  color: #555;
+  line-height: 1.75;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1320px) {
+  .introGrid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .rangeGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .introGrid,
+  .applyGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .applyIntro {
+    position: static;
+  }
+  .cardGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Stack the two halves; the arrow points down between them */
+  .fit {
+    grid-template-columns: 1fr;
+  }
+  .fitLeft {
+    margin-right: 0;
+    border-radius: 26px 26px 26px 26px / 26px 26px 26px 26px;
+    padding: 36px 28px 44px;
+  }
+  .fitRight {
+    border-radius: 0 0 26px 26px;
+    margin-left: 0;
+    margin-top: -26px;
+    padding: 56px 28px 36px;
+  }
+  .fitArrow {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: rotate(90deg);
+    margin: -32px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .section,
+  .sectionAlt {
+    padding: 70px 0;
+  }
+  .center {
+    margin-bottom: 40px;
+  }
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+  .rangeGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .form {
+    padding: 26px 20px;
+  }
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .statsPanel {
+    grid-template-columns: 1fr;
+  }
+  .statsPanel {
+    gap: 16px;
+  }
+  .statCell {
+    padding: 16px 20px 16px 26px;
+  }
+  .rangeGrid {
+    grid-template-columns: 1fr;
+  }
+  .rangeCard {
+    aspect-ratio: 4 / 5;
+  }
+}

@@ -23,7 +23,7 @@ function inline(text: string): string {
   // images first: ![alt](url)
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_m, alt, url) => {
     const u = safeUrl(url);
-    return u ? `<img src="${u}" alt="${alt}" loading="lazy" />` : alt;
+    return u ? `<img src="${u}" alt="${alt}" title="${alt}" loading="lazy" />` : alt;
   });
   // links: [text](url)
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, url) => {

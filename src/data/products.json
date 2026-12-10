@@ -110,7 +110,7 @@
   },
   {
     "name": "VEDBLOTNIL",
-    "category": "Poultry & Livestock & Swine",
+    "category": "Poultry & Livestock",
     "presentation": "1 Ltr Bottle",
     "displayOrder": {
       "Poultry": 13,
@@ -2252,7 +2252,7 @@
   },
   {
     "name": "VEDpH",
-    "category": "Poultry & Livestock & Swine",
+    "category": "Poultry & Swine",
     "presentation": "1 Ltre Bottle",
     "displayOrder": {
       "Poultry": 22,
@@ -4273,38 +4273,42 @@
     "gallery": [
       "/images/products/Oxyved-Aq/01.png"
     ],
-    "tagline": "Instant Dissolved Oxygen Source for Aquatic Systems",
-    "shortDescription": "Instant oxygen release and water purification — protecting aquatic life during transport, power failure, and sudden water quality decline.",
-    "fullDescription": "Oxy Ved is a fast-acting dissolved oxygen source formulated to safeguard aquatic life during periods of low oxygen availability. On application, it releases a large volume of oxygen directly into the water, providing immediate relief during transport, overcrowding, power failure, or sudden water quality decline. Beyond oxygenation, Oxy Ved actively improves overall water quality by breaking down accumulated organic waste and neutralising harmful compounds such as ammonia, hydrogen sulphide, and algae-derived toxins, helping maintain a clean, stable, and stress-free environment for pets kept in aquatic setups.",
+    "tagline": "Instant dissolved-oxygen source for aquatic systems",
+    "shortDescription": "Instant dissolved oxygen for aquariums and fish tanks, helping keep water clean and stable during transport, crowding or aerator failure.",
+    "fullDescription": "Oxy Ved is a fast-acting dissolved-oxygen source for aquariums and ornamental fish tanks. When applied, it releases oxygen directly into the water, supporting fish when oxygen runs low during transport, overcrowding or aerator and power failure. Beyond oxygenation, Oxy Ved helps break down accumulated organic waste and lower ammonia and hydrogen sulphide, keeping water clean, clear and stable. This creates a calmer, healthier environment for aquatic pets. Oxy Ved is easy to use during emergencies and as part of routine water-quality maintenance and water changes. It dissolves quickly and starts working within minutes, which makes it practical to keep on hand for unexpected situations. Oxy Ved is suitable for freshwater and ornamental setups, and helps reduce the stress that low oxygen and poor water cause for fish. Regular use alongside good filtration and water changes helps keep aquatic pets active, colourful and feeding well.",
     "benefits": [
       {
-        "title": "Instantly releases a high volume of dissolved oxygen into water upon application",
-        "text": "Instantly releases a high volume of dissolved oxygen into water upon application"
+        "title": "Releases dissolved oxygen into water quickly.",
+        "text": "Releases dissolved oxygen into water quickly."
       },
       {
-        "title": "Enhances overall water quality by breaking down and degrading accumulated organic matter",
-        "text": "Enhances overall water quality by breaking down and degrading accumulated organic matter"
+        "title": "Helps break down accumulated organic matter.",
+        "text": "Helps break down accumulated organic matter."
       },
       {
-        "title": "Neutralises ammonia nitrogen, reducing toxic stress on aquatic pets",
-        "text": "Neutralises ammonia nitrogen, reducing toxic stress on aquatic pets"
+        "title": "Helps lower ammonia and hydrogen sulphide.",
+        "text": "Helps lower ammonia and hydrogen sulphide."
       },
       {
-        "title": "Removes hydrogen sulphide, a harmful gas linked to poor water conditions",
-        "text": "Removes hydrogen sulphide, a harmful gas linked to poor water conditions"
+        "title": "Supports clean, stable water for aquatic pets.",
+        "text": "Supports clean, stable water for aquatic pets."
       },
       {
-        "title": "Counters algae-related toxins, supporting a safer, cleaner aquatic environment.",
-        "text": "Counters algae-related toxins, supporting a safer, cleaner aquatic environment."
+        "title": "Useful as an emergency backup during power cuts.",
+        "text": "Useful as an emergency backup during power cuts."
+      },
+      {
+        "title": "Supports clearer water in tanks.",
+        "text": "Supports clearer water in tanks."
       }
     ],
     "indications": [
-      "Visible gasping at the water surface or reduced swimming activity indicating low oxygen levels.",
-      "During and after transport, transfer, or handling of pets to reduce stress-related oxygen demand.",
-      "Following power outages or aerator/filter failure that disrupt normal oxygenation.",
-      "Overcrowded tanks or ponds where oxygen depletion and organic build-up are likely.",
-      "Cloudy, discoloured, or foul-smelling water suggesting ammonia, sulphide, or algae toxin build-up.",
-      "As a routine preventive measure during water quality maintenance and periodic water changes."
+      "Fish gasping at the surface or showing reduced activity.",
+      "During and after transport, transfer or handling.",
+      "After power outages or aerator or filter failure.",
+      "Crowded tanks where oxygen demand and organic load are high.",
+      "Cloudy, discoloured or foul-smelling water.",
+      "As part of routine water-quality maintenance and water changes."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4314,7 +4318,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-aqua.png"
-    ]
+    ],
+    "metaTitle": "OXYVED-AQ – Instant Dissolved Oxygen for Fish Tanks | VEDVET",
+    "metaDescription": "OXYVED-AQ releases instant dissolved oxygen in aquariums and fish tanks, helping lower ammonia and keep water stable during transport or aerator failure."
   },
   {
     "name": "O2VED-AQ",
@@ -4329,38 +4335,42 @@
     "gallery": [
       "/images/products/O2Ved-Aq/01.png"
     ],
-    "tagline": "Strong, Long-Acting Dissolved Oxygen for Pond Bottoms",
-    "shortDescription": "Deep-penetrating oxygen release that aerates the pond floor, starves anaerobic bacteria, and delivers sustained bottom-water correction where surface aeration cannot reach.",
-    "fullDescription": "O2 Ved is a heavy-duty oxygenating formula built for ponds where the surface, not the bottom, usually gets all the oxygen. Once applied, it sinks quickly through the water column and releases oxygen right at the pond floor, turning a typically low-oxygen, sludge-prone zone into an aerobic one. This shift in conditions works against the pond, not with the usual problem spots: it starves out the anaerobic bacteria that thrive in oxygen-poor sediment, while giving denitrifying bacteria the aerobic-to-anoxic conditions they need to convert nitrite into safer compounds. The effect builds gradually and holds for an extended period, making O2 Ved suited to sustained bottom-water correction rather than a one-off surface boost.",
+    "tagline": "Long-acting dissolved oxygen for pond bottoms",
+    "shortDescription": "Long-acting oxygen delivered to the pond bottom, keeping sediment aerobic and supporting natural nitrite conversion.",
+    "fullDescription": "O2 Ved is a heavy-duty, long-acting oxygen source for aquaculture ponds. It sinks quickly through the water column and releases oxygen at the pond floor, where levels are usually lowest. This helps turn a sludge-prone, low-oxygen zone into an aerobic one, limiting undesirable anaerobic bacteria in the sediment and helping natural nitrite conversion. The effect builds gradually and lasts, making O2 Ved suited to sustained bottom-water management. It supports healthier pond bottoms, better water quality and a better environment for shrimp and fish throughout the culture cycle. Better oxygen at the bottom also supports the beneficial microbes that keep the pond in balance and helps reduce foul odours from the sediment. O2 Ved is practical in densely stocked ponds and in deeper or poorly circulated areas that surface aerators do not reach. Used through the culture period, it helps keep conditions stable, supporting steady feeding, growth and survival up to harvest.",
     "benefits": [
       {
-        "title": "Generates dissolved oxygen quickly, with an effect that holds over an extended period",
-        "text": "Generates dissolved oxygen quickly, with an effect that holds over an extended period"
+        "title": "Generates dissolved oxygen quickly, with a lasting effect.",
+        "text": "Generates dissolved oxygen quickly, with a lasting effect."
       },
       {
-        "title": "Sinks fast to the pond bottom, delivering oxygen where it is usually most lacking",
-        "text": "Sinks fast to the pond bottom, delivering oxygen where it is usually most lacking"
+        "title": "Sinks fast to deliver oxygen at the pond bottom.",
+        "text": "Sinks fast to deliver oxygen at the pond bottom."
       },
       {
-        "title": "Converts the pond floor from an oxygen-starved zone into an aerobic one",
-        "text": "Converts the pond floor from an oxygen-starved zone into an aerobic one"
+        "title": "Helps keep the pond floor aerobic.",
+        "text": "Helps keep the pond floor aerobic."
       },
       {
-        "title": "The resulting aerobic condition suppresses harmful anaerobic bacteria at the source",
-        "text": "The resulting aerobic condition suppresses harmful anaerobic bacteria at the source"
+        "title": "Supports natural nitrite conversion by denitrifying bacteria.",
+        "text": "Supports natural nitrite conversion by denitrifying bacteria."
       },
       {
-        "title": "Creates the right conditions for denitrifying bacteria to break down nitrite more effectively.",
-        "text": "Creates the right conditions for denitrifying bacteria to break down nitrite more effectively."
+        "title": "Supports pond preparation between cycles.",
+        "text": "Supports pond preparation between cycles."
+      },
+      {
+        "title": "Long-lasting effect reduces the need for repeat applications.",
+        "text": "Long-lasting effect reduces the need for repeat applications."
       }
     ],
     "indications": [
-      "Sludge, black soil, or a foul, rotten-egg odour rising from the pond bottom.",
-      "Persistently high nitrite readings despite normal water exchange or filtration.",
-      "Dense stocking of sea life where bottom-water oxygen depletion builds up faster than usual.",
-      "Post-harvest or pre-stocking pond preparation, to re-oxygenate sediment before the next cycle.",
-      "Stagnant or poorly circulated ponds where surface aerators fail to reach deeper layers.",
-      "Extended culture periods where bottom conditions need sustained, not one-time, correction."
+      "Sludge, black soil or a rotten-egg odour from the pond bottom.",
+      "Persistently high nitrite readings despite water exchange.",
+      "Dense stocking where bottom oxygen falls faster than usual.",
+      "Pond preparation after harvest or before stocking.",
+      "Stagnant ponds where surface aerators do not reach deeper water.",
+      "Long culture periods that need sustained bottom management."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4370,7 +4380,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-aqua.png"
-    ]
+    ],
+    "metaTitle": "O2VED-AQ – Long-Acting Oxygen for Pond Bottoms | VEDVET",
+    "metaDescription": "O2VED-AQ delivers long-acting dissolved oxygen to the pond bottom, keeping sediment aerobic and supporting natural nitrite conversion in aquaculture ponds."
   },
   {
     "name": "VEDCLEAN-AQ",
@@ -4385,42 +4397,42 @@
     "gallery": [
       "/images/products/Vedclean-Aq/01.png"
     ],
-    "tagline": "Broad-Spectrum Disinfectant and Sanitizer",
-    "shortDescription": "Single-step cleaning and disinfection — dual-mode biocidal action that resists pathogen resistance, eliminates odours, and leaves no persistent chemical burden.",
-    "fullDescription": "Vedclean is a high-strength cationic disinfectant and sanitizer built to clean up the pathogen load across an entire culture system, not just visible dirt. It combines detergent action with biocidal activity in a single step, so surfaces, equipment, and water get lifted clean of organic residue while the biocide works on the microbes underneath. Its dual mode of action attacks bacteria on two fronts at once, which keeps resistant strains from simply riding out one mechanism, and the effect continues working long after application rather than fading within hours. Vedclean also lifts the foul odours that come with bacterial load, and because it breaks down naturally over time, it does not leave behind a persistent chemical burden in the pond or tank environment.",
+    "tagline": "Broad-spectrum sanitiser for ponds, tanks and equipment",
+    "shortDescription": "A broad-spectrum sanitiser that cleans and sanitises ponds, tanks and equipment and leaves no lasting residue.",
+    "fullDescription": "Vedclean is a broad-spectrum sanitiser for aquaculture ponds, tanks and equipment. It combines cleaning and sanitising action in one step, lifting organic residue from surfaces and reducing the microbial load underneath. Its dual mode of action keeps working well after application, and it helps clear the odours that come with bacterial build-up. Vedclean is biodegradable and does not leave a lasting residue in the pond or tank. It fits into routine biosecurity between cycles, before restocking and for the care of nets, pipes and other equipment. Because it lifts residue and sanitises in a single step, Vedclean saves time and labour during pond and equipment preparation. It is suitable for use on tanks, nets, pipes, buckets and other culture equipment, and helps keep the whole system cleaner between batches. Regular use supports a more hygienic culture environment, helping new stock start well and reducing the build-up that leads to poor water and pond conditions.",
     "benefits": [
       {
-        "title": "High-strength cationic detergent and biocide combined in one formula",
-        "text": "High-strength cationic detergent and biocide combined in one formula"
+        "title": "Detergent and sanitiser combined in one formula.",
+        "text": "Detergent and sanitiser combined in one formula."
       },
       {
-        "title": "Broad-spectrum activity against a wide range of disease-causing organisms",
-        "text": "Broad-spectrum activity against a wide range of disease-causing organisms"
+        "title": "Broad-spectrum action with two modes of action.",
+        "text": "Broad-spectrum action with two modes of action."
       },
       {
-        "title": "Dual mode of action that inhibits bacterial growth from two directions at once",
-        "text": "Dual mode of action that inhibits bacterial growth from two directions at once"
+        "title": "Long-lasting effect after application.",
+        "text": "Long-lasting effect after application."
       },
       {
-        "title": "Long-acting protection that continues working well beyond initial application",
-        "text": "Long-acting protection that continues working well beyond initial application"
+        "title": "Deodorises and is biodegradable, leaving no lasting residue.",
+        "text": "Deodorises and is biodegradable, leaving no lasting residue."
       },
       {
-        "title": "De-odorises treated areas by clearing the bacterial load behind foul smells",
-        "text": "De-odorises treated areas by clearing the bacterial load behind foul smells"
+        "title": "Supports biosecurity between culture cycles.",
+        "text": "Supports biosecurity between culture cycles."
       },
       {
-        "title": "Biodegradable, breaking down naturally without leaving lasting residue.",
-        "text": "Biodegradable, breaking down naturally without leaving lasting residue."
+        "title": "Helps remove biofilm from nets, pipes and tanks.",
+        "text": "Helps remove biofilm from nets, pipes and tanks."
       }
     ],
     "indications": [
-      "Routine disinfection of ponds, tanks, and equipment between production cycles.",
-      "Following a disease outbreak, to bring bacterial load down before restocking.",
-      "Persistent foul odour from tanks, ponds, or equipment surfaces.",
-      "Visible biofilm or slime build-up on nets, pipes, tanks, or other culture equipment.",
-      "Newly introduced or quarantined stock, as part of a standard biosecurity protocol.",
-      "High-density culture systems where bacterial pressure builds up faster than usual."
+      "Routine sanitation of ponds, tanks and equipment between cycles.",
+      "Before restocking, to reduce microbial load.",
+      "Persistent odour from tanks, ponds or equipment.",
+      "Biofilm or slime on nets, pipes and tanks.",
+      "New or quarantined stock, as part of a biosecurity routine.",
+      "High-density systems where microbial load builds quickly."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4430,7 +4442,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-aqua.png"
-    ]
+    ],
+    "metaTitle": "VEDCLEAN-AQ – Aquaculture Pond and Tank Sanitiser | VEDVET",
+    "metaDescription": "VEDCLEAN-AQ is a broad-spectrum, biodegradable sanitiser and detergent that cleans ponds, tanks and equipment with a long-lasting effect and no lasting residue."
   },
   {
     "name": "MICROMIN VED-AQ",
@@ -4445,38 +4459,42 @@
     "gallery": [
       "/images/products/Micromin-Ved-Aq/01.png"
     ],
-    "tagline": "Micro-Mineral Supplement for Balanced Pond Nutrition",
-    "shortDescription": "Targeted trace minerals that correct deficiency gaps — improving nutrient absorption, preventing white muscle disease, and supporting regular moulting and weight gain in shrimp.",
-    "fullDescription": "MicroMin Ved is a micro-mineral supplement designed to correct the trace-element gaps that macro-nutrient feeding alone often leaves behind in pond culture. By restoring the pond's mineral equilibrium, it helps shrimp actually absorb and use the macro-nutrients already present in feed and water, rather than losing their benefit to a deficient environment. Adequate micro-mineral levels are directly tied to muscle and shell integrity, so MicroMin Ved works to prevent cramping and white muscle disease while supporting the physiological conditions shrimp need to moult on schedule. The result is a population that survives better through each cycle and puts on weight steadily, rather than stalling out from mineral-linked stress.",
+    "tagline": "Micro-mineral supplement for balanced pond nutrition",
+    "shortDescription": "A micro-mineral supplement that restores pond mineral balance and supports shrimp moulting, survival and growth.",
+    "fullDescription": "MicroMin Ved is a micro-mineral supplement for shrimp ponds. Feeding alone often leaves trace-mineral gaps in the pond, and these limit how well shrimp use the nutrients in their feed and water. MicroMin Ved fills these gaps and restores the pond's mineral balance. Adequate micro-minerals support muscle and shell integrity and timely moulting, which in turn support survival and steady weight gain. MicroMin Ved is useful in intensive systems where minerals run low, and as part of routine mineral management through the culture cycle. It also helps stabilise the mineral content of pond water, which supports healthy plankton and a more stable culture environment. Shrimp with good mineral status moult more evenly and harden their shells faster afterwards, helping them cope with handling and environmental changes. Used regularly, MicroMin Ved helps keep growth on schedule and supports a more uniform, marketable harvest.",
     "benefits": [
       {
-        "title": "Improves the availability and uptake of macro-nutrients already present in the pond",
-        "text": "Improves the availability and uptake of macro-nutrients already present in the pond"
+        "title": "Supports uptake of the nutrients already in the pond.",
+        "text": "Supports uptake of the nutrients already in the pond."
       },
       {
-        "title": "Restores and controls the mineral equilibrium of pond water",
-        "text": "Restores and controls the mineral equilibrium of pond water"
+        "title": "Helps restore and maintain pond mineral balance.",
+        "text": "Helps restore and maintain pond mineral balance."
       },
       {
-        "title": "Prevents and controls cramps and white muscle problems in shrimp",
-        "text": "Prevents and controls cramps and white muscle problems in shrimp"
+        "title": "Supports muscle and shell integrity in shrimp.",
+        "text": "Supports muscle and shell integrity in shrimp."
       },
       {
-        "title": "Reduces low survival rates and slow, unexplained mortality in shrimps",
-        "text": "Reduces low survival rates and slow, unexplained mortality in shrimps"
+        "title": "Supports timely moulting, survival and average daily gain.",
+        "text": "Supports timely moulting, survival and average daily gain."
       },
       {
-        "title": "Induces timely moulting, supporting the desired Average Daily Gain (ADG) in shrimps.",
-        "text": "Induces timely moulting, supporting the desired Average Daily Gain (ADG) in shrimps."
+        "title": "Supports shell hardness after moulting.",
+        "text": "Supports shell hardness after moulting."
+      },
+      {
+        "title": "Supports intensive, high-feeding systems.",
+        "text": "Supports intensive, high-feeding systems."
       }
     ],
     "indications": [
-      "Visible cramping, curling, or white muscle symptoms in shrimp.",
-      "Slower-than-expected growth or Average Daily Gain despite adequate feeding.",
-      "Delayed, irregular, or incomplete moulting cycles across the pond.",
-      "Unexplained slow mortality or declining survival rates without an obvious disease cause.",
-      "Ponds on intensive feeding regimes where mineral depletion is likely over time.",
-      "As a routine supplement to maintain mineral balance through the culture cycle."
+      "Shrimp showing cramping, curling or whitish muscle.",
+      "Growth or average daily gain (ADG) below expectations.",
+      "Delayed, irregular or incomplete moulting.",
+      "Declining survival without an obvious cause.",
+      "Intensive feeding where minerals are likely to run low.",
+      "Routine mineral balance through the culture cycle."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4486,7 +4504,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-aqua.png"
-    ]
+    ],
+    "metaTitle": "MICROMIN VED-AQ – Shrimp Pond Mineral Supplement | VEDVET",
+    "metaDescription": "MICROMIN VED-AQ restores pond mineral balance and supports shrimp moulting, shell hardness, survival and steady growth in intensive culture systems."
   },
   {
     "name": "VEDPROVIB-AQ",
@@ -4501,38 +4521,42 @@
     "gallery": [
       "/images/products/Vedprovib-Aq/01.png"
     ],
-    "tagline": "Probiotic, Amino Acid and Essential Mineral Complex",
-    "shortDescription": "Probiotics, amino acids, and minerals working together — building immunity, fuelling plankton bloom, and driving consistent growth across the culture cycle.",
-    "fullDescription": "VedProvib brings together beneficial probiotics, amino acids, and essential minerals into a single formula that works on both the animal and its environment. The probiotic and mineral components strengthen natural disease resistance and immune defence from within, while the same application, used during pond preparation and carried through the culture period, encourages a healthy plankton bloom that underpins the entire pond's food chain. Amino acids fill in the nutritional gaps that support steady tissue growth, so the combined effect is a pond environment and a population that reinforce each other: stronger immunity, a more productive plankton base, and consistently better survival and growth across the cycle.",
+    "tagline": "Probiotic, amino acid and essential mineral complex",
+    "shortDescription": "Probiotics, amino acids and minerals that support natural defences, plankton development and steady growth.",
+    "fullDescription": "VedProvib combines beneficial probiotics, amino acids and essential minerals in one formula that works on both the stock and the pond. The probiotics and minerals support natural defences in shrimp and fish, while amino acids support steady tissue growth. Used during pond preparation and through the culture period, VedProvib supports a healthy plankton bloom at the base of the pond food chain. The result is a more productive pond, better survival and more consistent growth across the cycle. The beneficial bacteria also help break down organic matter and keep the pond environment in balance. By supporting both the stock and the pond, VedProvib helps shrimp and fish cope with handling, weather changes and water-quality shifts. Used from pond preparation through to harvest, it supports a stable, productive culture cycle and helps protect the farmer's investment in feed and seed.",
     "benefits": [
       {
-        "title": "Enhances disease resistance and natural defence mechanisms in sea life",
-        "text": "Enhances disease resistance and natural defence mechanisms in sea life"
+        "title": "Supports natural defences in sea life.",
+        "text": "Supports natural defences in sea life."
       },
       {
-        "title": "Promotes healthy plankton development when applied during pond preparation",
-        "text": "Promotes healthy plankton development when applied during pond preparation"
+        "title": "Supports healthy plankton development and stability.",
+        "text": "Supports healthy plankton development and stability."
       },
       {
-        "title": "Sustains plankton growth when applied through the culture period",
-        "text": "Sustains plankton growth when applied through the culture period"
+        "title": "Supports survival through the culture cycle.",
+        "text": "Supports survival through the culture cycle."
       },
       {
-        "title": "Supports better survival rates across the culture cycle",
-        "text": "Supports better survival rates across the culture cycle"
+        "title": "Supports steady, consistent growth.",
+        "text": "Supports steady, consistent growth."
       },
       {
-        "title": "Contributes to steadier, more consistent growth performance.",
-        "text": "Contributes to steadier, more consistent growth performance."
+        "title": "Supports a stable pond food chain.",
+        "text": "Supports a stable pond food chain."
+      },
+      {
+        "title": "Supports recovery after weather and water-quality changes.",
+        "text": "Supports recovery after weather and water-quality changes."
       }
     ],
     "indications": [
-      "During pond preparation, to establish a healthy plankton bloom before stocking.",
-      "Through the culture period, to sustain plankton levels and support the pond's food chain.",
-      "Periods of disease pressure or increased susceptibility within the stock.",
-      "Following stress events such as handling, weather change, or water quality fluctuation.",
-      "Declining survival or inconsistent growth performance across the pond.",
-      "As a routine addition to support immunity and overall pond productivity."
+      "Pond preparation, to establish a healthy plankton bloom before stocking.",
+      "Through the culture period, to sustain plankton and the pond food chain.",
+      "Periods of higher challenge for the stock.",
+      "After handling, weather changes or water-quality shifts.",
+      "Declining survival or uneven growth.",
+      "Routine support for natural defences and pond productivity."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4542,7 +4566,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-aqua.png"
-    ]
+    ],
+    "metaTitle": "VEDPROVIB-AQ – Probiotic Mineral Complex for Shrimp | VEDVET",
+    "metaDescription": "VEDPROVIB-AQ combines probiotics, amino acids and essential minerals to support natural defences, healthy plankton, survival and steady growth in ponds."
   },
   {
     "name": "VEDLIV-AQ",
@@ -4557,34 +4583,42 @@
     "gallery": [
       "/images/products/Vedliv-Aq/01.png"
     ],
-    "tagline": "Growth Enhancer and Hepatoprotective",
-    "shortDescription": "A hepatoprotective and growth-enhancing supplement formulated to strengthen gut integrity, improve nutrient absorption, and support liver function in aquaculture species.",
-    "fullDescription": "VedLiv works from the inside out, combining growth-enhancing and hepatoprotective action to help sea life get more out of every feed input. By supporting intestinal health, it strengthens the gut lining where digestion and nutrient uptake actually happen, so a larger share of every meal is broken down and absorbed rather than passing through unused. Protecting the liver keeps this digestive and metabolic machinery running efficiently over the full culture period, which shows up directly in feed conversion and daily weight gain. The combined effect of a healthier gut, a protected liver, and better nutrient absorption also translates into fewer unexplained losses, giving a hardier population that grows more consistently to harvest.",
+    "tagline": "Gut and liver support for growth and feed efficiency",
+    "shortDescription": "Gut and liver support for shrimp and fish that improves feed digestibility, FCR and daily weight gain.",
+    "fullDescription": "VedLiv supports gut and liver health in shrimp and fish so they get more out of every feed. It supports the gut lining, where digestion and nutrient uptake happen, so more of each meal is absorbed. It also supports the liver in keeping metabolism efficient through the culture period. This shows up as better feed conversion, steadier daily weight gain and a hardier stock that grows consistently to harvest. VedLiv is useful as a routine addition and after handling or water-quality stress. A healthier gut also means better use of feed, less waste entering the pond and a cleaner culture environment. By supporting the liver, VedLiv helps shrimp and fish maintain energy and condition through periods of rapid growth and changing conditions. Used regularly through the culture cycle, it supports more uniform growth, a better feed conversion ratio and better returns on every bag of feed.",
     "benefits": [
       {
-        "title": "Improves intestinal health, supporting a stronger digestive foundation",
-        "text": "Improves intestinal health, supporting a stronger digestive foundation"
+        "title": "Supports intestinal health.",
+        "text": "Supports intestinal health."
       },
       {
-        "title": "Improves feed digestibility and nutrient absorption",
-        "text": "Improves feed digestibility and nutrient absorption"
+        "title": "Supports feed digestibility and nutrient absorption.",
+        "text": "Supports feed digestibility and nutrient absorption."
       },
       {
-        "title": "Reduces mortality across the culture cycle",
-        "text": "Reduces mortality across the culture cycle"
+        "title": "Supports survival through the culture cycle.",
+        "text": "Supports survival through the culture cycle."
       },
       {
-        "title": "Improves Feed Conversion Ratio (FCR) and daily weight gain.",
-        "text": "Improves Feed Conversion Ratio (FCR) and daily weight gain."
+        "title": "Supports feed conversion (FCR) and daily weight gain.",
+        "text": "Supports feed conversion (FCR) and daily weight gain."
+      },
+      {
+        "title": "Supports more uniform size at harvest.",
+        "text": "Supports more uniform size at harvest."
+      },
+      {
+        "title": "Supports better returns on feed.",
+        "text": "Supports better returns on feed."
       }
     ],
     "indications": [
-      "Poor or inconsistent Feed Conversion Ratio despite adequate feed quality.",
-      "Slow daily weight gain not explained by stocking density or water quality.",
-      "Signs of poor gut health, such as irregular faecal output or reduced feed response.",
-      "Elevated or unexplained mortality across the pond.",
-      "Following stress events (handling, water quality shifts, disease pressure) that may affect liver function.",
-      "As a routine addition to support digestion, liver health, and growth through the culture cycle."
+      "Feed conversion ratio (FCR) poorer than expected.",
+      "Slow daily weight gain not explained by density or water quality.",
+      "Signs of poor gut condition or reduced feed response.",
+      "Higher-than-expected losses across the pond.",
+      "After handling or water-quality stress.",
+      "Routine support for digestion, liver health and growth."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4594,7 +4628,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-aqua.png"
-    ]
+    ],
+    "metaTitle": "VEDLIV-AQ – Shrimp and Fish Gut and Liver Tonic | VEDVET",
+    "metaDescription": "VEDLIV-AQ supports gut and liver health in shrimp and fish, improving feed digestibility, FCR and daily weight gain through the whole culture cycle."
   },
   {
     "name": "VEDGROW-AQ",
@@ -4609,34 +4645,42 @@
     "gallery": [
       "/images/products/Vedgrow-Aq/01.png"
     ],
-    "tagline": "Antibiotic Growth and Immunity Enhancer",
-    "shortDescription": "Beta-glucans, mannans, and 38% digestible protein — stimulating innate immunity, blocking pathogen colonisation, and sustaining faster growth throughout the culture cycle.",
-    "fullDescription": "VedGrow combines immune support and high-density nutrition into a single long-acting formula for faster, more resilient growth. A high concentration of beta-glucans acts as an immunostimulant, switching on the innate immune system so the animal is better equipped to respond to pathogen pressure on its own. Alongside this, optimally concentrated mannans work in the gut to bind pathogenic organisms directly, restricting their ability to colonise before they can establish an infection. On the nutrition side, a high concentration of digestible protein, up to 38%, gives the animal the raw material it needs to grow faster while improving feed conversion. Because the formula is long-acting, its immune and growth benefits are sustained well beyond the point of application rather than tapering off quickly.",
+    "tagline": "Natural growth and immunity support with beta-glucans and mannans",
+    "shortDescription": "Beta-glucans, mannans and up to 38% digestible protein to support growth, feed conversion and natural immunity.",
+    "fullDescription": "VedGrow is a long-acting growth and immunity supplement for shrimp and fish. It combines natural immune-supporting components with highly digestible protein in one formula. The immune components support the innate immune system and a healthy gut, while the protein provides the building blocks for faster growth and better feed conversion. Because the effect is sustained after application, VedGrow supports growth and resilience over an extended period. It is useful in early culture stages, high-density systems and after stress. A healthy gut lining also supports better digestion and nutrient uptake, so more of each feed turns into growth. VedGrow helps shrimp and fish stay resilient when stocking density, handling or water-quality changes put pressure on them. Used from early culture stages through to harvest, it supports faster, more uniform growth, a better feed conversion ratio and a stronger, more resilient stock.",
     "benefits": [
       {
-        "title": "High concentration of beta-glucans that act as an immunostimulant, activating the innate immune system",
-        "text": "High concentration of beta-glucans that act as an immunostimulant, activating the innate immune system"
+        "title": "Beta-glucans support the innate immune system.",
+        "text": "Beta-glucans support the innate immune system."
       },
       {
-        "title": "Optimal mannan concentrations bind pathogens in the gut, restricting their ability to colonise",
-        "text": "Optimal mannan concentrations bind pathogens in the gut, restricting their ability to colonise"
+        "title": "Mannans support a healthy gut by binding undesirable organisms.",
+        "text": "Mannans support a healthy gut by binding undesirable organisms."
       },
       {
-        "title": "High digestible protein content (up to 38%), supporting faster growth with improved FCR",
-        "text": "High digestible protein content (up to 38%), supporting faster growth with improved FCR"
+        "title": "High digestible protein (up to 38%) supports growth and FCR.",
+        "text": "High digestible protein (up to 38%) supports growth and FCR."
       },
       {
-        "title": "Long-acting formula, sustaining growth and immune benefits over an extended period.",
-        "text": "Long-acting formula, sustaining growth and immune benefits over an extended period."
+        "title": "Long-acting formula with sustained benefits.",
+        "text": "Long-acting formula with sustained benefits."
+      },
+      {
+        "title": "Supports a strong start in early culture stages.",
+        "text": "Supports a strong start in early culture stages."
+      },
+      {
+        "title": "Sustained effect over an extended period.",
+        "text": "Sustained effect over an extended period."
       }
     ],
     "indications": [
-      "Periods of high disease pressure or increased pathogen exposure in the pond.",
-      "Slow growth or poor Feed Conversion Ratio despite adequate feeding.",
-      "Following stress events (handling, transport, water quality shifts) that can lower immune response.",
-      "Early culture stages, to build gut-level resistance against pathogen colonisation.",
-      "High-density stocking, where pathogen pressure and growth demands are both elevated.",
-      "As a routine addition to support sustained growth and immunity through the culture cycle."
+      "Periods of higher challenge in the pond.",
+      "Slow growth or poor feed conversion despite adequate feeding.",
+      "After handling, transport or water-quality stress.",
+      "Early culture stages, to support gut resilience.",
+      "High-density stocking.",
+      "Routine support for growth and natural immunity."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4646,7 +4690,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-aqua.png"
-    ]
+    ],
+    "metaTitle": "VEDGROW-AQ – Growth and Immunity Booster for Aqua | VEDVET",
+    "metaDescription": "VEDGROW-AQ provides beta-glucans, mannans and up to 38% digestible protein to support growth, feed conversion and natural immunity in shrimp and fish."
   },
   {
     "name": "VEDTOX-AQ",
@@ -4661,38 +4707,42 @@
     "gallery": [
       "/images/products/Vedtox-Aq/01.png"
     ],
-    "tagline": "Granular Toxin Binder for Pond Water and Sediment",
-    "shortDescription": "Zeolite and probiotics working together — binding toxins on contact, breaking down sediment waste, and delivering cleaner water for better survivability and yield.",
-    "fullDescription": "VedTox pairs mineral zeolite with select strains of Bacillus spp. probiotics in a single granular blend, combining physical toxin-binding with active biological correction. The zeolite component works fast, trapping toxins and excess ions on contact, while the Bacillus strains keep working over time to break down the organic matter and waste that feed those toxins in the first place. Because it is granular, VedTox sinks through the water column to reach the sediment, where most toxin build-up actually originates, giving it consistent efficacy across the wide range of conditions different ponds present. The net result is cleaner, more hygienic water that directly supports higher survivability, steadier growth, and better yield across fish, shrimp, and prawn culture.",
+    "tagline": "Granular zeolite and probiotic blend for pond water and sediment",
+    "shortDescription": "A granular blend of zeolite and Bacillus probiotics that supports pond water and sediment quality.",
+    "fullDescription": "VedTox is a granular pond conditioner for fish, shrimp and prawn culture. It combines a natural mineral with selected beneficial bacteria. The mineral works fast to bind unwanted compounds and excess ions, while the beneficial bacteria keep working to break down the organic waste behind them. Because it is granular, VedTox sinks to the sediment, where most build-up starts. The result is cleaner, more stable water that supports survival, growth and yield across a wide range of pond conditions. By working in both the water column and the sediment, it supports a healthier pond bottom and a more stable environment for shrimp and fish. VedTox is useful after heavy feeding, during periods of high organic load and before restocking to condition water and soil for the next cycle. Regular use helps maintain consistent water quality, supporting steady feeding and growth through to harvest.",
     "benefits": [
       {
-        "title": "Unique zeolite and Bacillus spp. probiotic blend for combined physical and biological action",
-        "text": "Unique zeolite and Bacillus spp. probiotic blend for combined physical and biological action"
+        "title": "Zeolite and Bacillus probiotics for combined physical and biological action.",
+        "text": "Zeolite and Bacillus probiotics for combined physical and biological action."
       },
       {
-        "title": "Granular form reaches pond sediment, where toxin build-up typically originates",
-        "text": "Granular form reaches pond sediment, where toxin build-up typically originates"
+        "title": "Granular form reaches the pond sediment.",
+        "text": "Granular form reaches the pond sediment."
       },
       {
-        "title": "Delivers consistent efficacy across a wide range of pond conditions",
-        "text": "Delivers consistent efficacy across a wide range of pond conditions"
+        "title": "Consistent performance across varied pond conditions.",
+        "text": "Consistent performance across varied pond conditions."
       },
       {
-        "title": "Improves overall water quality and hygienic conditions in the pond",
-        "text": "Improves overall water quality and hygienic conditions in the pond"
+        "title": "Supports water quality, survival, growth and yield.",
+        "text": "Supports water quality, survival, growth and yield."
       },
       {
-        "title": "Supports better survivability, growth, and ultimate yield in fish, shrimp, and prawns.",
-        "text": "Supports better survivability, growth, and ultimate yield in fish, shrimp, and prawns."
+        "title": "Supports bottom-soil quality.",
+        "text": "Supports bottom-soil quality."
+      },
+      {
+        "title": "Supports stable water quality after heavy feeding.",
+        "text": "Supports stable water quality after heavy feeding."
       }
     ],
     "indications": [
-      "Elevated ammonia, nitrite, or other toxic compounds detected in pond water.",
-      "Sediment build-up or deteriorating bottom conditions in the pond.",
-      "Declining water clarity or hygiene indicators during the culture period.",
-      "Following heavy feeding or high organic loading that increases toxin risk.",
-      "Before restocking, to condition water and sediment for the next culture cycle.",
-      "As a routine addition across varied pond conditions to maintain consistent water quality"
+      "Elevated ammonia, nitrite or other unwanted compounds in pond water.",
+      "Sediment build-up or worsening bottom conditions.",
+      "Declining water clarity during the culture period.",
+      "After heavy feeding or high organic load.",
+      "Before restocking, to condition water and sediment.",
+      "Routine water-quality maintenance."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4702,7 +4752,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-aqua.png"
-    ]
+    ],
+    "metaTitle": "VEDTOX-AQ – Zeolite and Probiotic Pond Conditioner | VEDVET",
+    "metaDescription": "VEDTOX-AQ is a granular blend of zeolite and Bacillus probiotics that reaches the pond floor to support water and sediment quality in aquaculture ponds."
   },
   {
     "name": "DIGYVED PLUS",
@@ -4717,33 +4769,40 @@
     "gallery": [
       "/images/products/Digyved-Plus/01.png"
     ],
-    "tagline": "An Effective Herbal Remedy for Digestive Problems in Adult Pets",
-    "shortDescription": "Herbal antibacterial and bowel-regulating action — relieving indigestion, colic, constipation, and gastric infections for complete digestive health in adult pets.",
-    "fullDescription": "DIGYVED PLUS is a clinically effective herbal remedy formulated to support digestive health in adult pets. Its antibacterial, anti-spasmodic, and bowel-regulating properties help control gastric infections associated with stomach disorders, while supporting relief from indigestion, colic, and constipation. DIGYVED PLUS also provides supportive care in gastritis and irritable bowel syndrome, and helps restore regular bowel movement.",
+    "tagline": "Herbal digestive support for adult pets",
+    "shortDescription": "A herbal supplement for adult pets that supports digestive comfort and regular bowel habits.",
+    "fullDescription": "DIGYVED PLUS is a herbal supplement that supports digestive comfort in adult dogs and cats. Its blend of botanicals is traditionally used to settle the stomach, support normal gut movement and help keep bowel habits regular. It is useful for pets with sensitive stomachs, occasional indigestion or irregular bowel movements, and during diet changes. By supporting comfortable digestion, DIGYVED PLUS helps pets enjoy their food and stay active. It is a gentle formula suitable for regular use.",
     "benefits": [
       {
-        "title": "Antibacterial, anti-spasmodic, and bowel-regulating action controls gastric infections linked to stomach disorders",
-        "text": "Antibacterial, anti-spasmodic, and bowel-regulating action controls gastric infections linked to stomach disorders"
+        "title": "Supports digestive comfort.",
+        "text": "Supports digestive comfort."
       },
       {
-        "title": "Provides relief from indigestion, colic, and constipation",
-        "text": "Provides relief from indigestion, colic, and constipation"
+        "title": "Supports normal gut movement.",
+        "text": "Supports normal gut movement."
       },
       {
-        "title": "Supportive in gastritis and irritable bowel syndrome",
-        "text": "Supportive in gastritis and irritable bowel syndrome"
+        "title": "Supports regular bowel habits.",
+        "text": "Supports regular bowel habits."
       },
       {
-        "title": "Helps correct irregular bowel movement.",
-        "text": "Helps correct irregular bowel movement."
+        "title": "Gentle herbal formulation.",
+        "text": "Gentle herbal formulation."
+      },
+      {
+        "title": "Supports pets during diet changes.",
+        "text": "Supports pets during diet changes."
+      },
+      {
+        "title": "Gentle formula for regular use.",
+        "text": "Gentle formula for regular use."
       }
     ],
     "indications": [
-      "Signs of indigestion, colic, or abdominal discomfort in adult pets.",
-      "Constipation or irregular bowel movement.",
-      "Suspected or confirmed gastritis.",
-      "Suspected irritable bowel syndrome (IBS).",
-      "Gastric infections associated with stomach disorders in adult pets."
+      "Occasional indigestion or tummy discomfort.",
+      "Irregular bowel movements or occasional constipation.",
+      "Sensitive stomachs.",
+      "General digestive support for adult pets."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4753,7 +4812,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "DIGYVED PLUS – Herbal Digestive Supplement for Pets | VEDVET",
+    "metaDescription": "DIGYVED PLUS is a herbal supplement for adult pets that supports digestive comfort, normal gut movement and regular bowel habits, including during diet changes."
   },
   {
     "name": "DIGYVED DROPS",
@@ -4768,33 +4829,40 @@
     "gallery": [
       "/images/products/Digyved-Drops/01.png"
     ],
-    "tagline": "An Effective Herbal Remedy for Digestive Problems",
-    "shortDescription": "A herbal digestive remedy formulated to stimulate enzyme secretion, tone the gastrointestinal tract, and relieve flatulence, colic, and abdominal discomfort in pets.",
-    "fullDescription": "DIGYVED DROPS is a clinically effective herbal remedy formulated to support healthy digestion in pets. It facilitates the secretion of proteolytic, amylolytic, and lipolytic enzymes that catalyze food digestion, and helps treat gastrointestinal disorders in puppies while toning the digestive tract. Its carminative action prevents recurring flatulence, colic, and abdominal discomfort, and it supports improved absorption and assimilation of food.",
+    "tagline": "Herbal digestive drops for pets",
+    "shortDescription": "Herbal digestive drops that support enzyme secretion, digestive comfort and food absorption in pets and puppies.",
+    "fullDescription": "DIGYVED DROPS is a herbal digestive supplement in easy-to-give drop form, suitable for puppies, kittens and adult pets. Its botanicals support the natural secretion of digestive enzymes, and its carminative herbs support comfort after meals. It is especially helpful when young pets move onto new food. DIGYVED DROPS supports the absorption and use of nutrients from food, helping pets grow well and stay comfortable. It can be used as a daily digestive tonic.",
     "benefits": [
       {
-        "title": "Facilitates secretion of proteolytic, amylolytic, and lipolytic enzymes to catalyze food digestion",
-        "text": "Facilitates secretion of proteolytic, amylolytic, and lipolytic enzymes to catalyze food digestion"
+        "title": "Supports natural digestive enzyme secretion.",
+        "text": "Supports natural digestive enzyme secretion."
       },
       {
-        "title": "Helps treat gastrointestinal disorders in puppies and tones the digestive tract.",
-        "text": "Helps treat gastrointestinal disorders in puppies and tones the digestive tract."
+        "title": "Supports digestive comfort in puppies.",
+        "text": "Supports digestive comfort in puppies."
       },
       {
-        "title": "Carminative action prevents recurring flatulence, colic, and abdominal discomfort",
-        "text": "Carminative action prevents recurring flatulence, colic, and abdominal discomfort"
+        "title": "Carminative herbs support comfort after meals.",
+        "text": "Carminative herbs support comfort after meals."
       },
       {
-        "title": "Supports improved absorption and assimilation of food.",
-        "text": "Supports improved absorption and assimilation of food."
+        "title": "Supports absorption and use of food.",
+        "text": "Supports absorption and use of food."
+      },
+      {
+        "title": "Easy-to-give drops for young pets.",
+        "text": "Easy-to-give drops for young pets."
+      },
+      {
+        "title": "Supports healthy growth in puppies.",
+        "text": "Supports healthy growth in puppies."
       }
     ],
     "indications": [
-      "Signs of poor digestion or reduced enzyme activity in pets.",
-      "Gastrointestinal disorders in puppies.",
-      "Recurrent flatulence, colic, or abdominal discomfort.",
-      "Poor absorption or assimilation of food.",
-      "As a digestive tonic to support overall gut health in pets."
+      "Puppies and young pets settling onto new food.",
+      "Occasional wind or tummy discomfort after meals.",
+      "Pets that need support for food absorption.",
+      "As a daily digestive tonic."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4804,7 +4872,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "DIGYVED DROPS – Herbal Digestive Drops for Pets | VEDVET",
+    "metaDescription": "DIGYVED DROPS are herbal digestive drops that support natural enzyme secretion, digestive comfort and nutrient absorption in puppies and adult pets."
   },
   {
     "name": "LIV VED",
@@ -4819,32 +4889,40 @@
     "gallery": [
       "/images/products/Liv-Ved/01.png"
     ],
-    "tagline": "An Effective Herbal Liver Tonic",
-    "shortDescription": "A herbal hepatic tonic formulated to protect liver function, enhance protein synthesis, and support recovery from hepatic damage, toxicity, and viral infection in pets.",
-    "fullDescription": "Liv Ved is a clinically effective herbal liver tonic formulated to support hepatic health in pets. It increases appetite and protects the liver from toxins, drugs, and chemicals, while enhancing protein building in liver cells. Liv Ved supports pets experiencing anorexia, hepatic damage and dysfunction, ascites, and jaundice, as well as toxicity linked to drugs and pesticides, and serves as a valuable adjuvant in managing canine and feline viral hepatitis, distemper, and parvovirus infection.",
+    "tagline": "Herbal liver support for pets",
+    "shortDescription": "A herbal liver supplement that supports normal liver function, appetite and vitality in pets.",
+    "fullDescription": "Liv Ved is a herbal supplement that supports liver health in dogs and cats. Its blend of botanicals is traditionally used to support normal liver function and the body's own detoxification processes. A healthy liver supports appetite, digestion and energy. Liv Ved supports appetite, helps the liver build protein and supports overall vitality. It is useful for older pets, pets with reduced appetite and during recovery and convalescence, alongside your veterinarian's advice. Regular use helps pets keep a good appetite and maintain healthy body weight. Liv Ved is a gentle herbal formula suitable for long-term use as part of daily care.",
     "benefits": [
       {
-        "title": "Increases appetite in pets.",
-        "text": "Increases appetite in pets."
+        "title": "Supports appetite.",
+        "text": "Supports appetite."
       },
       {
-        "title": "Protects the liver from toxins, drugs, and chemicals.",
-        "text": "Protects the liver from toxins, drugs, and chemicals."
+        "title": "Supports normal liver function and detoxification processes.",
+        "text": "Supports normal liver function and detoxification processes."
       },
       {
-        "title": "Enhances protein building in liver cells.",
-        "text": "Enhances protein building in liver cells."
+        "title": "Supports protein synthesis in liver cells.",
+        "text": "Supports protein synthesis in liver cells."
       },
       {
-        "title": "Serves as an adjuvant in managing canine and feline viral hepatitis, distemper, and parvovirus infection",
-        "text": "Serves as an adjuvant in managing canine and feline viral hepatitis, distemper, and parvovirus infection"
+        "title": "Supports overall vitality.",
+        "text": "Supports overall vitality."
+      },
+      {
+        "title": "Supports energy and vitality in older pets.",
+        "text": "Supports energy and vitality in older pets."
+      },
+      {
+        "title": "Supports digestion and nutrient use.",
+        "text": "Supports digestion and nutrient use."
       }
     ],
     "indications": [
-      "Anorexia or reduced appetite in pets.",
-      "Hepatic damage or dysfunction, ascites, or jaundice.",
-      "Toxicity associated with drugs or pesticides.",
-      "As an adjuvant during canine and feline viral hepatitis, distemper, or parvovirus infection."
+      "Pets with reduced appetite.",
+      "Support for normal liver function.",
+      "Recovery and convalescence periods, alongside your veterinarian's advice.",
+      "General liver care for older pets."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4854,7 +4932,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "LIV VED – Herbal Liver Tonic for Dogs and Cats | VEDVET",
+    "metaDescription": "LIV VED is a herbal liver supplement for dogs and cats that supports normal liver function, appetite and vitality, including in older pets and during recovery."
   },
   {
     "name": "VEDPYRIN PETS",
@@ -4869,32 +4949,40 @@
     "gallery": [
       "/images/products/Vedpyrin-Pets/01.png"
     ],
-    "tagline": "An Effective Herbal Antipyretic",
-    "shortDescription": "Herbal fever relief and immune support — reducing inflammation, improving circulation, and building resistance against infection in pets.",
-    "fullDescription": "VedPyrin is a clinically effective herbal antipyretic formulated to support recovery in pets. It strengthens the immune system and builds resistance against infections, while helping reduce fever. VedPyrin also improves blood circulation and alleviates swelling, and its anti-inflammatory action relieves pain and inflammation.",
+    "tagline": "Herbal support for comfort and recovery",
+    "shortDescription": "A herbal supplement that supports comfort, healthy circulation and natural immunity in pets.",
+    "fullDescription": "VedPyrin is a herbal supplement that supports comfort and recovery in dogs and cats. Its blend of botanicals is traditionally used to support normal body temperature, healthy circulation and a healthy inflammation response. It also supports natural immunity. VedPyrin is useful when pets seem uncomfortable, after physical stress and during recovery. It helps pets stay comfortable, active and interested in their food.",
     "benefits": [
       {
-        "title": "Strengthens the immune system and builds resistance against infections",
-        "text": "Strengthens the immune system and builds resistance against infections"
+        "title": "Supports comfort and normal body temperature.",
+        "text": "Supports comfort and normal body temperature."
       },
       {
-        "title": "Helps reduce fever.",
-        "text": "Helps reduce fever."
+        "title": "Supports healthy circulation.",
+        "text": "Supports healthy circulation."
       },
       {
-        "title": "Improves blood circulation and alleviates swelling.",
-        "text": "Improves blood circulation and alleviates swelling."
+        "title": "Supports a healthy inflammation response.",
+        "text": "Supports a healthy inflammation response."
       },
       {
-        "title": "Anti-inflammatory action relieves pain and inflammation.",
-        "text": "Anti-inflammatory action relieves pain and inflammation."
+        "title": "Supports natural immunity.",
+        "text": "Supports natural immunity."
+      },
+      {
+        "title": "Supports joint and muscle comfort.",
+        "text": "Supports joint and muscle comfort."
+      },
+      {
+        "title": "Supports appetite during recovery.",
+        "text": "Supports appetite during recovery."
       }
     ],
     "indications": [
-      "Fever or elevated body temperature in pets.",
-      "Weakened immunity or increased susceptibility to infection.",
-      "Swelling or poor blood circulation.",
-      "Pain or inflammation requiring supportive relief."
+      "Periods when pets seem uncomfortable or warm.",
+      "Support for joint and muscle comfort.",
+      "Recovery after physical stress.",
+      "Support for natural immunity."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4904,7 +4992,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "VEDPYRIN PETS – Herbal Comfort and Recovery Support | VEDVET",
+    "metaDescription": "VEDPYRIN PETS is a herbal supplement that supports comfort, normal body temperature, healthy circulation and natural immunity in pets during recovery."
   },
   {
     "name": "IMMUNOVED",
@@ -4919,37 +5009,40 @@
     "gallery": [
       "/images/products/Immunoved/01.png"
     ],
-    "tagline": "An Effective Herbal Immunomodulator",
-    "shortDescription": "A herbal immunomodulator formulated to boost antibody response, strengthen immunity, and support pets through vaccination, infection, and immunosuppression.",
-    "fullDescription": "ImmunoVed is a clinically effective herbal immunomodulator formulated to strengthen immunity in pets. It boosts the pet's ability to fight infections by improving antibody titer, and supports immunity when used before and after vaccination. ImmunoVed is also useful in immunosuppression of multiple causes, as co-therapy in recurrent dermal, ocular, and otic infections, and as follow-up therapy alongside antibiotics in bacterial infections.",
+    "tagline": "Herbal immune support for pets",
+    "shortDescription": "A herbal immune supplement that supports natural immunity and resilience in pets, including around vaccination.",
+    "fullDescription": "ImmunoVed is a herbal supplement that supports natural immunity in dogs and cats. Its adaptogenic botanicals support normal immune responses, including around vaccination, and help pets stay resilient through seasonal changes, travel, boarding and life-stage changes. ImmunoVed also supports the health of the skin, eyes and ears. It is suitable for young, adult and senior pets. A strong immune system helps pets enjoy an active, healthy life at every age. ImmunoVed is a gentle herbal formula that can be given as part of daily care, especially during seasonal changes and periods of stress.",
     "benefits": [
       {
-        "title": "Increases immunity to fight infections by improving antibody titer",
-        "text": "Increases immunity to fight infections by improving antibody titer"
+        "title": "Supports natural immune function.",
+        "text": "Supports natural immune function."
       },
       {
-        "title": "Supports immunity during pre- and post-vaccination periods",
-        "text": "Supports immunity during pre- and post-vaccination periods"
+        "title": "Supports the response to vaccination.",
+        "text": "Supports the response to vaccination."
       },
       {
-        "title": "Useful in immunosuppression of multiple etiologies.",
-        "text": "Useful in immunosuppression of multiple etiologies."
+        "title": "Supports resilience during stress.",
+        "text": "Supports resilience during stress."
       },
       {
-        "title": "Co-therapy in recurrent dermal, ocular, and otic infections",
-        "text": "Co-therapy in recurrent dermal, ocular, and otic infections"
+        "title": "Supports skin, eye and ear health.",
+        "text": "Supports skin, eye and ear health."
       },
       {
-        "title": "Follow-up therapy alongside antibiotics in bacterial infections.",
-        "text": "Follow-up therapy alongside antibiotics in bacterial infections."
+        "title": "Supports pets during travel and boarding.",
+        "text": "Supports pets during travel and boarding."
+      },
+      {
+        "title": "Suitable for young, adult and senior pets.",
+        "text": "Suitable for young, adult and senior pets."
       }
     ],
     "indications": [
-      "Before and after vaccination, to support immune response.",
-      "Immunosuppression of multiple etiologies.",
-      "Recurrent dermal, ocular, or otic infections requiring co-therapy.",
-      "As follow-up therapy alongside antibiotics in bacterial infections.",
-      "Weakened immunity or low antibody titer"
+      "Before and after vaccination.",
+      "Seasonal changes and periods of stress.",
+      "Pets that need extra support for skin, eye and ear health.",
+      "General immune support for young and senior pets."
     ],
     "compositionBase": null,
     "composition": [],
@@ -4959,7 +5052,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "IMMUNOVED – Herbal Immunity Booster for Pets | VEDVET",
+    "metaDescription": "IMMUNOVED is a herbal immune supplement that supports natural immunity, the response to vaccination, resilience during stress and healthy skin in pets."
   },
   {
     "name": "CLEAN AND CARE",
@@ -4974,24 +5069,40 @@
     "gallery": [
       "/images/products/Clean&Care/01.png"
     ],
-    "tagline": "An Effective Herbal Ecto-parasiticidal Shampoo and Powder",
-    "shortDescription": "A herbal ecto-parasiticidal shampoo and powder formulated to control ticks, fleas, and lice while preventing skin infections in pets.",
-    "fullDescription": "CLEAN and CARE is a clinically effective herbal ecto-parasiticidal shampoo and powder formulated for pet skin and coat care. It controls external parasites such as ticks, fleas, and lice, while its antimicrobial and antifungal actions help prevent skin infections and improve overall skin condition.",
+    "tagline": "Herbal shampoo and powder for skin and coat hygiene",
+    "shortDescription": "A herbal shampoo and powder that supports skin and coat hygiene and helps discourage ticks, fleas and lice.",
+    "fullDescription": "CLEAN & CARE is a herbal shampoo and powder for pet skin and coat care. Its plant-based formula helps keep the coat clean and fresh, discourages ticks, fleas and lice, and supports healthy skin. It is gentle enough for routine grooming and especially useful for pets that spend time outdoors. Regular use leaves the coat soft, clean and pleasant-smelling. The shampoo suits bath time, and the powder suits quick touch-ups between baths.",
     "benefits": [
       {
-        "title": "Controls ectoparasites such as ticks, fleas, and lice in pets.",
-        "text": "Controls ectoparasites such as ticks, fleas, and lice in pets."
+        "title": "Herbal grooming care for skin and coat.",
+        "text": "Herbal grooming care for skin and coat."
       },
       {
-        "title": "Antimicrobial and antifungal action prevents skin infections and improves overall skin condition.",
-        "text": "Antimicrobial and antifungal action prevents skin infections and improves overall skin condition."
+        "title": "Helps discourage ticks, fleas and lice.",
+        "text": "Helps discourage ticks, fleas and lice."
+      },
+      {
+        "title": "Supports healthy skin condition.",
+        "text": "Supports healthy skin condition."
+      },
+      {
+        "title": "Leaves the coat clean and fresh.",
+        "text": "Leaves the coat clean and fresh."
+      },
+      {
+        "title": "Leaves the coat soft and pleasant-smelling.",
+        "text": "Leaves the coat soft and pleasant-smelling."
+      },
+      {
+        "title": "Shampoo and powder options for flexible grooming.",
+        "text": "Shampoo and powder options for flexible grooming."
       }
     ],
     "indications": [
-      "Visible presence of ticks, fleas, or lice on the pet's coat.",
-      "Signs of skin infection, irritation, or fungal involvement.",
-      "Poor overall skin and coat condition.",
-      "As routine grooming care to help prevent ectoparasite infestation."
+      "Routine grooming and coat hygiene.",
+      "Pets exposed to ticks, fleas or lice outdoors.",
+      "Dull or untidy coats.",
+      "Support for healthy skin condition."
     ],
     "compositionBase": null,
     "composition": [],
@@ -5001,7 +5112,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "CLEAN AND CARE – Herbal Pet Shampoo and Powder | VEDVET",
+    "metaDescription": "CLEAN AND CARE herbal shampoo and powder supports skin and coat hygiene in pets and helps discourage ticks, fleas and lice, leaving the coat clean and fresh."
   },
   {
     "name": "FUR CARE",
@@ -5016,24 +5129,40 @@
     "gallery": [
       "/images/products/Furcare/01.png"
     ],
-    "tagline": "An Effective Oral Coat Conditioner",
-    "shortDescription": "An oral coat conditioner combining balanced Omega-6 and Omega-3 fatty acids with zinc to support skin health, prevent dermatitis, and maintain a healthy coat in pets.",
-    "fullDescription": "Fur Care is a clinically effective oral coat conditioner formulated to support skin and coat health in pets. Its balanced Omega-6 and Omega-3 fatty acids are essential for skin health, promoting healthy cell membrane and nerve cell formation. Zinc plays a vital role in preventing scaly dermatitis and hair loss, helping maintain a shiny, healthy coat.",
+    "tagline": "Oral coat conditioner with omega fatty acids and zinc",
+    "shortDescription": "An oral coat conditioner with omega-6, omega-3 and zinc for healthy skin and a shiny coat.",
+    "fullDescription": "Fur Care is an oral coat conditioner for dogs and cats. It supplies a balanced mix of essential fatty acids and a key trace mineral that support healthy skin and cell membranes and a full, glossy coat. It is useful during seasonal shedding, for flaky skin or dandruff and for pets with sensitive skin. As part of daily nutrition, Fur Care helps pets look and feel their best.",
     "benefits": [
       {
-        "title": "Balanced Omega-6 and Omega-3 fatty acids support skin health and promote cell membrane and nerve cell formation",
-        "text": "Balanced Omega-6 and Omega-3 fatty acids support skin health and promote cell membrane and nerve cell formation"
+        "title": "Omega-6 and omega-3 support healthy skin and cell membranes.",
+        "text": "Omega-6 and omega-3 support healthy skin and cell membranes."
       },
       {
-        "title": "Zinc helps prevent scaly dermatitis and hair loss.",
-        "text": "Zinc helps prevent scaly dermatitis and hair loss."
+        "title": "Zinc supports skin health and coat growth.",
+        "text": "Zinc supports skin health and coat growth."
+      },
+      {
+        "title": "Supports a shiny, glossy coat.",
+        "text": "Supports a shiny, glossy coat."
+      },
+      {
+        "title": "Helps maintain normal shedding.",
+        "text": "Helps maintain normal shedding."
+      },
+      {
+        "title": "Supports skin moisture and suppleness.",
+        "text": "Supports skin moisture and suppleness."
+      },
+      {
+        "title": "Supports a fuller coat.",
+        "text": "Supports a fuller coat."
       }
     ],
     "indications": [
-      "As a supplement for a shiny and glossy coat.",
-      "Hair shedding, flaky skin, and dandruff.",
-      "Allergic skin conditions such as flea bite allergy and atopy.",
-      "Fungal skin infection and pyoderma."
+      "For a shiny, glossy coat.",
+      "Seasonal shedding, flaky skin or dandruff.",
+      "Pets with sensitive skin.",
+      "Daily skin and coat nutrition."
     ],
     "compositionBase": null,
     "composition": [],
@@ -5043,7 +5172,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "FUR CARE – Omega Coat Conditioner for Pets | VEDVET",
+    "metaDescription": "FUR CARE is an oral coat conditioner with omega-6, omega-3 and zinc that supports healthy skin, a shiny, glossy coat and normal shedding in pets."
   },
   {
     "name": "VED MV",
@@ -5058,32 +5189,40 @@
     "gallery": [
       "/images/products/Ved-MV/01.png"
     ],
-    "tagline": "An Effective Multivitamin Liquid Supplement",
-    "shortDescription": "A liquid multivitamin supplement combining iron, copper, and five essential vitamins to address nutritional deficiencies and support growth and metabolism in dogs and cats",
-    "fullDescription": "Ved MV is a liquid dietary multivitamin supplement formulated for dogs and cats, containing iron, copper, and 5 essential vitamins. It is designed for dogs and cats that may not be receiving complete nutrition, offering reliable support against various vitamin and amino acid deficiencies. Ved MV helps improve a pet's growth and stimulates metabolism, supporting overall good health.",
+    "tagline": "Multivitamin liquid supplement for dogs and cats",
+    "shortDescription": "A liquid multivitamin with iron and copper that helps fill nutritional gaps in dogs and cats.",
+    "fullDescription": "Ved MV is a liquid multivitamin for dogs and cats. It provides essential vitamins and trace minerals for pets that may not get complete nutrition from their diet. Ved MV supports healthy growth in young pets, normal metabolism and overall good health. It is also useful for senior pets with lower appetite and for home-cooked diets. The liquid form makes it easy to add to food.",
     "benefits": [
       {
-        "title": "A liquid dietary supplement for dogs and cats containing iron, copper, and 5 essential vitamins",
-        "text": "A liquid dietary supplement for dogs and cats containing iron, copper, and 5 essential vitamins"
+        "title": "Iron, copper and five essential vitamins.",
+        "text": "Iron, copper and five essential vitamins."
       },
       {
-        "title": "Designed for dogs and cats that may not be getting complete nutrition.",
-        "text": "Designed for dogs and cats that may not be getting complete nutrition."
+        "title": "Helps fill nutritional gaps in the diet.",
+        "text": "Helps fill nutritional gaps in the diet."
       },
       {
-        "title": "Reliable support for various vitamin and amino acid deficiencies.",
-        "text": "Reliable support for various vitamin and amino acid deficiencies."
+        "title": "Supports growth and metabolism.",
+        "text": "Supports growth and metabolism."
       },
       {
-        "title": "Helps improve a pet's growth and stimulates metabolism for good health.",
-        "text": "Helps improve a pet's growth and stimulates metabolism for good health."
+        "title": "Supports overall good health.",
+        "text": "Supports overall good health."
+      },
+      {
+        "title": "Supports pets on home-cooked diets.",
+        "text": "Supports pets on home-cooked diets."
+      },
+      {
+        "title": "Easy to add to food.",
+        "text": "Easy to add to food."
       }
     ],
     "indications": [
-      "Incomplete or unbalanced nutrition in dogs and cats.",
-      "Suspected vitamin or amino acid deficiencies.",
-      "Poor growth or slow development in growing pets.",
-      "As a general supplement to support metabolism and overall health."
+      "Diets that may be incomplete or unbalanced.",
+      "Growing pets.",
+      "Senior pets with lower appetite.",
+      "General nutritional support."
     ],
     "compositionBase": null,
     "composition": [],
@@ -5093,7 +5232,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "VED MV – Multivitamin Liquid for Dogs and Cats | VEDVET",
+    "metaDescription": "VED MV is a liquid multivitamin with iron and copper that helps fill nutritional gaps and supports growth, metabolism and overall health in dogs and cats."
   },
   {
     "name": "VEDIARRO HERB",
@@ -5108,27 +5249,40 @@
     "gallery": [
       "/images/products/Vediarro-Herb/01.png"
     ],
-    "tagline": "An Effective Herbal Anti-diarrhoeal",
-    "shortDescription": "A herbal anti-diarrhoeal formulated to control diarrhoea of varied causes, protect intestinal mucosa, and address enteritis, dysentery, and calf scours in pets and livestock.",
-    "fullDescription": "Vediarro Herb is a clinically effective herbal anti-diarrhoeal formulated to control diarrhea of varied etiologies. Its antibacterial activity helps prevent gastrointestinal upsets, while its anti-inflammatory action protects the intestinal mucosa from damage. Vediarro Herb is useful in both specific and nonspecific diarrhea, calf scours, and conditions such as enteritis, dysentery, and gastritis.",
+    "tagline": "Herbal support for firm stools and gut comfort",
+    "shortDescription": "A herbal supplement that supports normal stool consistency and gut comfort in pets.",
+    "fullDescription": "Vediarro Herb is a herbal supplement that supports normal stool consistency and gut comfort in dogs and cats. Its botanicals are traditionally used to support the intestinal lining and a balanced gut. It is useful during diet changes, travel and stress that can upset digestion. Vediarro Herb is a gentle formula that helps pets stay comfortable and keep eating normally.",
     "benefits": [
       {
-        "title": "Helps control diarrhea of varied etiologies",
-        "text": "Helps control diarrhea of varied etiologies"
+        "title": "Supports normal stool consistency.",
+        "text": "Supports normal stool consistency."
       },
       {
-        "title": "Antibacterial activity helps prevent gastrointestinal upsets.",
-        "text": "Antibacterial activity helps prevent gastrointestinal upsets."
+        "title": "Supports a healthy intestinal lining.",
+        "text": "Supports a healthy intestinal lining."
       },
       {
-        "title": "Anti-inflammatory activity protects the intestinal mucosa from damage.",
-        "text": "Anti-inflammatory activity protects the intestinal mucosa from damage."
+        "title": "Supports gut comfort.",
+        "text": "Supports gut comfort."
+      },
+      {
+        "title": "Gentle herbal formulation.",
+        "text": "Gentle herbal formulation."
+      },
+      {
+        "title": "Supports pets during travel and diet changes.",
+        "text": "Supports pets during travel and diet changes."
+      },
+      {
+        "title": "Supports normal appetite.",
+        "text": "Supports normal appetite."
       }
     ],
     "indications": [
-      "Specific and nonspecific diarrhea.",
-      "Calf scours.",
-      "Enteritis, dysentery, and gastritis."
+      "Occasional loose stools.",
+      "Diet changes or stress affecting digestion.",
+      "Support for gut comfort.",
+      "General intestinal care."
     ],
     "compositionBase": null,
     "composition": [],
@@ -5138,7 +5292,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "VEDIARRO HERB – Herbal Gut Comfort Support for Pets | VEDVET",
+    "metaDescription": "VEDIARRO HERB is a herbal supplement that supports normal stool consistency, a healthy intestinal lining and gut comfort in pets, including during travel."
   },
   {
     "name": "VEDRESP",
@@ -5153,27 +5309,40 @@
     "gallery": [
       "/images/products/Vedresp/01.png"
     ],
-    "tagline": "An Effective Herbal Remedy for Respiratory Problems",
-    "shortDescription": "Herbal decongestion and respiratory support — clearing airways, easing breathing, and reducing disease incidence in pets.",
-    "fullDescription": "VedResp is a clinically effective herbal remedy formulated to support respiratory health in pets. It aids nasal decongestion and clears the larynx and pharynx for smooth, unobstructed breathing, and serves as a valuable supportive therapy in severe respiratory infections. Used as a growth promoter, VedResp reduces disease incidence and enhances overall performance.",
+    "tagline": "Herbal support for clear breathing",
+    "shortDescription": "A herbal supplement that supports clear nasal passages and easy breathing in pets.",
+    "fullDescription": "VedResp is a herbal supplement that supports respiratory comfort in dogs and cats. Its botanicals are traditionally used to keep the nasal passages and throat clear and support easy breathing. It is especially useful during seasonal changes and in dusty or polluted environments. VedResp helps pets stay comfortable, active and playful. Clear breathing supports better sleep, energy and enjoyment of walks and play. VedResp is a gentle herbal formula suitable for regular use, especially for pets sensitive to seasonal changes.",
     "benefits": [
       {
-        "title": "Aids nasal decongestion and clears the larynx and pharynx for smooth breathing.",
-        "text": "Aids nasal decongestion and clears the larynx and pharynx for smooth breathing."
+        "title": "Supports clear nasal passages and throat.",
+        "text": "Supports clear nasal passages and throat."
       },
       {
-        "title": "Serves as a valuable supportive therapy in severe respiratory infections.",
-        "text": "Serves as a valuable supportive therapy in severe respiratory infections."
+        "title": "Supports easy breathing.",
+        "text": "Supports easy breathing."
       },
       {
-        "title": "As a growth promoter, reduces disease incidence and enhances overall performance.",
-        "text": "As a growth promoter, reduces disease incidence and enhances overall performance."
+        "title": "Supports respiratory comfort during seasonal change.",
+        "text": "Supports respiratory comfort during seasonal change."
+      },
+      {
+        "title": "Supports overall vitality.",
+        "text": "Supports overall vitality."
+      },
+      {
+        "title": "Supports pets in dusty or polluted environments.",
+        "text": "Supports pets in dusty or polluted environments."
+      },
+      {
+        "title": "Supports activity and playfulness.",
+        "text": "Supports activity and playfulness."
       }
     ],
     "indications": [
-      "Signs of nasal congestion, coughing, or labored breathing in pets.",
-      "Severe respiratory infections requiring supportive therapy.",
-      "As a preventive aid to reduce disease incidence and support overall performance."
+      "Seasonal changes affecting breathing comfort.",
+      "Dusty or polluted environments.",
+      "Support for clear nasal passages.",
+      "General respiratory care."
     ],
     "compositionBase": null,
     "composition": [],
@@ -5183,7 +5352,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "VEDRESP – Herbal Respiratory Support for Pets | VEDVET",
+    "metaDescription": "VEDRESP is a herbal supplement that supports clear nasal passages and throat, easy breathing and respiratory comfort in pets during seasonal change."
   },
   {
     "name": "VEDWORM PETS",
@@ -5198,28 +5369,40 @@
     "gallery": [
       "/images/products/Vedworm-Pets/01.png"
     ],
-    "tagline": "An Effective Herbal Dewormer",
-    "shortDescription": "A 100% natural herbal anthelmintic formulated to eliminate roundworms, tapeworms, and trematodes while supporting digestive health and long-term worm resistance in pets.",
-    "fullDescription": "VedWorm is a 100% natural herbal anthelmintic supplement formulated for pets, effective against roundworms and, depending on dose, some tapeworms and a few trematodes. As an organic and safe alternative for ridding animals of all types of worms, VedWorm also helps improve digestive system ailments and strengthens long-term resistance to such issues.",
+    "tagline": "Herbal support for routine intestinal care",
+    "shortDescription": "A natural herbal supplement for routine intestinal care and digestive health in pets.",
+    "fullDescription": "VedWorm is a natural herbal supplement for routine intestinal care in dogs and cats. Its blend of botanicals is traditionally used in gut-care programmes and supports digestive health and comfort. It is suitable for regular use as part of a routine care schedule, and is especially useful for pets that spend time outdoors. A healthy gut supports good appetite and body condition.",
     "benefits": [
       {
-        "title": "100% natural anthelmintic, effective against roundworms and, depending on dose, some tapeworms and a few trematodes.",
-        "text": "100% natural anthelmintic, effective against roundworms and, depending on dose, some tapeworms and a few trematodes."
+        "title": "Supports routine intestinal care.",
+        "text": "Supports routine intestinal care."
       },
       {
-        "title": "Organic and safe alternative to rid animals of all types of worms.",
-        "text": "Organic and safe alternative to rid animals of all types of worms."
+        "title": "Supports digestive health and comfort.",
+        "text": "Supports digestive health and comfort."
       },
       {
-        "title": "Improves digestive system ailments and strengthens long-term resistance to worm-related issues.",
-        "text": "Improves digestive system ailments and strengthens long-term resistance to worm-related issues."
+        "title": "Natural herbal formulation.",
+        "text": "Natural herbal formulation."
+      },
+      {
+        "title": "Suitable for regular use.",
+        "text": "Suitable for regular use."
+      },
+      {
+        "title": "Supports appetite and body condition.",
+        "text": "Supports appetite and body condition."
+      },
+      {
+        "title": "Natural option for routine care schedules.",
+        "text": "Natural option for routine care schedules."
       }
     ],
     "indications": [
-      "Suspected or confirmed roundworm infestation.",
-      "Suspected tapeworm or trematode infestation, depending on dose.",
-      "Digestive disturbances linked to worm infestation.",
-      "As routine deworming to strengthen long-term resistance."
+      "As part of a routine intestinal care programme.",
+      "Pets with digestive discomfort.",
+      "Outdoor pets.",
+      "General gut health."
     ],
     "compositionBase": null,
     "composition": [],
@@ -5229,7 +5412,9 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "VEDWORM PETS – Herbal Intestinal Care for Pets | VEDVET",
+    "metaDescription": "VEDWORM PETS is a natural herbal supplement for routine intestinal care that supports digestive health, appetite and good body condition in pets."
   },
   {
     "name": "VEDCAL B12",
@@ -5244,32 +5429,40 @@
     "gallery": [
       "/images/products/Vedcal-B12/01.png"
     ],
-    "tagline": "An Effective Herbal Calcium Phosphorus Supplement Loaded with Essential Vitamins",
-    "shortDescription": "A herbal calcium, phosphorus, and vitamin supplement formulated to support bone density, dental health, and prevent milk fever in puppies, adult dogs, and lactating mothers.",
-    "fullDescription": "VedCal B12 is a herbal calcium and phosphorus supplement loaded with essential vitamins, formulated to support bone health in pets. It promotes bone density and strength, aiding optimal bone development in puppies and supporting the formation of strong bones and teeth in adult dogs. VedCal B12 also helps prevent milk fever post-whelping and in lactating mothers.",
+    "tagline": "Herbal calcium and phosphorus supplement with essential vitamins",
+    "shortDescription": "Calcium, phosphorus and essential vitamins that support strong bones and teeth in puppies and adult dogs.",
+    "fullDescription": "VedCal B12 is a calcium and phosphorus supplement with essential vitamins and herbal support for dogs. It supports bone density and strength, healthy bone development in growing puppies and strong bones and teeth in adult dogs. It also supports the higher calcium needs of mothers during whelping and lactation. VedCal B12 is useful for large-breed puppies and for diets that may be low in minerals. The liquid form is easy to give.",
     "benefits": [
       {
-        "title": "Promotes bone density and strength.",
-        "text": "Promotes bone density and strength."
+        "title": "Supports bone density and strength.",
+        "text": "Supports bone density and strength."
       },
       {
-        "title": "Supports optimal bone development in puppies.",
-        "text": "Supports optimal bone development in puppies."
+        "title": "Supports healthy bone development in puppies.",
+        "text": "Supports healthy bone development in puppies."
       },
       {
-        "title": "Supports the formation of strong bones and teeth in adult dogs.",
-        "text": "Supports the formation of strong bones and teeth in adult dogs."
+        "title": "Supports strong bones and teeth in adult dogs.",
+        "text": "Supports strong bones and teeth in adult dogs."
       },
       {
-        "title": "Helps prevent milk fever post-whelping and in lactating mothers",
-        "text": "Helps prevent milk fever post-whelping and in lactating mothers"
+        "title": "Supports calcium needs during whelping and lactation.",
+        "text": "Supports calcium needs during whelping and lactation."
+      },
+      {
+        "title": "Supports large-breed puppies through growth.",
+        "text": "Supports large-breed puppies through growth."
+      },
+      {
+        "title": "Easy-to-give liquid form.",
+        "text": "Easy-to-give liquid form."
       }
     ],
     "indications": [
-      "Growing puppies requiring support for optimal bone development.",
-      "Adult dogs needing support for strong bones and teeth.",
-      "Lactating mothers, to help prevent milk fever post-whelping.",
-      "Suspected calcium, phosphorus, or vitamin deficiency affecting bone health."
+      "Growing puppies.",
+      "Adult dogs, for strong bones and teeth.",
+      "Whelping and lactating mothers.",
+      "Diets that may be low in calcium or phosphorus."
     ],
     "compositionBase": null,
     "composition": [],
@@ -5279,6 +5472,8 @@
     },
     "animalUsedImages": [
       "/images/products/animalused-pets.png"
-    ]
+    ],
+    "metaTitle": "VEDCAL B12 – Calcium Supplement for Dogs | VEDVET",
+    "metaDescription": "VEDCAL B12 provides calcium, phosphorus and essential vitamins to support strong bones and teeth in puppies and adult dogs, including during growth."
   }
 ]
