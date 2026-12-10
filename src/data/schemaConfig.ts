@@ -269,7 +269,7 @@ export function getEnhancedProductSchema(
         '@id': `${canonicalProductUrl}#product`,
         name: product.name,
         description: product.metaDescription || product.shortDescription || product.fullDescription,
-        category: product.category,
+        category: catLabel,
         image: product.image ? (product.image.startsWith('http') ? product.image : `${SITE_URL}${product.image}`) : undefined,
         sku: product.slug,
         mpn: product.slug,
@@ -289,19 +289,8 @@ export function getEnhancedProductSchema(
           '@type': 'Audience',
           audienceType: 'Veterinarians, Feed Manufacturers, Commercial Livestock and Poultry Farmers',
         },
-        offers: {
-          '@type': 'Offer',
-          url: canonicalProductUrl,
-          priceCurrency: 'USD',
-          price: '0.00',
-          priceValidUntil: '2030-12-31',
-          availability: 'https://schema.org/InStock',
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: {
-            '@id': `${SITE_URL}/#organization`,
-          },
-          description: 'Commercial B2B pricing, bulk packaging, and export supply available upon inquiry.',
-        },
+        // No `offers` block: products are sold B2B on enquiry, and a placeholder price of 0.00
+        // would be shown by Google as a misleading "$0.00" price.
         additionalProperty: [
           ...(product.presentation
             ? [
@@ -315,7 +304,7 @@ export function getEnhancedProductSchema(
           {
             '@type': 'PropertyValue',
             name: 'Target Segment',
-            value: product.category,
+            value: catLabel,
           },
         ],
       },

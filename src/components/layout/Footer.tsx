@@ -36,7 +36,7 @@ export default function Footer() {
             <Link href="/" className="footer-brand" style={{ display: 'inline-block', marginBottom: '20px' }} aria-label="Vedvet Home">
               <img
                 src="/images/vedvet-logo.webp"
-                alt="VedVet Logo"
+                alt="VedVet Logo" title="VedVet Logo"
                 width={210}
                 height={72}
                 loading="lazy"

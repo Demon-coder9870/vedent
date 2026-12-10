@@ -77,7 +77,7 @@ function LoginForm({ configured }: { configured: boolean }) {
       </Head>
 
       <div className={styles.loginBrand}>
-        <img src="/images/vedvet-logo.png" alt="VEDVET" className={styles.loginBrandLogo} />
+        <img src="/images/vedvet-logo.png" alt="VEDVET" title="VEDVET" className={styles.loginBrandLogo} />
         <div>
           <h2 className={styles.loginBrandTitle}>VEDVET Admin Panel</h2>
           <p className={styles.loginBrandText}>
@@ -89,7 +89,7 @@ function LoginForm({ configured }: { configured: boolean }) {
 
       <div className={styles.loginPanel}>
         <form className={styles.loginCard} onSubmit={submit} method="post" noValidate>
-          <img src="/images/vedvet-logo.png" alt="VEDVET" className={styles.loginMobileLogo} />
+          <img src="/images/vedvet-logo.png" alt="VEDVET" title="VEDVET" className={styles.loginMobileLogo} />
           <h1 className={styles.loginTitle}>Welcome back</h1>
           <p className={styles.loginSub}>Sign in to your admin account</p>
           {!configured && (
@@ -106,14 +106,14 @@ function LoginForm({ configured }: { configured: boolean }) {
             <label className={styles.label} htmlFor="email">Email address</label>
             <div className={styles.inputIconWrap}>
               <i className="bi bi-envelope" />
-              <input id="email" name="email" type="email" autoComplete="username" className={styles.input} placeholder="admin@vedvet.com" required />
+              <input id="email" name="email" type="email" autoComplete="username" className={styles.input} placeholder="name@example.com" required />
             </div>
           </div>
           <div className={styles.field}>
             <label className={styles.label} htmlFor="password">Password</label>
             <div className={styles.inputIconWrap}>
               <i className="bi bi-lock" />
-              <input id="password" name="password" type="password" autoComplete="current-password" className={styles.input} placeholder="••••••••" required />
+              <input id="password" name="password" type="password" autoComplete="current-password" className={styles.input} placeholder="Enter your password" required />
             </div>
           </div>
           <button type="submit" disabled={loading} className={cx(styles.btn, styles.btnPrimary, styles.btnBlock)}>

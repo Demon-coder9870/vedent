@@ -20,6 +20,7 @@ const MAIN_PAGES: SeoPage[] = [
   { path: '/accreditations', label: 'Accreditations', group: 'Main pages' },
   { path: '/contact', label: 'Contact', group: 'Main pages' },
   { path: '/blog', label: 'Blog', group: 'Main pages' },
+  { path: '/distributors', label: 'Distributors', group: 'Main pages' },
 ];
 
 export function listSeoPages(): SeoPage[] {

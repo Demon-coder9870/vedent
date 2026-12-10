@@ -267,7 +267,7 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
               <i className="bi bi-image" /> Cover Image
             </h2>
             {post.coverImage ? (
-              <img src={post.coverImage} alt="Cover preview" className={cx(styles.coverBox, styles.coverImg)} />
+              <img src={post.coverImage} alt="Cover preview" title="Cover preview" className={cx(styles.coverBox, styles.coverImg)} />
             ) : (
               <button type="button" className={styles.coverBox} onClick={() => fileRef.current?.click()} style={{ cursor: 'pointer' }}>
                 <i className="bi bi-image" />

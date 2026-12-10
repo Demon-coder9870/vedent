@@ -15,6 +15,7 @@ const navItems = [
   { label: 'Highlights', href: '/highlights' },
   { label: 'Accreditations', href: '/accreditations' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Distributors', href: '/distributors' },
 ];
 
 export default function Header() {
@@ -22,6 +23,10 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
+  // SEO: the mobile drawer's menu is only built once the menu is first opened, so the page HTML
+  // (what search engines read) contains the navigation links once — in the desktop menu — not twice.
+  // It then stays mounted so the drawer's close animation looks exactly as before.
+  const [drawerNavReady, setDrawerNavReady] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
 
@@ -104,7 +109,7 @@ export default function Header() {
         {/* Main Nav */}
         <div className="nav-wrapper">
           <div className="container-wide">
-            <nav className="main-nav">
+            <nav className="main-nav" aria-label="Main navigation">
 
               {/* Brand */}
               <Link
@@ -122,7 +127,7 @@ export default function Header() {
                   src="/images/vedvet-logo.webp"
                   srcSet="/images/vedvet-logo-mobile.webp 210w, /images/vedvet-logo.webp 759w"
                   sizes="(max-width: 768px) 120px, 210px"
-                  alt="VedVet Logo"
+                  alt="VedVet Logo" title="VedVet Logo"
                   width={210}
                   height={72}
                   decoding="async"
@@ -192,7 +197,14 @@ export default function Header() {
                 <Link href="/contact" onClick={(e) => handleLinkClick(e, '/contact')} className="nav-cta">
                   <i className="bi bi-send-fill" /> Get in Touch
                 </Link>
-                <button className="nav-toggle" onClick={() => setMobileOpen(true)} aria-label="Open menu">
+                <button
+                  className="nav-toggle"
+                  onClick={() => {
+                    setDrawerNavReady(true);
+                    setMobileOpen(true);
+                  }}
+                  aria-label="Open menu"
+                >
                   <span /><span /><span />
                 </button>
               </div>
@@ -225,7 +237,7 @@ export default function Header() {
           >
             <img
               src="/images/vedvet-logo-mobile.webp"
-              alt="VedVet Logo"
+              alt="VedVet Logo" title="VedVet Logo"
               width={120}
               height={40}
               loading="lazy"
@@ -238,8 +250,9 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Drawer Nav */}
-        <nav className="drawer-nav">
+        {/* Drawer Nav (built on first open — see drawerNavReady) */}
+        {drawerNavReady && (
+        <nav className="drawer-nav" aria-label="Mobile navigation">
           <ul>
             {navItems.map((item, i) => (
               <li key={i} style={{ animationDelay: `${i * 0.06}s` }}>
@@ -260,7 +273,7 @@ export default function Header() {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                        <span className="drawer-link-num">0{i + 1}</span>
+                        <span className="drawer-link-num">{String(i + 1).padStart(2, '0')}</span>
                         {item.label}
                       </div>
                       <i className={`bi bi-chevron-${openMobileDropdown === item.label ? 'up' : 'down'}`} style={{ color: 'var(--lime-dark)' }} />
@@ -294,7 +307,7 @@ export default function Header() {
                     onClick={(e) => handleLinkClick(e, item.href!)}
                     className={isItemActive(item) ? 'active' : ''}
                   >
-                    <span className="drawer-link-num">0{i + 1}</span>
+                    <span className="drawer-link-num">{String(i + 1).padStart(2, '0')}</span>
                     {item.label}
                     <i className="bi bi-arrow-right drawer-link-arrow" />
                   </Link>
@@ -303,6 +316,7 @@ export default function Header() {
             ))}
           </ul>
         </nav>
+        )}
 
         {/* Drawer Footer */}
         <div className="drawer-footer">

@@ -34,10 +34,19 @@ export function readSeoOverrides(): Record<string, StoredOverride> {
   }
 }
 
+/**
+ * The meta tags a page renders: the admin panel's custom value for each field,
+ * otherwise the page's default from seoDefaults.json.
+ */
 export function getSeoOverride(pagePath: string): SeoOverride | null {
   const o = readSeoOverrides()[pagePath];
-  if (!hasValue(o)) return null;
-  return { title: o.title || '', description: o.description || '', keywords: o.keywords || '' };
+  const d = getSeoDefault(pagePath);
+  const merged: SeoOverride = {
+    title: o?.title || d.title,
+    description: o?.description || d.description,
+    keywords: o?.keywords || d.keywords,
+  };
+  return hasValue(merged) ? merged : null;
 }
 
 /** Props helper for getStaticProps / getServerSideProps: `props: { ...seoOverrideProps('/contact') }`. */

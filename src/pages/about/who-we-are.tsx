@@ -82,7 +82,7 @@ export default function WhoWeAre() {
             <div className="wwa-intro-grid">
               <div className="wwa-intro-image-col" data-aos="fade-right">
                 <div className="wwa-intro-img-wrap">
-                  <img src="/images/our-identity.webp" alt="Our Identity - VEDVET" width={600} height={450} loading="lazy" decoding="async" />
+                  <img src="/images/our-identity.webp" alt="Our Identity - VEDVET" title="Our Identity - VEDVET" width={600} height={450} loading="lazy" decoding="async" />
                   <div className="wwa-intro-img-badge">
                     <i className="bi bi-stars" />
                     <div>
@@ -155,13 +155,13 @@ export default function WhoWeAre() {
                         <p className="timeline-desc">{m.desc}</p>
                       </div>
                       <div className="timeline-image right">
-                        <img src={m.img} alt={m.title} />
+                        <img src={m.img} alt={m.title} title={m.title} />
                       </div>
                     </>
                   ) : (
                     <>
                       <div className="timeline-image left">
-                        <img src={m.img} alt={m.title} />
+                        <img src={m.img} alt={m.title} title={m.title} />
                       </div>
                       <div className="timeline-content right">
                         <span className="timeline-chapter">{m.year}</span>
@@ -205,7 +205,7 @@ export default function WhoWeAre() {
               <div className="ceo-image-wrapper" data-aos="fade-right">
                 <div className="ceo-image-accent" />
                 <div style={{ position: 'relative', height: '100%' }}>
-                  <img src="/images/ceo.webp" alt="CEO Portrait" className="ceo-image" width={500} height={600} loading="lazy" decoding="async" />
+                  <img src="/images/ceo.webp" alt="CEO Portrait" title="CEO Portrait" className="ceo-image" width={500} height={600} loading="lazy" decoding="async" />
                   <div
                     style={{
                       position: 'absolute',
@@ -223,7 +223,7 @@ export default function WhoWeAre() {
                   >
                     <img
                       src="/images/ceo-second.webp"
-                      alt="CEO in Executive Office"
+                      alt="CEO in Executive Office" title="CEO in Executive Office"
                       width={145}
                       height={100}
                       loading="lazy"

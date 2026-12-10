@@ -84,7 +84,7 @@ export default function WhatWeDo() {
                 </div>
               </div>
               <div className="wwd-intro-image" data-aos="fade-left">
-                <img src="/images/what-we-do/Our Operations.webp" alt="Our Operations" width={600} height={400} loading="lazy" decoding="async" />
+                <img src="/images/what-we-do/Our Operations.webp" alt="Our Operations" title="Our Operations" width={600} height={400} loading="lazy" decoding="async" />
                 <div className="wwd-intro-image-badge">
                   <i className="bi bi-patch-check-fill" />
                   <span>GMP Certified</span>
@@ -134,7 +134,7 @@ export default function WhatWeDo() {
                 {principles.map((p, i) => (
                   <div key={i} className={`principles-tab-pane ${activeTab === i ? 'active' : ''}`}>
                     <div className="principles-tab-img-wrap">
-                      <img src={p.img} alt={p.title} className="principles-tab-img" width={700} height={450} loading="lazy" decoding="async" />
+                      <img src={p.img} alt={p.title} title={p.title} className="principles-tab-img" width={700} height={450} loading="lazy" decoding="async" />
                       <div className="principles-tab-img-overlay" />
                       <div className="principles-tab-img-label">
                         <i className={`bi ${p.icon}`} /> {p.title}

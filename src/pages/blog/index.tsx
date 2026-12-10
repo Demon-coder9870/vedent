@@ -76,7 +76,7 @@ export default function BlogIndex({ posts }: { posts: PostCard[] }) {
               {posts.map((p) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className={styles.card}>
                   {p.coverImage ? (
-                    <img src={p.coverImage} alt={p.title} className={styles.cardImage} loading="lazy" decoding="async" width={1200} height={675} />
+                    <img src={p.coverImage} alt={p.title} title={p.title} className={styles.cardImage} loading="lazy" decoding="async" width={1200} height={675} />
                   ) : (
                     <div className={styles.cardImage} aria-hidden="true" />
                   )}

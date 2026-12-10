@@ -46,7 +46,7 @@ function YouTubeFacade({ videoId, title, thumbnailUrl, thumbnailMobUrl }: YouTub
         src={thumbnailUrl}
         srcSet={thumbnailMobUrl ? `${thumbnailMobUrl} 480w, ${thumbnailUrl} 1280w` : undefined}
         sizes="(max-width: 768px) 100vw, 640px"
-        alt={title}
+        alt={title} title={title}
         width={1280}
         height={720}
         loading="lazy"

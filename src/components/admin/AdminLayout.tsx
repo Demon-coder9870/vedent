@@ -48,7 +48,7 @@ export default function AdminLayout({ title, email, crumbs = [], postCount, chil
         {/* ---------- Sidebar ---------- */}
         <aside className={cx(styles.sidebar, open && styles.sidebarOpen)} aria-label="Admin navigation">
           <Link href="/admin" className={styles.sideBrand}>
-            <img src="/images/vedvet-logo.png" alt="VEDVET" />
+            <img src="/images/vedvet-logo.png" alt="VEDVET" title="VEDVET" />
             <span className={styles.sideBrandText}>
               <strong>VEDVET</strong>
               <span>Admin Panel</span>

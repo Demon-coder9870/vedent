@@ -60,7 +60,7 @@ export default function CoreCapabilities() {
                   src={item.img}
                   srcSet={item.srcSet || (item.mob ? `${item.mob} 640w, ${item.img} 1366w` : undefined)}
                   sizes="(max-width: 768px) 100vw, 400px"
-                  alt={item.title}
+                  alt={item.title} title={item.title}
                   className="wwd-pillar-img"
                   width={400}
                   height={220}
