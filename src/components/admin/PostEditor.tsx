@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import styles from '@/styles/Admin.module.css';
 import { markdownToHtml, readingTimeMinutes } from '@/lib/blog/markdown';
+import { htmlToMarkdown } from '@/lib/blog/fromHtml';
 
 export interface EditablePost {
   id?: string;
@@ -189,6 +190,16 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
     const lead = !before || before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n';
     const text = `${lead}${block}\n\n`;
     replaceText(e, e, text, e + text.length);
+  };
+
+  /** Keeps headings, bold, links and lists when pasting from Google Docs or Word. */
+  const onBodyPaste = (ev: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const html = ev.clipboardData.getData('text/html');
+    const text = html ? htmlToMarkdown(html) : null;
+    if (!text) return; // plain text pastes as usual
+    ev.preventDefault();
+    const { selectionStart: s, selectionEnd: e } = ev.currentTarget;
+    replaceText(s, e, text, s + text.length);
   };
 
   const addLink = () => {
@@ -396,6 +407,7 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
                 aria-label="Content"
                 className={cx(styles.textarea, styles.contentArea)}
                 onKeyDown={onBodyKey}
+                onPaste={onBodyPaste}
                 value={post.content}
                 onChange={(e) => set('content', e.target.value)}
                 placeholder={'## Heading\n\nWrite your paragraph here. Use **bold** for important words.\n\n- Bullet point\n- Another point\n\n[Link to VEDTOX](/products/poultry/vedtox)'}
@@ -406,7 +418,7 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
           </div>
 
           <div className={styles.helpBox}>
-            <strong>Tip:</strong> select your text, then click a button above to format it. Leave an empty line between paragraphs. Click <strong>Preview</strong> to see how it will look.
+            <strong>Tip:</strong> you can paste straight from Google Docs or Word and the headings, bold text, links and lists stay. To format by hand, select your text, then click a button above to format it. Leave an empty line between paragraphs. Click <strong>Preview</strong> to see how it will look.
             <br />
             {post.content.split(/\s+/).filter(Boolean).length} words · {readingTimeMinutes(post.content)} min read
           </div>

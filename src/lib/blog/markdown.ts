@@ -45,7 +45,7 @@ export function markdownToHtml(md: string): string {
   const lines = (md || '').replace(/\r\n?/g, '\n').split('\n');
   const out: string[] = [];
   let para: string[] = [];
-  let list: { type: 'ul' | 'ol'; items: string[] } | null = null;
+  let list: { type: 'ul' | 'ol'; start: number; items: string[] } | null = null;
   let quote: string[] = [];
   let table: string[] = [];
 
@@ -54,7 +54,10 @@ export function markdownToHtml(md: string): string {
     para = [];
   };
   const flushList = () => {
-    if (list) out.push(`<${list.type}>${list.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${list.type}>`);
+    if (list) {
+      const start = list.start > 1 ? ` start="${list.start}"` : ''; // keeps 2., 3. when text sits between points
+      out.push(`<${list.type}${start}>${list.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${list.type}>`);
+    }
     list = null;
   };
   const flushQuote = () => {
@@ -107,17 +110,17 @@ export function markdownToHtml(md: string): string {
       flushQuote();
       if (!list || list.type !== 'ul') {
         flushList();
-        list = { type: 'ul', items: [] };
+        list = { type: 'ul', start: 1, items: [] };
       }
       list.items.push(m[1]);
-    } else if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(line))) {
+    } else if ((m = /^\s*(\d+)[.)]\s+(.*)$/.exec(line))) {
       flushPara();
       flushQuote();
       if (!list || list.type !== 'ol') {
         flushList();
-        list = { type: 'ol', items: [] };
+        list = { type: 'ol', start: Number(m[1]), items: [] };
       }
-      list.items.push(m[1]);
+      list.items.push(m[2]);
     } else if ((m = /^>\s?(.*)$/.exec(line))) {
       flushPara();
       flushList();
