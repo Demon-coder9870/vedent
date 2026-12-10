@@ -26,7 +26,7 @@ const TITLE = 'Animal Health Blog | Poultry, Livestock & Aqua Insights | VEDVET'
 const DESCRIPTION =
   'Expert articles from VEDVET on poultry, swine, livestock, aqua and pet health: common problems, prevention tips and natural herbal solutions.';
 
-const CATEGORIES = ['Poultry', 'Swine', 'Livestock', 'Aqua', 'Pets', 'General'];
+const CATEGORIES = ['General', 'VEDVET'];
 const ALL = 'All Articles';
 
 const shortDate = (iso: string) =>
