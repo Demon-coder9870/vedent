@@ -29,7 +29,6 @@ export default function Home() {
         <meta name="description" content="VEDVET offers herbal veterinary solutions and animal feed additives that support gut health, immunity and nutrition in poultry and livestock worldwide." />
         <link rel="canonical" href={getCanonicalUrl('/')} key="canonical" />
         <meta name="robots" content="index, follow" />
-        <link rel="icon" href="/favicon.ico" />
         
         {/* Mobile & Desktop LCP Discovery: Preload exact device version */}
         <link

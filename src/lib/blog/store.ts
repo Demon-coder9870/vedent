@@ -7,6 +7,11 @@ import crypto from 'crypto';
 
 export type PostStatus = 'draft' | 'published';
 
+export interface BlogFaq {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -20,13 +25,14 @@ export interface BlogPost {
   seoTitle: string;
   seoDescription: string;
   focusKeyword: string;
+  faqs: BlogFaq[];
   createdAt: string;
   updatedAt: string;
   publishedAt: string | null;
 }
 
 export type BlogPostInput = Partial<
-  Pick<BlogPost, 'title' | 'slug' | 'excerpt' | 'content' | 'coverImage' | 'category' | 'author' | 'status' | 'seoTitle' | 'seoDescription' | 'focusKeyword'>
+  Pick<BlogPost, 'title' | 'slug' | 'excerpt' | 'content' | 'coverImage' | 'category' | 'author' | 'status' | 'seoTitle' | 'seoDescription' | 'focusKeyword' | 'faqs'>
 >;
 
 const DATA_DIR = process.env.BLOG_DATA_DIR
@@ -44,7 +50,7 @@ function readAll(): BlogPost[] {
     const raw = fs.readFileSync(POSTS_FILE, 'utf8');
     const data = JSON.parse(raw);
     // Older posts may not have newer fields yet — fill safe defaults.
-    return Array.isArray(data) ? data.map((p) => ({ focusKeyword: '', ...p })) : [];
+    return Array.isArray(data) ? data.map((p) => ({ focusKeyword: '', faqs: [], ...p })) : [];
   } catch {
     return [];
   }
@@ -69,6 +75,15 @@ export function slugify(text: string): string {
 
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
+/** Keeps only complete question + answer pairs. */
+function cleanFaqs(v: unknown): BlogFaq[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .map((f) => ({ question: clean(f?.question, 300), answer: clean(f?.answer, 2000) }))
+    .filter((f) => f.question && f.answer)
+    .slice(0, 20);
+}
+
 function sanitizeInput(input: BlogPostInput) {
   const status: PostStatus = input.status === 'published' ? 'published' : 'draft';
   const cover = clean(input.coverImage, 300);
@@ -84,6 +99,7 @@ function sanitizeInput(input: BlogPostInput) {
     seoTitle: clean(input.seoTitle, 200),
     seoDescription: clean(input.seoDescription, 320),
     focusKeyword: clean(input.focusKeyword, 100).replace(/\s+/g, ' '),
+    faqs: cleanFaqs(input.faqs),
   };
 }
 

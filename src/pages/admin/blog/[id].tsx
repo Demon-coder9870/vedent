@@ -28,11 +28,12 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
   if (!post) return { notFound: true };
   const { id: pid, title, slug, excerpt, content, coverImage, category, author, status, seoTitle, seoDescription } = post;
   const focusKeyword = post.focusKeyword || '';
+  const faqs = post.faqs || [];
   return {
     props: {
       email,
       postCount: listPosts().length,
-      post: { id: pid, title, slug, excerpt, content, coverImage, category, author, status, seoTitle, seoDescription, focusKeyword },
+      post: { id: pid, title, slug, excerpt, content, coverImage, category, author, status, seoTitle, seoDescription, focusKeyword, faqs },
     },
   };
 };

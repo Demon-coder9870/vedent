@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import styles from '@/styles/Admin.module.css';
-import { markdownToHtml } from '@/lib/blog/markdown';
+import { markdownToHtml, readingTimeMinutes } from '@/lib/blog/markdown';
 
 export interface EditablePost {
   id?: string;
@@ -17,6 +17,7 @@ export interface EditablePost {
   seoTitle: string;
   seoDescription: string;
   focusKeyword: string;
+  faqs: { question: string; answer: string }[];
 }
 
 export const EMPTY_POST: EditablePost = {
@@ -31,10 +32,13 @@ export const EMPTY_POST: EditablePost = {
   seoTitle: '',
   seoDescription: '',
   focusKeyword: '',
+  faqs: [],
 };
 
 const CATEGORIES = ['Poultry', 'Swine', 'Livestock', 'Aqua', 'Pets', 'General'];
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
+
+type Tool = { icon: string; label: string; text?: string; run: () => void } | 'gap';
 
 function slugify(text: string) {
   return text
@@ -54,6 +58,8 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const bodyRef = useRef<HTMLTextAreaElement | null>(null);
+  const bodyImageRef = useRef<HTMLInputElement | null>(null);
 
   const previewHtml = useMemo(() => markdownToHtml(post.content), [post.content]);
 
@@ -74,19 +80,23 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
   const set = <K extends keyof EditablePost>(key: K, value: EditablePost[K]) =>
     setPost((p) => ({ ...p, [key]: value }));
 
+  const setFaq = (index: number, key: 'question' | 'answer', value: string) =>
+    setPost((p) => ({ ...p, faqs: p.faqs.map((f, i) => (i === index ? { ...f, [key]: value } : f)) }));
+
   const onTitle = (value: string) => {
     setPost((p) => ({ ...p, title: value, slug: slugTouched ? p.slug : slugify(value) }));
   };
 
-  const uploadCover = async (file: File) => {
+  /** Uploads an image and returns its URL, or null if it failed. */
+  const uploadImage = async (file: File): Promise<string | null> => {
     setError('');
     if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
       setError('Please choose a PNG, JPG or WEBP image.');
-      return;
+      return null;
     }
     if (file.size > 5 * 1024 * 1024) {
       setError('Image must be under 5 MB.');
-      return;
+      return null;
     }
     setUploading(true);
     try {
@@ -103,18 +113,146 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
       });
       if (res.status === 401) {
         router.replace('/admin');
-        return;
+        return null;
       }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Upload failed');
-      set('coverImage', data.url);
+      return data.url as string;
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Upload failed');
+      return null;
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = '';
+      if (bodyImageRef.current) bodyImageRef.current.value = '';
     }
   };
+
+  const uploadCover = async (file: File) => {
+    const url = await uploadImage(file);
+    if (url) set('coverImage', url);
+  };
+
+  // ---------- Content toolbar ----------
+
+  /** Replaces text in the content box (keeps Ctrl+Z working), then selects `from`–`to`. */
+  const replaceText = (start: number, end: number, text: string, from: number, to = from) => {
+    const el = bodyRef.current;
+    if (!el) return;
+    el.focus();
+    el.setSelectionRange(start, end);
+    if (!document.execCommand('insertText', false, text)) {
+      set('content', el.value.slice(0, start) + text + el.value.slice(end));
+    }
+    window.requestAnimationFrame(() => el.setSelectionRange(from, to));
+  };
+
+  /** Puts marks around the selected words, e.g. **bold**. */
+  const wrap = (mark: string, sample: string) => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const { selectionStart: s, selectionEnd: e, value } = el;
+    const picked = value.slice(s, e).trim() || sample;
+    const lead = /^\s*/.exec(value.slice(s, e))![0];
+    const trail = value.slice(s, e).trim() ? /\s*$/.exec(value.slice(s, e))![0] : '';
+    const from = s + lead.length + mark.length;
+    replaceText(s, e, `${lead}${mark}${picked}${mark}${trail}`, from, from + picked.length);
+  };
+
+  /** Turns the selected lines into headings, lists or quotes (click again to undo). */
+  const prefixLines = (kind: 'h2' | 'h3' | 'ul' | 'ol' | 'quote') => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const { selectionStart: s, selectionEnd: e, value } = el;
+    const start = value.lastIndexOf('\n', s - 1) + 1;
+    const nextBreak = value.indexOf('\n', e);
+    const end = nextBreak === -1 ? value.length : nextBreak;
+    const lines = value.slice(start, end).split('\n');
+    const prefix = (i: number) => ({ h2: '## ', h3: '### ', ul: '- ', ol: `${i + 1}. `, quote: '> ' })[kind];
+    const own = { h2: /^## /, h3: /^### /, ul: /^[-*] /, ol: /^\d+[.)] /, quote: /^> / }[kind];
+    const remove = lines.every((l) => own.test(l));
+    const text = lines
+      .map((l, i) => {
+        if (remove) return l.replace(own, '');
+        return prefix(i) + l.replace(/^(#{1,3} |[-*] |\d+[.)] |> )/, '');
+      })
+      .join('\n');
+    replaceText(start, end, text, start + text.length);
+  };
+
+  /** Inserts a block (image, table, divider) on its own lines. */
+  const insertBlock = (block: string) => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const { selectionEnd: e, value } = el;
+    const before = value.slice(0, e);
+    const lead = !before || before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n';
+    const text = `${lead}${block}\n\n`;
+    replaceText(e, e, text, e + text.length);
+  };
+
+  const addLink = () => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const { selectionStart: s, selectionEnd: e, value } = el;
+    const url = window.prompt('Paste the link (for example https://example.com or /contact)', 'https://')?.trim();
+    if (!url || url === 'https://') return;
+    const label = value.slice(s, e).trim() || 'link text';
+    replaceText(s, e, `[${label}](${url.replace(/ /g, '%20')})`, s + 1, s + 1 + label.length);
+  };
+
+  const addBodyImage = async (file: File) => {
+    const url = await uploadImage(file);
+    if (!url) return;
+    const alt = (window.prompt('Describe the image in a few words (helps Google)', '') || 'Blog image').replace(/[[\]]/g, '');
+    insertBlock(`![${alt}](${url})`);
+  };
+
+  /** Enter continues a list; Enter on an empty item ends it. Ctrl+B / I / U / K shortcuts. */
+  const onBodyKey = (ev: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const el = ev.currentTarget;
+    if (ev.ctrlKey || ev.metaKey) {
+      const key = ev.key.toLowerCase();
+      const action = { b: () => wrap('**', 'bold text'), i: () => wrap('*', 'italic text'), u: () => wrap('++', 'underlined text'), k: addLink }[key];
+      if (action) {
+        ev.preventDefault();
+        action();
+      }
+      return;
+    }
+    if (ev.key !== 'Enter' || ev.shiftKey || el.selectionStart !== el.selectionEnd) return;
+    const pos = el.selectionStart;
+    const start = el.value.lastIndexOf('\n', pos - 1) + 1;
+    const m = /^([-*]|(\d+)[.)]) (.*)$/.exec(el.value.slice(start, pos));
+    if (!m) return;
+    ev.preventDefault();
+    if (!m[3].trim()) {
+      replaceText(start, pos, '', start);
+      return;
+    }
+    const next = `\n${m[2] ? `${Number(m[2]) + 1}.` : m[1]} `;
+    replaceText(pos, pos, next, pos + next.length);
+  };
+
+  const tools: Tool[] = [
+    { icon: 'bi-type-h2', text: 'H2', label: 'Heading', run: () => prefixLines('h2') },
+    { icon: 'bi-type-h3', text: 'H3', label: 'Sub-heading', run: () => prefixLines('h3') },
+    'gap',
+    { icon: 'bi-type-bold', label: 'Bold (Ctrl+B)', run: () => wrap('**', 'bold text') },
+    { icon: 'bi-type-italic', label: 'Italic (Ctrl+I)', run: () => wrap('*', 'italic text') },
+    { icon: 'bi-type-underline', label: 'Underline (Ctrl+U)', run: () => wrap('++', 'underlined text') },
+    { icon: 'bi-type-strikethrough', label: 'Strikethrough', run: () => wrap('~~', 'crossed text') },
+    { icon: 'bi-highlighter', label: 'Highlight', run: () => wrap('==', 'highlighted text') },
+    'gap',
+    { icon: 'bi-list-ul', label: 'Bullet points', run: () => prefixLines('ul') },
+    { icon: 'bi-list-ol', label: 'Numbered list', run: () => prefixLines('ol') },
+    { icon: 'bi-quote', label: 'Quote / tip box', run: () => prefixLines('quote') },
+    'gap',
+    { icon: 'bi-link-45deg', label: 'Add link (Ctrl+K)', run: addLink },
+    { icon: 'bi-image', label: 'Add image', run: () => bodyImageRef.current?.click() },
+    { icon: 'bi-table', label: 'Add table', run: () => insertBlock('| Column 1 | Column 2 |\n| --- | --- |\n| Text | Text |\n| Text | Text |') },
+    { icon: 'bi-hr', label: 'Divider line', run: () => insertBlock('---') },
+  ];
 
   const save = async (status: 'draft' | 'published') => {
     setError('');
@@ -223,10 +361,41 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
                 <i className="bi bi-eye" /> Preview
               </button>
             </div>
+            {tab === 'write' && (
+              <div className={styles.toolbar} role="toolbar" aria-label="Text formatting">
+                {tools.map((t, i) =>
+                  t === 'gap' ? (
+                    <span key={i} className={styles.toolGap} aria-hidden="true" />
+                  ) : (
+                    <button
+                      key={t.label}
+                      type="button"
+                      className={styles.tool}
+                      title={t.label}
+                      aria-label={t.label}
+                      disabled={uploading}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={t.run}
+                    >
+                      {t.text ? <strong>{t.text}</strong> : <i className={`bi ${t.icon}`} aria-hidden="true" />}
+                    </button>
+                  )
+                )}
+                <input
+                  ref={bodyImageRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  style={{ display: 'none' }}
+                  onChange={(e) => e.target.files?.[0] && addBodyImage(e.target.files[0])}
+                />
+              </div>
+            )}
             {tab === 'write' ? (
               <textarea
+                ref={bodyRef}
                 aria-label="Content"
                 className={cx(styles.textarea, styles.contentArea)}
+                onKeyDown={onBodyKey}
                 value={post.content}
                 onChange={(e) => set('content', e.target.value)}
                 placeholder={'## Heading\n\nWrite your paragraph here. Use **bold** for important words.\n\n- Bullet point\n- Another point\n\n[Link to VEDTOX](/products/poultry/vedtox)'}
@@ -237,8 +406,38 @@ export default function PostEditor({ initial }: { initial: EditablePost }) {
           </div>
 
           <div className={styles.helpBox}>
-            <strong>Formatting:</strong> <code>## Heading</code> <code>### Sub-heading</code> <code>**bold**</code> <code>*italic*</code> <code>- bullet</code>{' '}
-            <code>1. numbered</code> <code>&gt; quote</code> <code>[text](https://link)</code> <code>![alt](image-url)</code> — leave an empty line between paragraphs.
+            <strong>Tip:</strong> select your text, then click a button above to format it. Leave an empty line between paragraphs. Click <strong>Preview</strong> to see how it will look.
+            <br />
+            {post.content.split(/\s+/).filter(Boolean).length} words · {readingTimeMinutes(post.content)} min read
+          </div>
+
+          <div style={{ marginTop: 28, paddingTop: 22, borderTop: '1px solid #e2e8f0' }}>
+            <h2 className={styles.sectionTitle}>
+              <i className="bi bi-question-circle" /> FAQs <span className={styles.hint}>(FAQ schema)</span>
+            </h2>
+            <p className={styles.hint} style={{ margin: '0 0 14px' }}>
+              These show at the bottom of the blog post and are added as FAQ schema for Google. Fill both the question and the answer, otherwise it is not saved.
+            </p>
+            {post.faqs.map((faq, i) => (
+              <div key={i} style={{ border: '1px solid #e2e8f0', borderRadius: 10, padding: 14, marginBottom: 12 }}>
+                <div className={styles.field}>
+                  <label className={styles.label} htmlFor={`faq-q-${i}`}>Question {i + 1}</label>
+                  <input id={`faq-q-${i}`} className={styles.input} value={faq.question} onChange={(e) => setFaq(i, 'question', e.target.value)} maxLength={300} placeholder="e.g. What causes poor gut health in poultry?" />
+                </div>
+                <div className={styles.field} style={{ marginBottom: 10 }}>
+                  <label className={styles.label} htmlFor={`faq-a-${i}`}>Answer</label>
+                  <textarea id={`faq-a-${i}`} className={styles.textarea} value={faq.answer} onChange={(e) => setFaq(i, 'answer', e.target.value)} maxLength={2000} rows={3} />
+                </div>
+                <button type="button" className={cx(styles.btn, styles.btnDanger, styles.btnSmall)} onClick={() => set('faqs', post.faqs.filter((_, x) => x !== i))}>
+                  <i className="bi bi-trash3" /> Remove
+                </button>
+              </div>
+            ))}
+            {post.faqs.length < 20 && (
+              <button type="button" className={cx(styles.btn, styles.btnLight)} onClick={() => set('faqs', [...post.faqs, { question: '', answer: '' }])}>
+                <i className="bi bi-plus-lg" /> Add FAQ
+              </button>
+            )}
           </div>
         </div>
 

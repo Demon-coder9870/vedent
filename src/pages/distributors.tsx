@@ -19,7 +19,9 @@ const DESCRIPTION =
 
 const PHONE_DISPLAY = '+91 999 77 148 00';
 const PHONE_LINK = '+919997714800';
-const WHATSAPP_LINK = 'https://wa.me/919997714800?text=' + encodeURIComponent('Hello VEDVET, I would like to discuss a distribution partnership.');
+const PHONE_2_DISPLAY = '+91 82668 49100';
+const PHONE_2_LINK = '+918266849100';
+const WHATSAPP_LINK = 'https://wa.me/918266849100?text=' + encodeURIComponent('Hello VEDVET, I would like to discuss a distribution partnership.');
 
 // Key numbers: `num` counts up when the panel scrolls into view; `suffix` and `unit` stay fixed.
 // Thin line icons for the key-number cards (stroke only, no fill).
@@ -50,53 +52,65 @@ const CalendarLine = () => (
     <path d="M8 13.5h2M14 13.5h2M8 17h2" />
   </LineIcon>
 );
-const PawLine = () => (
+const PeopleLine = () => (
   <LineIcon>
-    <ellipse cx="6.5" cy="10.5" rx="1.7" ry="2.2" />
-    <ellipse cx="17.5" cy="10.5" rx="1.7" ry="2.2" />
-    <ellipse cx="10" cy="6" rx="1.7" ry="2.2" />
-    <ellipse cx="14" cy="6" rx="1.7" ry="2.2" />
-    <path d="M12 12.5c-2.8 0-5.5 3.2-5.5 5.4 0 1.6 1.3 2.5 2.7 2.5 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.4 0 2.7-.9 2.7-2.5 0-2.2-2.7-5.4-5.5-5.4z" />
+    <circle cx="12" cy="8" r="3" />
+    <path d="M6.5 19c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2z" />
+    <circle cx="5" cy="10.5" r="2" />
+    <circle cx="19" cy="10.5" r="2" />
+    <path d="M1.5 17.5c0-2 1.6-3.4 3.8-3.4M22.5 17.5c0-2-1.6-3.4-3.8-3.4" />
   </LineIcon>
 );
 
 const stats = [
-  { icon: <SproutLine />, num: 52, suffix: '+', unit: '', label: 'Herbal and natural products' },
-  { icon: <GlobeLine />, num: 18, suffix: '+', unit: '', label: 'Countries served' },
-  { icon: <CalendarLine />, num: 12, suffix: '+', unit: 'years', label: 'Of industry experience' },
-  { icon: <PawLine />, num: 5, suffix: '', unit: 'sectors', label: 'Poultry, swine, livestock, aqua and pets' },
+  { icon: <SproutLine />, num: 52, suffix: '+', unit: '', label: 'Products' },
+  { icon: <GlobeLine />, num: 18, suffix: '+', unit: '', label: 'Countries' },
+  { icon: <CalendarLine />, num: 12, suffix: '+', unit: 'years', label: 'Experience' },
+  { icon: <PeopleLine />, num: 5, suffix: '', unit: 'Sectors', label: 'Supported' },
 ];
 
-/** Counts from 0 to `to` once `run` is true. Server HTML holds the final number (SEO / no-JS). */
+/**
+ * Rolls from 0 up to `to` like an odometer once `run` is true. The digits slide continuously (CSS transform),
+ * so it stays smooth even for small numbers. Server HTML holds the final number (SEO / no-JS).
+ */
 function CountUp({ to, run }: { to: number; run: boolean }) {
-  const [value, setValue] = useState(to);
-  const started = useRef(false);
+  const [phase, setPhase] = useState<'static' | 'ready' | 'rolling'>('static');
 
   useEffect(() => {
-    if (!run || started.current) return;
-    started.current = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const duration = 2400;
-    let frame = 0;
-    let start = 0;
-    const tick = (now: number) => {
-      if (!start) start = now;
-      const t = Math.min((now - start) / duration, 1);
-      setValue(Math.round(to * (1 - Math.pow(1 - t, 3)))); // ease-out cubic
-      if (t < 1) frame = requestAnimationFrame(tick);
+    if (!run || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setPhase('ready');
+    // Wait two frames so the browser paints the starting position before the roll begins.
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setPhase('rolling'));
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
     };
-    setValue(0);
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [run, to]);
+  }, [run]);
 
-  return <>{value}</>;
+  if (phase === 'static') return <>{to}</>;
+
+  return (
+    <span className={styles.roll}>
+      <span className={styles.srOnly}>{to}</span>
+      <span
+        className={styles.rollTrack}
+        aria-hidden="true"
+        style={{ transform: `translate3d(0, ${phase === 'rolling' ? (-to / (to + 1)) * 100 : 0}%, 0)` }}
+      >
+        {Array.from({ length: to + 1 }, (_, n) => (
+          <span key={n}>{n}</span>
+        ))}
+      </span>
+    </span>
+  );
 }
 
-/** Key-number cards; the numbers count up when scrolled into view. */
+/** Pill-shaped bar of key numbers; the numbers count up when scrolled into view. */
 function StatsPanel() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLUListElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -120,25 +134,21 @@ function StatsPanel() {
   }, []);
 
   return (
-    <div ref={ref} className={styles.statsPanel}>
-      {stats.map((s, i) => (
-        <div key={s.label} className={styles.statCell} style={{ ['--i' as string]: i } as React.CSSProperties}>
-          <div className={styles.statInner}>
-            <div className={styles.statHead}>
-              <span className={styles.statIcon}>{s.icon}</span>
-              <span className={styles.statIndex} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            </div>
+    <ul ref={ref} className={styles.statsBar}>
+      {stats.map((s) => (
+        <li key={s.label} className={styles.statItem}>
+          <span className={styles.statIcon}>{s.icon}</span>
+          <div>
             <div className={styles.statValue}>
               <CountUp to={s.num} run={visible} />
               {s.suffix}
-              {s.unit && <span className={styles.statUnit}>{s.unit}</span>}
+              {s.unit && ` ${s.unit}`}
             </div>
-            <span className={styles.statLine} aria-hidden="true" />
             <div className={styles.statLabel}>{s.label}</div>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
@@ -193,6 +203,80 @@ const partnersReceive = [
   { icon: 'bi-person-fill', text: 'A dedicated point of contact at VEDVET' },
 ];
 
+/** Bento grid: partner profile card, blue header and six benefit cards, animated in when scrolled into view. */
+function PartnerBento() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [armed, setArmed] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    // Content stays visible without JS support or when the visitor has turned animations off.
+    if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setArmed(true);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const delay = (i: number) => ({ ['--i' as string]: i } as React.CSSProperties);
+
+  return (
+    <section className={styles.bentoSection}>
+      <div className="container-wide">
+        <div ref={ref} className={`${styles.bento} ${armed ? styles.bentoArmed : ''} ${visible ? styles.bentoVisible : ''}`}>
+          <div className={styles.bentoProfile}>
+            <div className={styles.bentoCard}>
+              <span className={styles.bentoLabel}>Partner Profile</span>
+              <h2 className={styles.bentoTitle}>Who we are looking for</h2>
+              <p className={styles.bentoIntro}>
+                We are seeking committed partners who share our vision for natural animal health and dependable customer support.
+              </p>
+              <ul className={styles.bentoList}>
+                {lookingFor.map((item, i) => (
+                  <li key={item}>
+                    <span className={styles.bentoCheck} style={delay(i)} aria-hidden="true">
+                      <i className="bi bi-check-lg" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className={styles.bentoSide}>
+            <div className={styles.bentoHeader}>
+              <h2>What our partners receive</h2>
+              <p>Grow together with VEDVET through competitive benefits and dedicated support.</p>
+            </div>
+            <ul className={styles.bentoBenefits}>
+              {partnersReceive.map((item, i) => (
+                <li key={item.text} className={styles.bentoItem} style={delay(i)}>
+                  <div className={styles.bentoBenefit}>
+                    <span className={styles.bentoIcon}>
+                      <i className={`bi ${item.icon}`} />
+                    </span>
+                    {item.text}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const steps = [
   { num: '1', title: 'Connect', desc: 'Submit your application. Our export team reviews your profile and schedules a call to understand your market and objectives.' },
   { num: '2', title: 'Finalise', desc: 'Together we agree the product portfolio, pricing, territory and registration plan, and share samples and technical documentation.' },
@@ -241,7 +325,6 @@ const BUSINESS_TYPES = [
   'Other',
 ];
 const YEARS = ['Less than 2 years', '2 to 5 years', '5 to 10 years', 'More than 10 years'];
-const REGISTRATION = ['Yes, we manage registrations in-house', 'No, we would require support', 'Not required in our market'];
 const SECTORS = ['Poultry', 'Swine', 'Livestock', 'Aquaculture', 'Pets'];
 
 /** Dropdown that looks like the form's other selects but lets several sectors be ticked. */
@@ -330,6 +413,20 @@ const EMPTY: FormState = {
   hp: '',
 };
 
+/** Returns a message for every required field that is missing or invalid. */
+function validateForm(f: FormState) {
+  const errors: Partial<Record<keyof FormState, string>> = {};
+  if (!f.name.trim()) errors.name = 'Full name is required';
+  if (!f.company.trim()) errors.company = 'Company name is required';
+  if (!f.country.trim()) errors.country = 'Country is required';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) errors.email = 'Enter a valid email address';
+  if (!f.phone.trim()) errors.phone = 'Phone number is required';
+  if (!f.businessType) errors.businessType = 'Type of business is required';
+  if (f.sectors.length === 0) errors.sectors = 'Please select at least one sector';
+  if (!f.consent) errors.consent = 'Please accept the consent to continue';
+  return errors;
+}
+
 function pageSchema() {
   const url = getCanonicalUrl(PAGE_PATH);
   return {
@@ -372,13 +469,30 @@ export default function DistributorsPage() {
   const toggleSector = (s: string) =>
     setForm((f) => ({ ...f, sectors: f.sectors.includes(s) ? f.sectors.filter((x) => x !== s) : [...f.sectors, s] }));
 
+  // Messages under the fields appear after the first submit attempt and clear as each field is filled.
+  const [showErrors, setShowErrors] = useState(false);
+  const errors: Partial<Record<keyof FormState, string>> = showErrors ? validateForm(form) : {};
+  const fieldClass = (key: keyof FormState, extra = '') => `${styles.field} ${extra} ${errors[key] ? styles.invalid : ''}`;
+  const fieldError = (key: keyof FormState) =>
+    errors[key] ? (
+      <p className={styles.fieldError} role="alert">
+        {errors[key]}
+      </p>
+    ) : null;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.sectors.length === 0) {
-      setStatus('error');
-      setErrorMsg('Please select at least one sector your business serves.');
+    if (Object.keys(validateForm(form)).length > 0) {
+      setShowErrors(true);
+      setStatus('idle');
+      const formEl = e.currentTarget as HTMLFormElement;
+      // Jump to the first field that needs attention.
+      requestAnimationFrame(() => {
+        formEl.querySelector<HTMLElement>('[data-invalid] input, [data-invalid] select, [data-invalid] button')?.focus();
+      });
       return;
     }
+    setShowErrors(false);
     setStatus('submitting');
     setErrorMsg('');
     try {
@@ -423,34 +537,33 @@ export default function DistributorsPage() {
 
       <main>
         {/* Intro + key numbers */}
-        <section className={styles.section}>
+        <section className={styles.introSection}>
           <div className="container-wide">
-            <div className={styles.introGrid}>
-              <div data-aos="fade-right">
-                <span className="section-label">Partner With Us</span>
-                <h2 className="section-title">Grow your business with herbal and natural feed additives</h2>
-                <p className={styles.introText}>
-                  VEDVET is expanding its global distribution network and invites established importers and distributors to
-                  bring our herbal feed additives for poultry, swine, livestock, aquaculture and pets to their markets. We
-                  manufacture to certified standards, you build the market, and our team supports you at every stage of the
-                  partnership.
-                </p>
-                <div className={styles.introActions}>
-                  <a href="#apply" className="btn-primary">
-                    Apply for Partnership <i className="bi bi-arrow-right" />
-                  </a>
-                  <Link href="/products" className={styles.btnOutline}>
-                    Explore Our Portfolio <i className="bi bi-box-seam" />
-                  </Link>
-                </div>
+            <div className={styles.intro} data-aos="fade-up">
+              <span className="section-label">Partner With Us</span>
+              <h2 className={styles.introTitle}>
+                Grow your business with <br />
+                herbal and natural feed additives
+              </h2>
+              <p className={styles.introText}>
+                VEDVET is expanding its global distribution network and invites established importers and distributors to
+                bring our herbal feed additives for poultry, swine, livestock, aquaculture and pets to their markets.
+              </p>
+              <div className={styles.introActions}>
+                <a href="#apply" className="btn-primary">
+                  Apply for Partnership <i className="bi bi-arrow-right" />
+                </a>
+                <Link href="/products" className={styles.btnOutline}>
+                  Explore Our Portfolio <i className="bi bi-box-seam" />
+                </Link>
               </div>
-              <StatsPanel />
             </div>
+            <StatsPanel />
           </div>
         </section>
 
         {/* Why partner */}
-        <section className={`${styles.sectionAlt} bg-pattern-dots`}>
+        <section className={`${styles.sectionAlt} bg-pattern-dots`} style={{ paddingTop: 70 }}>
           <div className="container-wide">
             <div className={styles.center} data-aos="fade-up">
               <span className="section-label">Why VEDVET</span>
@@ -483,42 +596,10 @@ export default function DistributorsPage() {
         </section>
 
         {/* Who we look for / what partners receive */}
-        <section className={styles.section}>
-          <div className="container-wide">
-            <div className={styles.fit} data-aos="fade-up">
-              <div className={styles.fitLeft}>
-                <span className="section-label">Partner Profile</span>
-                <h2 className={styles.fitTitle}>Who we are looking for</h2>
-                <ul className={styles.list}>
-                  {lookingFor.map((item) => (
-                    <li key={item}>
-                      <i className="bi bi-check-circle-fill" /> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className={styles.fitArrow} aria-hidden="true">
-                <i className="bi bi-arrow-right" />
-              </div>
-              <div className={styles.fitRight}>
-                <h2 className={styles.fitTitle}>What our partners receive</h2>
-                <ul className={styles.receiveList}>
-                  {partnersReceive.map((item) => (
-                    <li key={item.text}>
-                      <span className={styles.receiveIcon}>
-                        <i className={`bi ${item.icon}`} />
-                      </span>
-                      {item.text}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PartnerBento />
 
         {/* How the partnership works */}
-        <section className="bg-pattern-dots" style={{ backgroundColor: '#f8fafc', padding: '100px 0' }}>
+        <section className={`bg-pattern-dots ${styles.processSection}`}>
           <div className="container-wide">
             <div className={styles.center} data-aos="fade-up">
               <span className="section-label">Our Process</span>
@@ -533,7 +614,7 @@ export default function DistributorsPage() {
                 <feComposite in="outer" in2="inner" operator="out" />
               </filter>
             </svg>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px' }}>
+            <div className={styles.processGrid}>
               {steps.map((step, index) => (
                 <div key={step.num} className="process-card" data-aos="fade-up" data-aos-delay={index * 100}>
                   <div className="process-card-num process-card-num--clean">{step.num}</div>
@@ -583,69 +664,88 @@ export default function DistributorsPage() {
         </section>
 
         {/* Application form */}
-        <section id="apply" className={styles.sectionAlt} style={{ scrollMarginTop: '90px' }}>
+        <section id="apply" className={styles.applySection} style={{ scrollMarginTop: '90px' }}>
           <div className="container-wide">
             <div className={styles.applyGrid}>
               <div className={styles.applyIntro} data-aos="fade-right">
-                <span className="section-label">Partnership Enquiry</span>
-                <h2 className="section-title">Apply to become a distributor</h2>
-                <p className="section-subtitle" style={{ margin: 0 }}>
+                <span className={styles.applyLabel}>Partnership Enquiry</span>
+                <h2 className={styles.applyTitle}>Apply to become a distributor</h2>
+                <p className={styles.applyText}>
                   Share a few details about your company and the markets you serve. Our export team will review your
                   application and respond with the next steps.
                 </p>
                 <div className={styles.contactCard}>
-                  <h3>Prefer to speak with us first?</h3>
-                  <p style={{ margin: '0 0 18px', color: '#555', fontSize: '0.92rem', lineHeight: 1.6 }}>
-                    Our export team is available Monday to Friday, 10:00 AM to 5:00 PM (IST).
-                  </p>
-                  <div className={styles.contactRow}>
-                    <i className="bi bi-envelope-fill" />
-                    <a href="mailto:info@vedvet.com">info@vedvet.com</a>
+                  <div className={styles.contactAbout}>
+                    <h3>Prefer to speak with us first?</h3>
+                    <p>Our export team is available Monday to Friday, 10:00 AM to 5:00 PM (IST).</p>
                   </div>
-                  <div className={styles.contactRow}>
-                    <i className="bi bi-telephone-fill" />
-                    <a href={`tel:${PHONE_LINK}`}>{PHONE_DISPLAY}</a>
+                  <div className={styles.contactList}>
+                    <div className={styles.contactRow}>
+                      <i className="bi bi-envelope-fill" />
+                      <a href="mailto:info@vedvet.com">info@vedvet.com</a>
+                    </div>
+                    <div className={styles.contactRow}>
+                      <i className="bi bi-telephone-fill" />
+                      <a href={`tel:${PHONE_LINK}`}>{PHONE_DISPLAY}</a>
+                    </div>
+                    <div className={styles.contactRow}>
+                      <i className="bi bi-telephone-fill" />
+                      <a href={`tel:${PHONE_2_LINK}`}>{PHONE_2_DISPLAY}</a>
+                    </div>
                   </div>
+                </div>
+                <div className={styles.applyActions}>
                   <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className={styles.whatsappBtn}>
-                    <i className="bi bi-whatsapp" /> Chat on WhatsApp
+                    <i className="bi bi-whatsapp" /> Chat on WhatsApp <i className="bi bi-arrow-right" />
                   </a>
+                  <Link href="/products" className={styles.portfolioLink}>
+                    <span>Explore Our Portfolio</span> <i className="bi bi-box-arrow-up-right" />
+                  </Link>
                 </div>
               </div>
 
-              <form className={styles.form} onSubmit={handleSubmit} data-aos="fade-left">
+              <form className={styles.form} onSubmit={handleSubmit} noValidate data-aos="fade-left">
+                <h3 className={styles.formTitle}>Partnership Application Form</h3>
+                <p className={styles.formSubtitle}>Fill in the details below to apply for a distributorship partnership.</p>
                 <div className={styles.formGrid}>
-                  <div className={styles.field}>
-                    <label htmlFor="d-name">Full name *</label>
+                  <div className={fieldClass('name')} data-invalid={errors.name ? true : undefined}>
+                    <label htmlFor="d-name">Full name</label>
                     <input id="d-name" type="text" required maxLength={100} placeholder="e.g. John Smith" value={form.name} onChange={(e) => set('name', e.target.value)} />
+                    {fieldError('name')}
                   </div>
-                  <div className={styles.field}>
-                    <label htmlFor="d-company">Company name *</label>
+                  <div className={fieldClass('company')} data-invalid={errors.company ? true : undefined}>
+                    <label htmlFor="d-company">Company name</label>
                     <input id="d-company" type="text" required maxLength={150} placeholder="Registered company name" value={form.company} onChange={(e) => set('company', e.target.value)} />
+                    {fieldError('company')}
                   </div>
-                  <div className={styles.field}>
-                    <label htmlFor="d-country">Country *</label>
+                  <div className={fieldClass('country')} data-invalid={errors.country ? true : undefined}>
+                    <label htmlFor="d-country">Country</label>
                     <input id="d-country" type="text" required maxLength={80} placeholder="Country of operation" value={form.country} onChange={(e) => set('country', e.target.value)} />
+                    {fieldError('country')}
                   </div>
                   <div className={styles.field}>
                     <label htmlFor="d-city">City</label>
                     <input id="d-city" type="text" maxLength={80} placeholder="Head office city" value={form.city} onChange={(e) => set('city', e.target.value)} />
                   </div>
-                  <div className={styles.field}>
-                    <label htmlFor="d-email">Business email *</label>
+                  <div className={fieldClass('email')} data-invalid={errors.email ? true : undefined}>
+                    <label htmlFor="d-email">Business email</label>
                     <input id="d-email" type="email" required maxLength={150} placeholder="name@company.com" value={form.email} onChange={(e) => set('email', e.target.value)} />
+                    {fieldError('email')}
                   </div>
-                  <div className={styles.field}>
-                    <label htmlFor="d-phone">Phone / WhatsApp *</label>
+                  <div className={fieldClass('phone')} data-invalid={errors.phone ? true : undefined}>
+                    <label htmlFor="d-phone">Phone / WhatsApp</label>
                     <input id="d-phone" type="tel" required maxLength={40} placeholder="Include country code" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+                    {fieldError('phone')}
                   </div>
-                  <div className={styles.field}>
-                    <label htmlFor="d-type">Type of business *</label>
+                  <div className={fieldClass('businessType')} data-invalid={errors.businessType ? true : undefined}>
+                    <label htmlFor="d-type">Type of business</label>
                     <select id="d-type" required value={form.businessType} data-empty={!form.businessType || undefined} onChange={(e) => set('businessType', e.target.value)}>
                       <option value="">Select business type</option>
                       {BUSINESS_TYPES.map((t) => (
                         <option key={t} value={t}>{t}</option>
                       ))}
                     </select>
+                    {fieldError('businessType')}
                   </div>
                   <div className={styles.field}>
                     <label htmlFor="d-years">Years in business</label>
@@ -656,40 +756,27 @@ export default function DistributorsPage() {
                       ))}
                     </select>
                   </div>
-                  <div className={`${styles.field} ${styles.full}`}>
+                  <div className={fieldClass('sectors', styles.full)} data-invalid={errors.sectors ? true : undefined}>
                     <span id="d-sectors-label" className={styles.fieldLabel}>
-                      Sectors you serve * <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(select all that apply)</span>
+                      Sectors you serve <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(select all that apply)</span>
                     </span>
                     <SectorDropdown selected={form.sectors} onToggle={toggleSector} labelId="d-sectors-label" />
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor="d-reg">Do you manage product registration?</label>
-                    <select id="d-reg" value={form.registration} data-empty={!form.registration || undefined} onChange={(e) => set('registration', e.target.value)}>
-                      <option value="">Select an option</option>
-                      {REGISTRATION.map((t) => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor="d-products">Products of interest</label>
-                    <input id="d-products" type="text" maxLength={300} placeholder="e.g. VEDMETH, VEDTOX, V-CHOLINE" value={form.products} onChange={(e) => set('products', e.target.value)} />
-                  </div>
-                  <div className={`${styles.field} ${styles.full}`}>
-                    <label htmlFor="d-message">About your business and market</label>
-                    <textarea id="d-message" rows={5} maxLength={5000} placeholder="Briefly describe your current product lines, key customers, sales and technical team, warehousing and the markets you cover." value={form.message} onChange={(e) => set('message', e.target.value)} />
+                    {fieldError('sectors')}
                   </div>
                   <div className={styles.hp} aria-hidden="true">
                     <label htmlFor="d-website">Website</label>
                     <input id="d-website" type="text" tabIndex={-1} autoComplete="off" value={form.hp} onChange={(e) => set('hp', e.target.value)} />
                   </div>
-                  <label className={`${styles.consent} ${styles.full}`}>
+                  <div className={`${styles.full} ${errors.consent ? styles.invalid : ''}`} data-invalid={errors.consent ? true : undefined}>
+                  <label className={styles.consent}>
                     <input type="checkbox" required checked={form.consent} onChange={(e) => set('consent', e.target.checked)} />
                     I consent to VEDVET storing and using the information provided to process my application and contact me regarding a distribution partnership.
                   </label>
+                    {fieldError('consent')}
+                  </div>
                   <div className={styles.full}>
                     <button type="submit" className={`btn-primary ${styles.submit}`} disabled={status === 'submitting'} style={{ opacity: status === 'submitting' ? 0.7 : 1 }}>
-                      {status === 'submitting' ? 'Submitting...' : 'Submit Application'} <i className="bi bi-send" />
+                      {status === 'submitting' ? 'Submitting...' : 'Submit Application'} <i className="bi bi-arrow-right" />
                     </button>
                     {status === 'success' && (
                       <div className={styles.success} role="status">
@@ -711,11 +798,18 @@ export default function DistributorsPage() {
         {/* FAQ */}
         <section className={styles.section}>
           <div className="container-wide">
-            <div className={styles.center} data-aos="fade-up">
+            <div className={styles.faqLayout}>
+            <div className={styles.faqIntro} data-aos="fade-right">
               <span className="section-label">FAQ</span>
               <h2 className="section-title">Distributor FAQs</h2>
+              <p className={styles.faqText}>
+                Answers to common questions about partnering with VEDVET. Still need help? Our export team is happy to assist.
+              </p>
+              <Link href="/contact" className="btn-primary">
+                Contact Us <i className="bi bi-arrow-right" />
+              </Link>
             </div>
-            <div className={styles.faqList}>
+            <div className={styles.faqList} data-aos="fade-up">
               {faqs.map((f, i) => (
                 <details key={f.q} className={styles.faq} open={openFaq === i}>
                   <summary
@@ -729,6 +823,7 @@ export default function DistributorsPage() {
                   <p>{f.a}</p>
                 </details>
               ))}
+            </div>
             </div>
           </div>
         </section>
