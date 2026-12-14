@@ -46,17 +46,17 @@ function ensureDirs() {
 }
 
 /** Blog text shows the word "and" wherever "&" was written on its own. */
-const useAnd = (text = '') => text.replace(/(^|\s)&(?=\s)/g, '$1and');
+const spellAnd = (text = '') => text.replace(/(^|\s)&(?=\s)/g, '$1and');
 
 function withAnd<T extends Pick<BlogPost, 'title' | 'excerpt' | 'content' | 'seoTitle' | 'seoDescription' | 'faqs'>>(p: T): T {
   return {
     ...p,
-    title: useAnd(p.title),
-    excerpt: useAnd(p.excerpt),
-    content: useAnd(p.content),
-    seoTitle: useAnd(p.seoTitle),
-    seoDescription: useAnd(p.seoDescription),
-    faqs: (p.faqs || []).map((f) => ({ question: useAnd(f.question), answer: useAnd(f.answer) })),
+    title: spellAnd(p.title),
+    excerpt: spellAnd(p.excerpt),
+    content: spellAnd(p.content),
+    seoTitle: spellAnd(p.seoTitle),
+    seoDescription: spellAnd(p.seoDescription),
+    faqs: (p.faqs || []).map((f) => ({ question: spellAnd(f.question), answer: spellAnd(f.answer) })),
   };
 }
 
