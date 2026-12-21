@@ -884,6 +884,19 @@
 .preview h2,
 .preview h3 {
   line-height: 1.3;
+  margin: 1.8em 0 0.6em;
+}
+/* The global reset removes all margins, so restore the spacing the blog page has. */
+.preview p,
+.preview ul,
+.preview ol {
+  margin: 0 0 1.2em;
+}
+.preview li {
+  margin-bottom: 0.4em;
+}
+.preview > :first-child {
+  margin-top: 0;
 }
 .preview img {
   max-width: 100%;

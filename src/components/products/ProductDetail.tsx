@@ -393,12 +393,15 @@ export default function ProductDetail({ product, relatedProducts, currentCategor
                     {product.benefits && product.benefits.map((b, i) => {
                       const commonIcons = ['bi-shield-check', 'bi-bandaid', 'bi-heart-pulse', 'bi-activity', 'bi-capsule', 'bi-droplet-half'];
                       const iconClass = (b as any).icon || commonIcons[i % commonIcons.length];
+                      // Most benefits have a description that only repeats the title, so show the title alone.
+                      const plain = (s = '') => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+                      const hasText = Boolean(plain(b.text)) && plain(b.text) !== plain(b.title);
                       return (
-                        <div className="pd3-ben-row" key={i}>
+                        <div className={`pd3-ben-row${hasText ? '' : ' pd3-ben-row--single'}`} key={i}>
                           <div className="pd3-ben-icon"><i className={`bi ${iconClass}`}></i></div>
                           <div className="pd3-ben-content">
                             <h3>{b.title}</h3>
-                            <p>{b.text}</p>
+                            {hasText && <p>{b.text}</p>}
                           </div>
                           <span className="pd3-ben-num">{String(i + 1).padStart(2, '0')}</span>
                         </div>

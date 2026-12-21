@@ -78,6 +78,15 @@ const nextConfig = {
       },
     ];
   },
+  // Blog posts are added from the admin panel, so these two files are generated on request.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/sitemap.xml', destination: '/api/seo/sitemap' },
+        { source: '/llms.txt', destination: '/api/seo/llms' },
+      ],
+    };
+  },
   async redirects() {
     const redirectsList = [
       // 0. Canonical host redirect: vedvet.com -> www.vedvet.com

@@ -2,7 +2,7 @@
 // only links/images with http(s) or site-relative URLs are allowed.
 // Supports: # ## ### headings, paragraphs, **bold**, *italic*, [link](url),
 // ![image](url), - / * bullet lists, 1. numbered lists, > quotes, --- rules,
-// ++underline++, ~~strikethrough~~, ==highlight==, | tables |.
+// ++underline++, ~~strikethrough~~, ==highlight==, | tables |, extra empty lines.
 
 function escapeHtml(s: string): string {
   return s
@@ -87,18 +87,29 @@ export function markdownToHtml(md: string): string {
     flushQuote();
   };
 
+  let blanks = 0;
+
   for (const raw of lines) {
     const line = raw.trimEnd();
     let m: RegExpExecArray | null;
+    // One empty line separates blocks; each additional one is kept as visible space.
+    if (!line.trim()) {
+      flushAll();
+      blanks += 1;
+      continue;
+    }
+    if (blanks > 1 && out.length) {
+      flushAll();
+      out.push('<br />'.repeat(blanks - 1));
+    }
+    blanks = 0;
     if (/^\s*\|.*\|$/.test(line)) {
       if (!table.length) flushAll();
       table.push(line.trim());
       continue;
     }
     flushTable();
-    if (!line.trim()) {
-      flushAll();
-    } else if ((m = /^(#{1,3})\s+(.*)$/.exec(line))) {
+    if ((m = /^(#{1,3})\s+(.*)$/.exec(line))) {
       flushAll();
       const level = Math.max(2, m[1].length); // # and ## -> h2, ### -> h3 (page already has the h1)
       out.push(`<h${level}>${inline(m[2])}</h${level}>`);
