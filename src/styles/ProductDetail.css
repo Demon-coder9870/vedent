@@ -494,6 +494,10 @@
 
 .pd3-ben-row:hover { padding-left: 8px; }
 
+/* Title-only rows: keep the single line level with the icon */
+.pd3-ben-row--single { align-items: center; }
+.pd3-ben-row--single .pd3-ben-content h3 { margin-bottom: 0; }
+
 .pd3-ben-icon {
   width: 54px; height: 54px;
   background: var(--white);
