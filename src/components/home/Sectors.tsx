@@ -7,11 +7,11 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 const sectors = [
-  { bg: '/images/poultry.webp', mob: '/images/poultry-mobile.webp', tag: 'Poultry', title: 'Poultry', sub: 'Targeted wellness and nutrition for poultry farming.' },
-  { bg: '/images/swine.webp', mob: '/images/swine-mobile.webp', tag: 'Swine', title: 'Swine', sub: 'Advanced health solutions for swine management and care.' },
-  { bg: '/images/livestock.webp', mob: '/images/livestock-mobile.webp', tag: 'Livestock', title: 'Livestock', sub: 'Comprehensive healthcare products for healthy livestock.' },
-  { bg: '/images/aqua_fish.webp', mob: '/images/aqua_fish-mobile.webp', tag: 'Aqua', title: 'Aqua', sub: 'Premium solutions for aquaculture health and growth.' },
-  { bg: '/images/pets.webp', mob: '/images/pets-mobile.webp', tag: 'Pets', title: 'Pets', sub: 'Complete health management solutions for your loyal companions.' },
+  { bg: '/images/sectors/poultry.webp', mob: '/images/sectors/poultry-mobile.webp', tag: 'Poultry', title: 'Poultry', sub: 'Targeted wellness and nutrition for poultry farming.' },
+  { bg: '/images/sectors/swine.webp', mob: '/images/sectors/swine-mobile.webp', tag: 'Swine', title: 'Swine', sub: 'Advanced health solutions for swine management and care.' },
+  { bg: '/images/sectors/livestock.webp', mob: '/images/sectors/livestock-mobile.webp', tag: 'Livestock', title: 'Livestock', sub: 'Comprehensive healthcare products for healthy livestock.' },
+  { bg: '/images/sectors/aqua.webp', mob: '/images/sectors/aqua-mobile.webp', tag: 'Aqua', title: 'Aqua', sub: 'Premium solutions for aquaculture health and growth.' },
+  { bg: '/images/sectors/pets.webp', mob: '/images/sectors/pets-mobile.webp', tag: 'Pets', title: 'Pets', sub: 'Complete health management solutions for your loyal companions.' },
 ];
 
 export default function Sectors() {
