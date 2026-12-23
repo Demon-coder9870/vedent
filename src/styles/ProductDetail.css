@@ -157,25 +157,6 @@
   .pd3-thumbnail { width: 60px; height: 60px; }
 }
 
-.pd3-meta-tag {
-  position: absolute;
-  bottom: 30px;
-  right: 40px;
-  background: var(--white);
-  padding: 10px 20px;
-  border-radius: var(--radius-full);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--charcoal);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: var(--shadow-md);
-  z-index: 2;
-  font-family: var(--font-text);
-}
-.pd3-meta-tag i { color: var(--lime); font-size: 1rem; }
-
 /* Right Info Panel */
 .pd3-right-panel {
   background: var(--white);
@@ -913,4 +894,3 @@
 .pd3-related-card:hover .pd3-related-btn i {
   transform: translateX(5px);
 }
-

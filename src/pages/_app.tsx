@@ -6,7 +6,6 @@ import { Jost, Playfair_Display } from 'next/font/google';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
 import { DEFAULT_META_KEYWORDS } from '@/lib/meta-tags/constants';
 import '@/styles/globals.css';
-import '@/styles/contact-info.css';
 import '@/styles/process-card.css';
 import '@/styles/certifications.css';
 import '@/styles/accreditations.css';

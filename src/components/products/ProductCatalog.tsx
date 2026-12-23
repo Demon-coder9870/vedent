@@ -108,8 +108,6 @@ export default function ProductCatalog({
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={handlePageChange}
-          totalProducts={totalItems}
-          productsPerPage={itemsPerPage}
         />
       </div>
     </div>

@@ -62,7 +62,7 @@ export default function ProductFilters({
               <Link
                 key={cat}
                 href={href}
-                onClick={(e) => {
+                onClick={() => {
                   if (onSelectCategory) {
                     onSelectCategory(cat);
                   }

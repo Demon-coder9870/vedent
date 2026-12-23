@@ -5,16 +5,12 @@ interface ProductPaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-  totalProducts?: number;
-  productsPerPage?: number;
 }
 
 export default function ProductPagination({
   currentPage,
   totalPages,
   onPageChange,
-  totalProducts,
-  productsPerPage,
 }: ProductPaginationProps) {
   if (totalPages <= 1) return null;
 

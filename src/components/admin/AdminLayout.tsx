@@ -64,6 +64,16 @@ export default function AdminLayout({ title, email, crumbs = [], postCount, chil
             </div>
 
             <div className={styles.sideGroup}>
+              <div className={styles.sideGroupLabel}>Enquiries</div>
+              <Link href="/admin/applications" className={cx(styles.sideLink, path === '/admin/applications' && styles.sideLinkActive)}>
+                <i className="bi bi-briefcase" /> Distributor Applications
+              </Link>
+              <Link href="/admin/messages" className={cx(styles.sideLink, path === '/admin/messages' && styles.sideLinkActive)}>
+                <i className="bi bi-envelope" /> Contact Messages
+              </Link>
+            </div>
+
+            <div className={styles.sideGroup}>
               <div className={styles.sideGroupLabel}>Blog</div>
               <Link href="/admin/blog" className={cx(styles.sideLink, (path === '/admin/blog' || path === '/admin/blog/[id]') && styles.sideLinkActive)}>
                 <i className="bi bi-journal-richtext" /> All Posts

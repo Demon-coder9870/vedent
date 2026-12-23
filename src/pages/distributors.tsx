@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { GetStaticProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -6,7 +6,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import PageHeader from '@/components/layout/PageHeader';
 import SocialMeta from '@/components/common/SocialMeta';
-import CtaSection from '@/components/home/CtaSection';
+import CataloguePopup from '@/components/distributors/CataloguePopup';
 import { getCanonicalUrl, SITE_URL } from '@/data/seoConfig';
 import { getBreadcrumbListSchema } from '@/data/schemaConfig';
 import { seoOverrideProps } from '@/lib/meta-tags/store';
@@ -462,6 +462,9 @@ export default function DistributorsPage() {
   const [form, setForm] = useState<FormState>(EMPTY);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  // Set after a successful application; drives the popup.
+  const [popup, setPopup] = useState<{ catalogue: boolean } | null>(null);
+  const closePopup = useCallback(() => setPopup(null), []);
   // FAQ accordion: the first question starts open, and only one is open at a time.
   const [openFaq, setOpenFaq] = useState<number>(0);
 
@@ -504,6 +507,7 @@ export default function DistributorsPage() {
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setStatus('success');
+        setPopup({ catalogue: Boolean(data.catalogue) });
         setForm(EMPTY);
       } else {
         setStatus('error');
@@ -829,14 +833,9 @@ export default function DistributorsPage() {
             </div>
           </div>
         </section>
-
-        <CtaSection
-          title={'Ready to Bring VEDVET\nto Your Market?'}
-          subtitle="Ingredients by Nature, Formulations by Vedvet. Join our growing distribution network across 18+ countries. Apply today and our export team will be in touch."
-          primaryLabel="Apply Now"
-          primaryHref="#apply"
-        />
       </main>
+
+      {popup && <CataloguePopup hasCatalogue={popup.catalogue} onClose={closePopup} />}
 
       <Footer />
     </>

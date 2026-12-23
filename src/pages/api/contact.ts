@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
+import { addEnquiry } from '@/lib/enquiries/store';
 
 type Data = {
   success: boolean;
@@ -68,12 +69,10 @@ export default async function handler(
     });
   }
 
-  const { name, email, message: userMessage, hp } = req.body;
+  const { name, email, message: userMessage, hp } = req.body || {};
 
-  // Bot honeypot trap: if hidden field is filled, silently return success without sending
-  if (hp) {
-    return res.status(200).json({ success: true, message: 'Email sent successfully' });
-  }
+  // Bot honeypot: a filled hidden field is saved as flagged and not emailed (see below).
+  const suspect = Boolean(hp);
 
   if (
     typeof name !== 'string' ||
@@ -95,6 +94,30 @@ export default async function handler(
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email.trim())) {
     return res.status(400).json({ success: false, message: 'Invalid email address' });
+  }
+
+  // Save for the admin panel first; email is an extra copy and only sent when SMTP is configured.
+  let saved = false;
+  try {
+    addEnquiry({
+      type: 'contact',
+      name: name.trim(),
+      email: email.trim(),
+      fields: [
+        ['Full name', name.trim()],
+        ['Business email', email.trim()],
+        ['Message', userMessage.trim()],
+        ...(suspect ? [['Spam check', 'A hidden field was filled in. This may be a bot, or a browser auto-fill tool.'] as [string, string]] : []),
+      ],
+    });
+    saved = true;
+  } catch (error) {
+    console.error('[contact] saving failed', error);
+  }
+  if (suspect || !process.env.SMTP_HOST) {
+    return saved
+      ? res.status(200).json({ success: true, message: 'Message received' })
+      : res.status(500).json({ success: false, message: 'Failed to send message' });
   }
 
   try {
@@ -166,6 +189,7 @@ export default async function handler(
     return res.status(200).json({ success: true, message: 'Email sent successfully' });
   } catch (error) {
     console.error('Error sending email:', error);
+    if (saved) return res.status(200).json({ success: true, message: 'Message received' });
     return res.status(500).json({ success: false, message: 'Failed to send email' });
   }
 }

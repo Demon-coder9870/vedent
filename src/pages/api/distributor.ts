@@ -1,11 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
+import { addEnquiry, catalogueInfo } from '@/lib/enquiries/store';
 
-// Distributor application form (/distributors). Sends the application by email using the same
-// SMTP settings as the contact form (SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS,
-// SMTP_FROM, SMTP_TO).
+// Distributor application form (/distributors). Saves the application for the admin panel
+// (/admin/applications), and also emails it when SMTP is configured (SMTP_HOST, SMTP_PORT,
+// SMTP_SECURE, SMTP_USER, SMTP_PASS, SMTP_FROM, SMTP_TO).
 
-type Data = { success: boolean; message: string };
+type Data = { success: boolean; message: string; catalogue?: boolean };
 
 const rateLimitMap = new Map<string, number[]>();
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -54,8 +55,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
   }
 
   const body = req.body || {};
-  // Bot honeypot: a hidden field real visitors never fill in.
-  if (body.hp) return res.status(200).json({ success: true, message: 'Application received' });
+  // Bot honeypot: a hidden field people never see. Auto-fill tools can fill it too, so such an
+  // application is still saved (flagged, and not emailed) rather than thrown away.
+  const suspect = Boolean(body.hp);
 
   const f = {
     name: oneLine(str(body.name, 100)),
@@ -122,6 +124,29 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\nAbout their business and market:\n${f.message || '—'}`;
 
+  let saved = false;
+  try {
+    addEnquiry({
+      type: 'distributor',
+      name: f.name,
+      email: f.email,
+      fields: [
+        ...rows,
+        ['About their business and market', f.message || '—'],
+        ...(suspect ? [['Spam check', 'A hidden field was filled in. This may be a bot, or a browser auto-fill tool.'] as [string, string]] : []),
+      ],
+    });
+    saved = true;
+  } catch (error) {
+    console.error('[distributor] saving failed', error);
+  }
+
+  const done = () => res.status(200).json({ success: true, message: 'Application received', catalogue: Boolean(catalogueInfo()) });
+  const failed = () =>
+    res.status(500).json({ success: false, message: 'Could not send your application. Please try again or email info@vedvet.com.' });
+  // Email is an extra copy: a saved application counts as received even if no email goes out.
+  if (suspect || !process.env.SMTP_HOST) return saved ? done() : failed();
+
   try {
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
@@ -140,9 +165,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
       html,
     });
 
-    return res.status(200).json({ success: true, message: 'Application received' });
+    return done();
   } catch (error) {
     console.error('[distributor] email failed', error);
-    return res.status(500).json({ success: false, message: 'Could not send your application. Please try again or email info@vedvet.com.' });
+    return saved ? done() : failed();
   }
 }
