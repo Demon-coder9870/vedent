@@ -1,5 +1,5 @@
 import rawProducts from '@/data/products.json';
-import { getProductAllCategories, getProductPrimaryCategory, formatCategoryLabel } from '@/data/categoryHelpers';
+import { getProductAllCategories, formatCategoryLabel } from '@/data/categoryHelpers';
 import type { Product, ProductSummary, CategorySEOInfo } from '@/types/product';
 
 export type { Product, ProductSummary, CategorySEOInfo };
@@ -74,10 +74,6 @@ export function toProductSummary(p: Product): ProductSummary {
   };
 }
 
-export function getAllProducts(): Product[] {
-  return rawProducts;
-}
-
 export function getAllProductSummaries(): ProductSummary[] {
   return rawProducts.map(toProductSummary);
 }
@@ -101,7 +97,7 @@ export function getProductBySlug(slug: string): Product | undefined {
   return rawProducts.find((p) => p.slug === canonicalSlug || p.slug === cleanSlug);
 }
 
-export function getRelatedProducts(currentSlug: string, category: string, limit = 4): Product[] {
+export function getRelatedProducts(currentSlug: string, limit = 4): Product[] {
   const current = getProductBySlug(currentSlug);
   if (!current) return rawProducts.slice(0, limit);
 

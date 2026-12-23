@@ -103,27 +103,6 @@
   border: 1px solid #e2e8f0;
   overflow: hidden;
 }
-.articleCover {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-.articleInner {
-  padding: 36px 44px 48px;
-}
-.articleMeta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  color: #64748b;
-  font-size: 0.88rem;
-  padding-bottom: 20px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid #e2e8f0;
-}
 .content {
   color: #1e293b;
   font-size: 1.05rem;
@@ -210,9 +189,6 @@
   .grid {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-  .articleInner {
-    padding: 24px 18px 32px;
   }
   .content {
     font-size: 1rem;

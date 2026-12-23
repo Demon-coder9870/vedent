@@ -7,6 +7,7 @@ import styles from '@/styles/Admin.module.css';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { adminPageHeaders, getSessionEmail, isAuthConfigured } from '@/lib/blog/auth';
 import { listPosts } from '@/lib/blog/store';
+import { catalogueInfo, listEnquiries, type Enquiry } from '@/lib/enquiries/store';
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -24,6 +25,19 @@ interface DashData {
   drafts: number;
   lastUpdated: string | null;
   recent: RecentPost[];
+  applications: EnquirySummary;
+  messages: EnquirySummary;
+  sectors: [string, number][];
+  countries: [string, number][];
+  catalogue: { size: number; updatedAt: string } | null;
+  /** True when the saved submissions could not be read. */
+  enquiryError: boolean;
+}
+
+interface EnquirySummary {
+  total: number;
+  week: number;
+  recent: { id: string; name: string; detail: string; createdAt: string }[];
 }
 
 interface Props {
@@ -34,7 +48,7 @@ interface Props {
 }
 
 const fmt = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+  iso ? new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '—';
 
 /* ------------------------------ Login ------------------------------ */
 function LoginForm({ configured }: { configured: boolean }) {
@@ -126,44 +140,107 @@ function LoginForm({ configured }: { configured: boolean }) {
 }
 
 /* ------------------------------ Dashboard ------------------------------ */
+function StatCard({ href, icon, tone, value, label, note }: { href: string; icon: string; tone: string; value: number; label: string; note: string }) {
+  return (
+    <Link href={href} className={cx(styles.card, styles.stat, styles.statLink)}>
+      <div className={cx(styles.statIcon, tone)}><i className={`bi ${icon}`} /></div>
+      <div>
+        <div className={styles.statValue}>{value}</div>
+        <div className={styles.statLabel}>{label}</div>
+        <div className={styles.statNote}>{note}</div>
+      </div>
+    </Link>
+  );
+}
+
+function RecentEnquiries({ title, href, icon, empty, data }: { title: string; href: string; icon: string; empty: string; data: EnquirySummary }) {
+  return (
+    <div className={cx(styles.card, styles.flush)}>
+      <div className={styles.cardHead}>
+        <h2 className={styles.cardTitle}>{title}</h2>
+        <Link href={href} className={styles.cardLink}>View all</Link>
+      </div>
+      {data.recent.length === 0 ? (
+        <div className={styles.empty}>
+          <i className={cx(`bi ${icon}`, styles.emptyIcon)} />
+          <p>{empty}</p>
+        </div>
+      ) : (
+        data.recent.map((e) => (
+          <Link key={e.id} href={href} className={styles.recentItem}>
+            <span className={styles.avatar}>{e.name.slice(0, 1).toUpperCase()}</span>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div className={styles.postTitle}>{e.name}</div>
+              <div className={styles.recentDetail}>{e.detail}</div>
+            </div>
+            <span className={styles.postSlug}>{fmt(e.createdAt)}</span>
+          </Link>
+        ))
+      )}
+    </div>
+  );
+}
+
+function Breakdown({ title, icon, rows }: { title: string; icon: string; rows: [string, number][] }) {
+  const max = Math.max(1, ...rows.map(([, n]) => n));
+  return (
+    <div className={styles.card}>
+      <h2 className={styles.sectionTitle}><i className={`bi ${icon}`} /> {title}</h2>
+      {rows.length === 0 ? (
+        <p className={styles.muted}>Appears after the first application.</p>
+      ) : (
+        rows.map(([label, n]) => (
+          <div key={label} className={styles.barRow}>
+            <div className={styles.barHead}><span>{label}</span><strong>{n}</strong></div>
+            <div className={styles.barTrack}><div className={styles.barFill} style={{ width: `${(n / max) * 100}%` }} /></div>
+          </div>
+        ))
+      )}
+    </div>
+  );
+}
+
 function Dashboard({ email, dash }: { email: string; dash: DashData }) {
   return (
     <AdminLayout title="Dashboard" email={email} crumbs={[{ label: 'Dashboard' }]} postCount={dash.total}>
       <div className={styles.pageHead}>
         <div>
           <h1 className={styles.h1}>Dashboard</h1>
-          <p className={styles.pageSub}>Overview of your website content.</p>
+          <p className={styles.pageSub}>Enquiries and website content at a glance.</p>
         </div>
       </div>
 
+      {dash.enquiryError && (
+        <div className={styles.error} role="alert">
+          <i className="bi bi-exclamation-circle" /> Saved applications and messages could not be read. Please contact your developer before deleting any files.
+        </div>
+      )}
+
       <div className={styles.stats}>
-        <div className={cx(styles.card, styles.stat)}>
-          <div className={cx(styles.statIcon, styles.statBlue)}><i className="bi bi-journal-richtext" /></div>
-          <div>
-            <div className={styles.statValue}>{dash.total}</div>
-            <div className={styles.statLabel}>Total posts</div>
-          </div>
-        </div>
-        <div className={cx(styles.card, styles.stat)}>
-          <div className={cx(styles.statIcon, styles.statGreen)}><i className="bi bi-check2-circle" /></div>
-          <div>
-            <div className={styles.statValue}>{dash.published}</div>
-            <div className={styles.statLabel}>Published</div>
-          </div>
-        </div>
-        <div className={cx(styles.card, styles.stat)}>
-          <div className={cx(styles.statIcon, styles.statAmber)}><i className="bi bi-pencil-square" /></div>
-          <div>
-            <div className={styles.statValue}>{dash.drafts}</div>
-            <div className={styles.statLabel}>Drafts</div>
-          </div>
-        </div>
-        <div className={cx(styles.card, styles.stat)}>
-          <div className={cx(styles.statIcon, styles.statViolet)}><i className="bi bi-clock-history" /></div>
-          <div>
-            <div className={styles.statSmall}>{fmt(dash.lastUpdated)}</div>
-            <div className={styles.statLabel}>Last updated</div>
-          </div>
+        <StatCard href="/admin/applications" icon="bi-briefcase" tone={styles.statBlue} value={dash.applications.total} label="Distributor applications" note={`${dash.applications.week} in the last 7 days`} />
+        <StatCard href="/admin/messages" icon="bi-envelope" tone={styles.statGreen} value={dash.messages.total} label="Contact messages" note={`${dash.messages.week} in the last 7 days`} />
+        <StatCard href="/admin/blog" icon="bi-journal-richtext" tone={styles.statViolet} value={dash.published} label="Published posts" note={`${dash.total} posts in total`} />
+        <StatCard href="/admin/blog" icon="bi-pencil-square" tone={styles.statAmber} value={dash.drafts} label="Draft posts" note={`Last updated ${fmt(dash.lastUpdated)}`} />
+      </div>
+
+      <div className={styles.halfGrid}>
+        <RecentEnquiries title="Latest distributor applications" href="/admin/applications" icon="bi-briefcase" empty="No applications yet." data={dash.applications} />
+        <RecentEnquiries title="Latest contact messages" href="/admin/messages" icon="bi-envelope" empty="No messages yet." data={dash.messages} />
+      </div>
+
+      <div className={styles.thirdGrid}>
+        <Breakdown title="Applications by sector" icon="bi-grid" rows={dash.sectors} />
+        <Breakdown title="Top countries" icon="bi-globe" rows={dash.countries} />
+        <div className={styles.card}>
+          <h2 className={styles.sectionTitle}><i className="bi bi-file-earmark-pdf" /> Product catalogue</h2>
+          <p className={styles.muted}>
+            {dash.catalogue
+              ? `Live: ${(dash.catalogue.size / 1024 / 1024).toFixed(1)} MB, uploaded ${fmt(dash.catalogue.updatedAt)}.`
+              : 'Not uploaded yet, so applicants cannot download it.'}
+          </p>
+          <Link href="/admin/applications" className={cx(styles.btn, dash.catalogue ? styles.btnLight : styles.btnPrimary)}>
+            <i className="bi bi-upload" /> {dash.catalogue ? 'Replace catalogue' : 'Upload catalogue'}
+          </Link>
         </div>
       </div>
 
@@ -178,9 +255,6 @@ function Dashboard({ email, dash }: { email: string; dash: DashData }) {
               <i className={cx('bi bi-journal-richtext', styles.emptyIcon)} />
               <h3>No posts yet</h3>
               <p>Write your first article to start the VEDVET blog.</p>
-              <Link href="/admin/blog/new" className={cx(styles.btn, styles.btnPrimary)}>
-                <i className="bi bi-plus-lg" /> Add New Post
-              </Link>
             </div>
           ) : (
             dash.recent.map((p) => (
@@ -198,22 +272,15 @@ function Dashboard({ email, dash }: { email: string; dash: DashData }) {
           )}
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div className={cx(styles.card, styles.quickCard)}>
-            <h3>Write a new article</h3>
-            <p>Share animal-health tips and product insights. Regular articles help vedvet.com rank on Google.</p>
-            <Link href="/admin/blog/new" className={cx(styles.btn, styles.quickBtn)}>
-              <i className="bi bi-plus-lg" /> Add New Post
-            </Link>
-          </div>
-          <div className={styles.card}>
-            <h2 className={styles.sectionTitle}><i className="bi bi-lightbulb" /> Writing tips</h2>
-            <ul className={styles.tipList}>
-              <li>Use a clear title that matches what farmers search for.</li>
-              <li>Add a cover image (1200×630) for better sharing.</li>
-              <li>Link to the related VEDVET product page.</li>
-              <li>Fill the SEO description (around 150 characters).</li>
-            </ul>
+        <div className={cx(styles.card, styles.quickCard)}>
+          <h3>Quick actions</h3>
+          <p>Jump straight to common tasks.</p>
+          <div className={styles.quickList}>
+            <Link href="/admin/blog/new" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-plus-lg" /> Add New Post</Link>
+            <Link href="/admin/seo" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-search" /> Edit Meta Tags</Link>
+            <a href="/api/admin/enquiries/export?type=distributor" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-download" /> Export Applications</a>
+            <a href="/api/admin/enquiries/export?type=contact" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-download" /> Export Messages</a>
+            <a href="/" target="_blank" rel="noopener noreferrer" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-box-arrow-up-right" /> View Website</a>
           </div>
         </div>
       </div>
@@ -225,6 +292,28 @@ export default function AdminHome({ loggedIn, configured, email, dash }: Props) 
   return loggedIn && dash ? <Dashboard email={email} dash={dash} /> : <LoginForm configured={configured} />;
 }
 
+const field = (e: Enquiry, label: string) => e.fields.find(([k]) => k === label)?.[1] || '';
+
+function summarise(list: Enquiry[], detail: (e: Enquiry) => string): EnquirySummary {
+  const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+  return {
+    total: list.length,
+    week: list.filter((e) => e.createdAt >= weekAgo).length,
+    recent: list.slice(0, 5).map((e) => ({ id: e.id, name: e.name, detail: detail(e).slice(0, 90), createdAt: e.createdAt })),
+  };
+}
+
+/** The five most frequent values, ignoring letter case. */
+function topCounts(values: string[]): [string, number][] {
+  const counts = new Map<string, [string, number]>();
+  values.filter(Boolean).forEach((v) => {
+    const key = v.toLowerCase();
+    const [label, n] = counts.get(key) || [v, 0];
+    counts.set(key, [label, n + 1]);
+  });
+  return Array.from(counts.values()).sort((a, b) => b[1] - a[1]).slice(0, 5);
+}
+
 export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res }) => {
   adminPageHeaders(res);
   const email = getSessionEmail(req);
@@ -232,7 +321,24 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res }
 
   const posts = listPosts();
   const byUpdated = [...posts].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  // A damaged submissions file must not lock the admin out of the dashboard.
+  let enquiries: Enquiry[] = [];
+  let enquiryError = false;
+  try {
+    enquiries = listEnquiries();
+  } catch (error) {
+    console.error('[dashboard] reading submissions failed', error);
+    enquiryError = true;
+  }
+  const applications = enquiries.filter((e) => e.type === 'distributor');
+  const messages = enquiries.filter((e) => e.type === 'contact');
   const dash: DashData = {
+    applications: summarise(applications, (e) => [field(e, 'Company'), field(e, 'Country')].filter(Boolean).join(', ')),
+    messages: summarise(messages, (e) => field(e, 'Message')),
+    sectors: topCounts(applications.flatMap((e) => field(e, 'Sectors served').split(', '))),
+    countries: topCounts(applications.map((e) => field(e, 'Country'))),
+    catalogue: catalogueInfo(),
+    enquiryError,
     total: posts.length,
     published: posts.filter((p) => p.status === 'published').length,
     drafts: posts.filter((p) => p.status !== 'published').length,

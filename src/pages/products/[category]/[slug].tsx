@@ -100,7 +100,7 @@ export const getStaticProps: GetStaticProps<ProductDetailProps> = async ({ param
   // Related product cards only display these fields, so only these are sent to the page
   // (keeps the HTML small; the cards look and work exactly the same).
   const RELATED_CARD_FIELDS = ['name', 'slug', 'category', 'image', 'featured', 'presentation', 'shortDescription'] as const;
-  const relatedProducts = getRelatedProducts(product.slug, product.category, 4).map((p) => {
+  const relatedProducts = getRelatedProducts(product.slug, 4).map((p) => {
     const card: Record<string, unknown> = {};
     RELATED_CARD_FIELDS.forEach((key) => {
       const value = (p as unknown as Record<string, unknown>)[key];

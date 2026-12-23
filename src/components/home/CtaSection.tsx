@@ -6,8 +6,6 @@ interface CtaSectionProps {
   subtitle?: string;
   primaryLabel?: string;
   primaryHref?: string;
-  secondaryLabel?: string;
-  secondaryHref?: string;
 }
 
 export default function CtaSection({
@@ -15,8 +13,6 @@ export default function CtaSection({
   subtitle = 'Join thousands of veterinarians and farmers who trust VEDVET for premium animal healthcare solutions.',
   primaryLabel = 'Talk to VEDVET',
   primaryHref = '/contact',
-  secondaryLabel = 'Who We Are',
-  secondaryHref = '/about/who-we-are',
 }: CtaSectionProps) {
   const lines = title.split('\n');
 

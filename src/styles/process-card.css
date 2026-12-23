@@ -70,29 +70,6 @@
   filter: url(#process-num-outline);
 }
 
-/* Soft variant (matches home page step numbers) */
-.process-card-num.process-card-num--soft {
-  top: 18px;
-  right: 22px;
-  font-family: var(--font-text);
-  font-size: 4rem;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  -webkit-text-stroke: 0;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  opacity: 0.1;
-  transition: opacity 0.35s;
-}
-
-.process-card:hover .process-card-num.process-card-num--soft {
-  -webkit-text-stroke: 0;
-  opacity: 0.2;
-  transform: none;
-}
-
 /* Title */
 .process-card-title {
   font-size: 1.6rem;
