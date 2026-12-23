@@ -4824,6 +4824,11 @@ button {
 
 .wwd-intro-image img {
   width: 100%;
+  height: auto;
+  /* Tall portrait photo shown in a wide frame: crop it instead of squashing it */
+  aspect-ratio: 7 / 5;
+  object-fit: cover;
+  object-position: center 40%;
   border-radius: var(--radius-lg);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
   display: block;

@@ -285,11 +285,11 @@ const steps = [
 ];
 
 const range = [
-  { slug: 'poultry', title: 'Poultry', img: '/images/poultry-mobile.webp', text: 'Solutions for growth, gut health, liver function and amino acid nutrition.' },
-  { slug: 'swine', title: 'Swine', img: '/images/swine-mobile.webp', text: 'Natural lysine sources with gut health and stress management support.' },
-  { slug: 'livestock', title: 'Livestock', img: '/images/livestock-mobile.webp', text: 'Support for milk yield, fertility, rumen function and mineral balance.' },
-  { slug: 'aqua', title: 'Aqua', img: '/images/aqua_fish-mobile.webp', text: 'Pond water quality, dissolved oxygen and growth performance solutions.' },
-  { slug: 'pets', title: 'Pets', img: '/images/pets-mobile.webp', text: 'Digestive, liver, skin and coat, and bone health for companion animals.' },
+  { slug: 'poultry', title: 'Poultry', img: '/images/sectors/poultry.webp', text: 'Solutions for growth, gut health, liver function and amino acid nutrition.' },
+  { slug: 'swine', title: 'Swine', img: '/images/sectors/swine.webp', text: 'Natural lysine sources with gut health and stress management support.' },
+  { slug: 'livestock', title: 'Livestock', img: '/images/sectors/livestock.webp', text: 'Support for milk yield, fertility, rumen function and mineral balance.' },
+  { slug: 'aqua', title: 'Aqua', img: '/images/sectors/aqua.webp', text: 'Pond water quality, dissolved oxygen and growth performance solutions.' },
+  { slug: 'pets', title: 'Pets', img: '/images/sectors/pets.webp', text: 'Digestive, liver, skin and coat, and bone health for companion animals.' },
 ];
 
 const faqs = [
@@ -641,8 +641,10 @@ export default function DistributorsPage() {
                     src={r.img}
                     alt={`VEDVET ${r.title.toLowerCase()} feed additives`} title={`VEDVET ${r.title.toLowerCase()} feed additives`}
                     className={styles.rangeImg}
-                    width={400}
-                    height={300}
+                    srcSet={`${r.img.replace('.webp', '-mobile.webp')} 600w, ${r.img} 900w`}
+                    sizes="(max-width: 700px) 90vw, (max-width: 1100px) 33vw, 20vw"
+                    width={900}
+                    height={1575}
                     loading="lazy"
                     decoding="async"
                   />
