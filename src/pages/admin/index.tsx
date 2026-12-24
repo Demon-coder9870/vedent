@@ -278,8 +278,8 @@ function Dashboard({ email, dash }: { email: string; dash: DashData }) {
           <div className={styles.quickList}>
             <Link href="/admin/blog/new" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-plus-lg" /> Add New Post</Link>
             <Link href="/admin/seo" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-search" /> Edit Meta Tags</Link>
-            <a href="/api/admin/enquiries/export?type=distributor" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-download" /> Export Applications</a>
-            <a href="/api/admin/enquiries/export?type=contact" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-download" /> Export Messages</a>
+            <a href="/api/admin/enquiries/export?type=distributor" download className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-download" /> Export Applications</a>
+            <a href="/api/admin/enquiries/export?type=contact" download className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-download" /> Export Messages</a>
             <a href="/" target="_blank" rel="noopener noreferrer" className={cx(styles.btn, styles.quickBtn)}><i className="bi bi-box-arrow-up-right" /> View Website</a>
           </div>
         </div>

@@ -92,7 +92,7 @@ export default function SubmissionsList({ type, email, items: initial, catalogue
           <h1 className={styles.h1}>{title}</h1>
           <p className={styles.pageSub}>{sub}</p>
         </div>
-        <a href={`/api/admin/enquiries/export?type=${type}`} className={cx(styles.btn, styles.btnPrimary)}>
+        <a href={`/api/admin/enquiries/export?type=${type}`} download className={cx(styles.btn, styles.btnPrimary)}>
           <i className="bi bi-download" /> Export to Excel (CSV)
         </a>
       </div>
@@ -120,7 +120,7 @@ export default function SubmissionsList({ type, email, items: initial, catalogue
           </div>
           <div className={styles.actionsBar}>
             {catalogue && (
-              <a href="/api/catalogue" className={cx(styles.btn, styles.btnLight)}>
+              <a href="/api/catalogue" download className={cx(styles.btn, styles.btnLight)}>
                 <i className="bi bi-file-earmark-pdf" /> Download
               </a>
             )}
