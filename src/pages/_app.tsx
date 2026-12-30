@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import Head from 'next/head';
 import Script from 'next/script';
 import type { AppProps } from 'next/app';
-import { Jost, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
+import FloatingContact from '@/components/common/FloatingContact';
 import { DEFAULT_META_KEYWORDS } from '@/lib/meta-tags/constants';
 import '@/styles/globals.css';
 import '@/styles/process-card.css';
@@ -16,18 +17,20 @@ import '@/styles/counter.css';
 import '@/styles/bootstrap-icons-custom.css';
 import 'aos/dist/aos.css';
 
-const jost = Jost({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// Font files live in the repo so the build never depends on Google Fonts being reachable.
+const jost = localFont({
+  src: '../fonts/jost-latin.woff2',
+  weight: '400 700',
   display: 'swap',
   variable: '--font-jost',
 });
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
+const playfair = localFont({
+  src: '../fonts/playfair-display-latin.woff2',
+  weight: '400 800',
   display: 'swap',
   variable: '--font-playfair',
+  adjustFontFallback: 'Times New Roman',
 });
 
 // Google Analytics 4. Page views on in-site navigation are recorded by GA4's enhanced measurement
@@ -120,6 +123,7 @@ function MyApp({ Component, pageProps, router }: AppProps) {
       <ErrorBoundary>
         <Component {...pageProps} />
       </ErrorBoundary>
+      <FloatingContact />
       <SeoOverrideHead seo={pageProps?.seoOverride} />
       {trackAnalytics && (
         <>
