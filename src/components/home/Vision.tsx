@@ -105,18 +105,18 @@ export default function Vision() {
           <div className="vision-sub-videos">
             <div className="vision-sub-video" data-aos="fade-up" data-aos-delay="100">
               <YouTubeFacade
-                videoId="gGXD6ZF59HE"
-                title="YouTube video player"
-                thumbnailUrl="/images/vision/vision-1.webp"
-                thumbnailMobUrl="/images/vision/vision-1-mobile.webp"
+                videoId="5wC_KS3iBZo"
+                title="VEDTOX – Herbal Liver & Detox Support for Livestock, Poultry and Swine"
+                thumbnailUrl="/images/vision/vedtox.webp"
+                thumbnailMobUrl="/images/vision/vedtox-mobile.webp"
               />
             </div>
             <div className="vision-sub-video" data-aos="fade-up" data-aos-delay="200">
               <YouTubeFacade
-                videoId="Z2boed3qLLM"
-                title="YouTube video player"
-                thumbnailUrl="/images/vision/vision-2.webp"
-                thumbnailMobUrl="/images/vision/vision-2-mobile.webp"
+                videoId="IkFTV9n2tJI"
+                title="VEDVET V-CHOLINE 90 – Herbal Choline & Biotin for Poultry"
+                thumbnailUrl="/images/vision/v-choline-90.webp"
+                thumbnailMobUrl="/images/vision/v-choline-90-mobile.webp"
               />
             </div>
           </div>
